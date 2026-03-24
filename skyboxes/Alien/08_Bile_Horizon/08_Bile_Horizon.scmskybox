@@ -9,7 +9,7 @@
         "ZenithHeight": 120.0,
         "HorizonColor": { "r": 0.28, "g": 0.32, "b": 0.04, "a": 1.0 },
         "ZenithColor": { "r": 0.05, "g": 0.07, "b": 0.01, "a": 1.0 },
-        "DecalGlowMultiplier": 0.01,
+        "DecalGlowMultiplier": 0.1,
         "Albedo": "/textures/environment/Decal_test_Albedo003.dds",
         "Glow": "/textures/environment/Decal_test_Glow003.dds",
         "Planets": [

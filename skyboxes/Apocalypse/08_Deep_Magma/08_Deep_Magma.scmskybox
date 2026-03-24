@@ -10,7 +10,7 @@
         "HorizonColor": { "r": 0.298, "g": 0.148, "b": 0.008, "a": 1.0 },
         "ZenithColor": { "r": 0.088, "g": 0.015, "b": 0.012, "a": 1.0 },
         "MidRgbColor": { "r": 0.148, "g": 0.058, "b": 0.005, "a": 0.0 },
-        "DecalGlowMultiplier": 1.5,
+        "DecalGlowMultiplier": 0.5,
         "Albedo": "/textures/environment/Decal_test_Albedo003.dds",
         "Glow": "/textures/environment/Decal_test_Glow003.dds",
         "Planets": [
