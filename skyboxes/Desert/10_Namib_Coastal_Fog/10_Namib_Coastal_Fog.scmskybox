@@ -1,119 +1,28 @@
 {
-    "_copyright": [
-        "============================================================",
-        " ForgeMapToolkit Assets — Skybox Preset",
-        " Copyright (c) 2026 Seraphim-Noob",
-        "============================================================",
-        "",
-        " LICENSE: Creative Commons Attribution-NonCommercial 4.0",
-        "          International (CC BY-NC 4.0)",
-        "",
-        " You are free to:",
-        "   - Share  — copy and redistribute this file in any medium",
-        "   - Adapt  — remix, transform, and build upon this material",
-        "",
-        " Under the following terms:",
-        "   - NonCommercial — You may not use this material for",
-        "                     commercial purposes.",
-        "   - No additional restrictions — You may not apply legal",
-        "                     terms or technological measures that",
-        "                     legally restrict others from doing",
-        "                     anything the license permits.",
-        "",
-        " This copyright block must remain intact in all copies",
-        " and derivative works.",
-        "",
-        " Full license text: https://creativecommons.org/licenses/by-nc/4.0/",
-        " Repository:        https://github.com/SeraphimNoob01/ForgeMapToolkit-Assets",
-        "============================================================"
-    ],
     "Data": {
-        "Position": {
-            "x": 256.0,
-            "y": 0.0,
-            "z": 256.0
-        },
+        "Position": { "x": 256.0, "y": 0.0, "z": 256.0 },
         "Scale": 1171.456,
-        "SubtractHeight": 1.2566369771957397,
+        "SubtractHeight": 1.1566369771957397,
         "SubdivisionsAxis": 64,
         "SubdivisionsHeight": 64,
-        "HorizonHeight": 0.0,
-        "ZenithHeight": 130.0,
-        "HorizonColor": {
-            "r": 0.92,
-            "g": 0.86,
-            "b": 0.78,
-            "a": 1.0
-        },
-        "ZenithColor": {
-            "r": 0.6274509803921569,
-            "g": 0.6078431372549019,
-            "b": 0.5882352941176471,
-            "a": 1.0
-        },
+        "HorizonHeight": -40.0,
+        "ZenithHeight": 160.0,
+        "HorizonColor": { "r": 0.92, "g": 0.86, "b": 0.78, "a": 1.0 },
+        "ZenithColor": { "r": 0.6274509803921569, "g": 0.6078431372549019, "b": 0.5882352941176471, "a": 1.0 },
         "DecalGlowMultiplier": 0.1,
         "Albedo": "/textures/environment/Decal_test_Albedo003.dds",
         "Glow": "/textures/environment/Decal_test_Glow003.dds",
-        "Planets": [],
-        "MidRgbColor": {
-            "r": 0,
-            "g": 0,
-            "b": 0,
-            "a": 0
-        },
+        "Planets": [
+        ],
+        "MidRgbColor": { "r": 0, "g": 0, "b": 0, "a": 0 },
         "CirrusMultiplier": 4.2,
-        "CirrusColor": {
-            "r": 0.95,
-            "g": 0.9,
-            "b": 0.84,
-            "a": 1.0
-        },
+        "CirrusColor": { "r": 0.95, "g": 0.9, "b": 0.84, "a": 1.0 },
         "CirrusTexture": "/textures/environment/cirrus000.dds",
         "CirrusLayers": [
-            {
-                "frequency": {
-                    "x": 0.00035,
-                    "y": 0.00035
-                },
-                "Speed": 0.18,
-                "Direction": {
-                    "x": 1.0,
-                    "y": 0.0
-                }
-            },
-            {
-                "frequency": {
-                    "x": 0.0002,
-                    "y": 0.00052
-                },
-                "Speed": 0.08,
-                "Direction": {
-                    "x": 0.7511498693498945,
-                    "y": 0.6601317094153534
-                }
-            },
-            {
-                "frequency": {
-                    "x": 0.00058,
-                    "y": 0.00028
-                },
-                "Speed": 0.22,
-                "Direction": {
-                    "x": 0.9995588939857099,
-                    "y": 0.02969877866284072
-                }
-            },
-            {
-                "frequency": {
-                    "x": 0.00032,
-                    "y": 0.00065
-                },
-                "Speed": 0.12,
-                "Direction": {
-                    "x": 0.21491899080782084,
-                    "y": -0.9766318791592603
-                }
-            }
+            { "frequency": { "x": 0.00035, "y": 0.00035 }, "Speed": 0.18, "Direction": { "x": 1.0, "y": 0.0 } },
+            { "frequency": { "x": 0.0002, "y": 0.00052 }, "Speed": 0.08, "Direction": { "x": 0.7511498693498945, "y": 0.6601317094153534 } },
+            { "frequency": { "x": 0.00058, "y": 0.00028 }, "Speed": 0.22, "Direction": { "x": 0.9995588939857099, "y": 0.02969877866284072 } },
+            { "frequency": { "x": 0.00032, "y": 0.00065 }, "Speed": 0.12, "Direction": { "x": 0.21491899080782084, "y": -0.9766318791592603 } }
         ],
         "Clouds7": 0.0
     }

@@ -8,7 +8,7 @@
         "HorizonHeight": -40.0,
         "ZenithHeight": 200.0,
         "HorizonColor": { "r": 0.48, "g": 0.48, "b": 0.52, "a": 1.0 },
-        "ZenithColor": { "r": 0.10, "g": 0.10, "b": 0.16, "a": 1.0 },
+        "ZenithColor": { "r": 0.1, "g": 0.1, "b": 0.16, "a": 1.0 },
         "DecalGlowMultiplier": 0.08,
         "Albedo": "/textures/environment/Decal_test_Albedo003.dds",
         "Glow": "/textures/environment/Decal_test_Glow003.dds",
@@ -27,15 +27,15 @@
             { "Position": { "x": -2600, "y": 2400, "z": 8900 }, "Rotation": 0.0, "Scale": { "x": 50, "y": 50 }, "Uv": { "x": 0.5, "y": 0.0, "z": 0.5, "w": 0.5 } },
             { "Position": { "x": 6400, "y": 500, "z": -3300 }, "Rotation": 0.0, "Scale": { "x": 20, "y": 20 }, "Uv": { "x": 0.5, "y": 0.0, "z": 0.5, "w": 0.5 } }
         ],
-        "MidRgbColor": { "r": 0.16, "g": 0.16, "b": 0.20, "a": 0 },
+        "MidRgbColor": { "r": 0.16, "g": 0.16, "b": 0.2, "a": 0 },
         "CirrusMultiplier": 3.8,
-        "CirrusColor": { "r": 0.70, "g": 0.70, "b": 0.78, "a": 1.0 },
+        "CirrusColor": { "r": 0.7, "g": 0.7, "b": 0.78, "a": 1.0 },
         "CirrusTexture": "/textures/environment/cirrus001_512.dds",
         "CirrusLayers": [
             { "frequency": { "x": 0.00012, "y": 0.00012 }, "Speed": 0.14, "Direction": { "x": 0.5, "y": 0.866 } },
             { "frequency": { "x": 0.00028, "y": 0.00055 }, "Speed": 0.55, "Direction": { "x": -0.866, "y": 0.5 } },
             { "frequency": { "x": 0.00048, "y": 0.00024 }, "Speed": 0.32, "Direction": { "x": 0.707, "y": -0.707 } },
-            { "frequency": { "x": 0.00018, "y": 0.00040 }, "Speed": 0.78, "Direction": { "x": -0.5, "y": -0.866 } }
+            { "frequency": { "x": 0.00018, "y": 0.0004 }, "Speed": 0.78, "Direction": { "x": -0.5, "y": -0.866 } }
         ],
         "Clouds7": 0.0
     }
