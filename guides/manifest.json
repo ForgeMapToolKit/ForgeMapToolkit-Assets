@@ -1,0 +1,52 @@
+[
+  {
+    "id": "lighting-preset-helheim",
+    "title": "Helheim Lighting Preset",
+    "description": "A ready-to-use Lightning Preset from the map Helheim.v0002",
+    "category": "Lighting",
+    "tags": ["preset", "lighting"],
+    "preview": "",
+    "files": [
+      {
+        "name": "helheim_lighting",
+        "path": "guides/water/helheim_lighting.scmlighting",
+        "size": "1 KB"
+      }
+    ]
+  },
+  {
+    "id": "gaea-heightmap-example",
+    "title": "Gaea Heightmap Example",
+    "description": "A sample 16-bit PNG heightmap exported from Gaea, ready to import into the FA map editor.",
+    "category": "gaea",
+    "tags": ["heightmap", "png", "gaea"],
+    "preview": "guides/gaea-heightmap-example/preview.png",
+    "files": [
+      {
+        "name": "heightmap_example.png",
+        "path": "guides/gaea-heightmap-example/heightmap_example.png",
+        "size": "512 KB"
+      }
+    ]
+  },
+  {
+    "id": "decal-normal-template",
+    "title": "Decal Normal Map Template",
+    "description": "A WorldMachine-compatible normal map template for custom decals. Includes the flat-normal base and an example variation.",
+    "category": "decals",
+    "tags": ["decal", "normal", "dds", "worldmachine"],
+    "preview": "guides/decal-normal-template/preview.png",
+    "files": [
+      {
+        "name": "decal_normal_flat.dds",
+        "path": "guides/decal-normal-template/decal_normal_flat.dds",
+        "size": "64 KB"
+      },
+      {
+        "name": "decal_normal_example.dds",
+        "path": "guides/decal-normal-template/decal_normal_example.dds",
+        "size": "64 KB"
+      }
+    ]
+  }
+]
