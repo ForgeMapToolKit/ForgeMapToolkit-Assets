@@ -1,0 +1,118 @@
+<svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" font-family="'Poppins',sans-serif">
+  <rect width="720" height="400" fill="#0e0e10"/>
+
+  <defs>
+    <!-- gradient bar: top = white (zenith), bottom = purple (horizon) -->
+    <linearGradient id="gradBar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.6)"/>
+      <stop offset="100%" stop-color="rgba(200,111,255,0.6)"/>
+    </linearGradient>
+  </defs>
+
+  <text x="24" y="28" fill="#C86FFF" font-size="8.5" font-weight="700" letter-spacing="0.12em">SKY DOME — STRUCTURE</text>
+
+  <!-- ══════════════════════════════════════════════
+       DOME
+       centre = (360, 305), radius = 245px
+       apex at svgY = 305 - 245 = 60
+       ══════════════════════════════════════════════ -->
+
+  <path d="M 115 305 A 245 245 0 0 1 605 305"
+        fill="rgba(200,111,255,0.04)"
+        stroke="rgba(200,111,255,0.35)" stroke-width="1.5"/>
+
+  <!-- ══════════════════════════════════════════════
+       LATITUDE RINGS — amber
+       ══════════════════════════════════════════════ -->
+
+  <!-- h=1  svgY=230  rx=233 -->
+  <path d="M 127 230 A 233 17 0 0 1 593 230" fill="none" stroke="rgba(232,160,48,0.28)" stroke-width="0.9"/>
+  <path d="M 127 230 A 233 17 0 0 0 593 230" fill="none" stroke="rgba(232,160,48,0.10)" stroke-width="0.6" stroke-dasharray="3,3"/>
+
+  <!-- h=2  svgY=161  rx=198 -->
+  <path d="M 162 161 A 198 15 0 0 1 558 161" fill="none" stroke="rgba(232,160,48,0.25)" stroke-width="0.9"/>
+  <path d="M 162 161 A 198 15 0 0 0 558 161" fill="none" stroke="rgba(232,160,48,0.08)" stroke-width="0.6" stroke-dasharray="3,3"/>
+
+  <!-- h=3  svgY=107  rx=144 -->
+  <path d="M 216 107 A 144 11 0 0 1 504 107" fill="none" stroke="rgba(232,160,48,0.25)" stroke-width="0.9"/>
+  <path d="M 216 107 A 144 11 0 0 0 504 107" fill="none" stroke="rgba(232,160,48,0.08)" stroke-width="0.6" stroke-dasharray="3,3"/>
+
+  <!-- h=4  svgY=72   rx=76 -->
+  <path d="M 284 72 A 76 6 0 0 1 436 72" fill="none" stroke="rgba(232,160,48,0.22)" stroke-width="0.9"/>
+  <path d="M 284 72 A 76 6 0 0 0 436 72" fill="none" stroke="rgba(232,160,48,0.07)" stroke-width="0.6" stroke-dasharray="3,3"/>
+
+  <!-- ══════════════════════════════════════════════
+       MERIDIAN SPOKES — teal
+       Dome: cx=360, cy=305, r=245. Apex=(360,60).
+       Equal angular spacing of 30° from vertical (θ=0°).
+       Point on dome at angle θ: x=360+245·sin θ, y=305−245·cos θ
+       Each spoke: straight line from base-point on dome rim (y=305)
+       to apex, but curved to follow the sphere surface.
+       Control point = midpoint of the arc at θ/2.
+
+       θ=0°:   base=(360,305), apex=(360,60)  → vertical
+       θ=±30°: base=(360±122.5, 305), mid-arc at 15°=(360±63.4, 305−236.8)=(423.4/296.6, 68.2)
+       θ=±60°: base=(360±212.2, 305), mid-arc at 30°=(360±122.5, 305−212.2)=(482.5/237.5, 92.8)
+       θ=±90°: base=(360±245, 305)=(605/115,305), mid-arc at 45°=(360±173.2, 305−173.2)=(533.2/186.8,131.8)  dashed
+       ══════════════════════════════════════════════ -->
+
+  <!-- θ=0° Central vertical spoke -->
+  <line x1="360" y1="305" x2="360" y2="60" stroke="rgba(62,207,207,0.22)" stroke-width="0.85"/>
+
+  <!-- θ=±30°: base x=360±122.5=482.5/237.5, control at 15°: x=360±63.4=423.4/296.6, y=68.2 -->
+  <path d="M 482 305 Q 423 68 360 60" fill="none" stroke="rgba(62,207,207,0.18)" stroke-width="0.85"/>
+  <path d="M 238 305 Q 297 68 360 60" fill="none" stroke="rgba(62,207,207,0.18)" stroke-width="0.85"/>
+
+  <!-- θ=±60°: base x=360±212=572/148, control at 30°: x=360±122.5=482.5/237.5, y=92.8 -->
+  <path d="M 572 305 Q 483 93 360 60" fill="none" stroke="rgba(62,207,207,0.13)" stroke-width="0.85"/>
+  <path d="M 148 305 Q 237 93 360 60" fill="none" stroke="rgba(62,207,207,0.13)" stroke-width="0.85"/>
+
+  <!-- θ=±90°: dome edge, base=(605/115,305), control at 45°: x=360±173=533/187, y=132  dashed -->
+  <path d="M 605 305 Q 533 132 360 60" fill="none" stroke="rgba(62,207,207,0.08)" stroke-width="0.75" stroke-dasharray="4,3"/>
+  <path d="M 115 305 Q 187 132 360 60" fill="none" stroke="rgba(62,207,207,0.08)" stroke-width="0.75" stroke-dasharray="4,3"/>
+
+  <!-- ══════════════════════════════════════════════
+       APEX — at dome top (360, 60)
+       ══════════════════════════════════════════════ -->
+  <circle cx="360" cy="60" r="3.5" fill="#C86FFF" opacity="0.9"/>
+
+  <!-- APEX label to the left of the dot -->
+  <text x="350" y="56" fill="#C86FFF" font-size="7.5" font-weight="700" letter-spacing="0.08em" text-anchor="end">APEX</text>
+
+  <!-- formula block — top right, with "APEX =" prefix -->
+  <text x="696" y="36" fill="#C86FFF" font-size="7.5" font-weight="700" letter-spacing="0.06em" text-anchor="end">APEX = HorizonHeight + (SphereLerp × Scale)</text>
+  <text x="696" y="47" fill="#888" font-size="6.5" text-anchor="end">SphereLerp = clamp( 1 − SubtractHeight × 2/π,  0, 1 )</text>
+  <text x="696" y="57" fill="#555" font-size="6.5" text-anchor="end">Scale = MapSize × 2.288</text>
+
+  <!-- ══════════════════════════════════════════════
+       HORIZONTAL REFERENCE LINES
+       ══════════════════════════════════════════════ -->
+
+  <!-- Terrain Y=0  svgY=278 — SOLID line (no dasharray) -->
+  <line x1="24" y1="278" x2="696" y2="278" stroke="#ff8c00" stroke-width="1" opacity="0.70"/>
+  <text x="28" y="273" fill="#ff8c00" font-size="7.5" font-weight="700" letter-spacing="0.06em">Y = 0  TERRAIN</text>
+
+  <!-- HorizonHeight  svgY=305 -->
+  <line x1="24" y1="305" x2="696" y2="305" stroke="rgba(200,111,255,0.50)" stroke-width="1" stroke-dasharray="5,3"/>
+  <text x="28" y="319" fill="rgba(200,111,255,0.78)" font-size="7.5" font-weight="700" letter-spacing="0.06em">HORIZONHEIGHT</text>
+
+  <!-- shaded zone between terrain and HorizonHeight -->
+  <rect x="24" y="278" width="624" height="27" fill="rgba(0,0,0,0.30)"/>
+  <!-- "NO DOME BELOW HORIZONHEIGHT" label placed well below the HorizonHeight line -->
+  <text x="320" y="334" text-anchor="middle" fill="rgba(200,111,255,0.25)" font-size="6.5" letter-spacing="0.04em">NO DOME BELOW HORIZONHEIGHT — no color rendered here</text>
+
+  <!-- ring labels — amber -->
+  <text x="602" y="233" fill="rgba(232,160,48,0.50)" font-size="6" font-style="italic">ring 1</text>
+  <text x="566" y="164" fill="rgba(232,160,48,0.50)" font-size="6" font-style="italic">ring 2</text>
+  <text x="513" y="110" fill="rgba(232,160,48,0.50)" font-size="6" font-style="italic">ring 3</text>
+  <text x="444" y="75"  fill="rgba(232,160,48,0.50)" font-size="6" font-style="italic">ring 4</text>
+
+  <!-- subdivision labels — teal for axis, amber for height -->
+  <text x="170" y="352" fill="#3ecfcf" font-size="6.5" text-anchor="middle" opacity="0.75">SubdivisionsAxis</text>
+  <text x="170" y="361" fill="#3ecfcf" font-size="6"   text-anchor="middle" opacity="0.50">(meridian spokes)</text>
+  <text x="550" y="352" fill="#e8a030" font-size="6.5" text-anchor="middle" opacity="0.75">SubdivisionsHeight</text>
+  <text x="550" y="361" fill="#e8a030" font-size="6"   text-anchor="middle" opacity="0.50">(latitude rings)</text>
+
+
+
+</svg>

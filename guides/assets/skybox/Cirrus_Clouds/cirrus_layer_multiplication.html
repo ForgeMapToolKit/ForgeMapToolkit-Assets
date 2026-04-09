@@ -1,0 +1,134 @@
+
+<style>
+  .wrap { background: #13121a; border-radius: 8px; padding: 24px 28px 20px; font-family: monospace; box-sizing: border-box; }
+  .title { font-size: 11px; color: #a855f7; font-weight: 700; letter-spacing: 1px; margin-bottom: 14px; }
+  .formula-bar { background: #1e1c2a; border-radius: 4px; padding: 10px 16px; text-align: center; font-size: 13px; color: #e2e0f0; margin-bottom: 18px; }
+  .layers-row { display: flex; align-items: flex-end; justify-content: center; gap: 0; margin-bottom: 16px; }
+  .layer-block { display: flex; flex-direction: column; gap: 6px; }
+  .layer-label { font-size: 10px; color: #a855f7; font-weight: 700; }
+  .layer-sub { font-size: 9px; color: #6b5a9a; }
+  .op { font-size: 20px; color: #4a3d6a; padding: 0 8px; align-self: center; margin-bottom: 28px; }
+  canvas { display: block; border-radius: 4px; border: 0.5px solid #2a2240; }
+  .result-block { display: flex; flex-direction: column; gap: 6px; }
+  .result-label { font-size: 10px; color: #a855f7; font-weight: 700; }
+  .tip-bar { background: #1e1a10; border-radius: 3px; border: 0.5px solid #b45309; padding: 7px 12px 7px 14px; font-size: 10px; color: #a38f5a; position: relative; margin-top: 4px; }
+  .tip-accent { position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: #f59e0b; border-radius: 1px; }
+  .tip-key { color: #f59e0b; font-weight: 700; margin-right: 6px; }
+  .tip-dim { color: #6b5a3a; font-size: 9px; margin-top: 3px; }
+</style>
+<div class="wrap">
+  <div class="title">CIRRUS — 4-LAYER MULTIPLICATION</div>
+  <div class="formula-bar">alpha = CirrusMultiplier × c0.r × c1.g × c2.b × c3.a</div>
+  <div class="layers-row" id="layers-row">
+    <div class="layer-block">
+      <div class="layer-label">LAYER 0 · .r</div>
+      <canvas id="c0" width="104" height="84"></canvas>
+      <div class="layer-sub">large-scale</div>
+    </div>
+    <div class="op">×</div>
+    <div class="layer-block">
+      <div class="layer-label">LAYER 1 · .g</div>
+      <canvas id="c1" width="104" height="84"></canvas>
+      <div class="layer-sub">anisotropic</div>
+    </div>
+    <div class="op">×</div>
+    <div class="layer-block">
+      <div class="layer-label">LAYER 2 · .b</div>
+      <canvas id="c2" width="104" height="84"></canvas>
+      <div class="layer-sub">counter-current</div>
+    </div>
+    <div class="op">×</div>
+    <div class="layer-block">
+      <div class="layer-label">LAYER 3 · .a</div>
+      <canvas id="c3" width="104" height="84"></canvas>
+      <div class="layer-sub">slowest layer</div>
+    </div>
+    <div class="op">=</div>
+    <div class="result-block">
+      <div class="result-label">RESULT</div>
+      <canvas id="cR" width="104" height="84"></canvas>
+      <div class="layer-sub">sparse wisps</div>
+    </div>
+  </div>
+  <div class="tip-bar">
+    <div class="tip-accent"></div>
+    <span class="tip-key">KEY</span>A pixel is only bright when all four channels are bright simultaneously. One dark layer zeros the result.
+    <div class="tip-dim">All four layers sample the same texture — channels .r .g .b .a each hold an independent noise pattern.</div>
+  </div>
+</div>
+<script>if (!window.__guard_cirrus_layer_multiplication) { window.__guard_cirrus_layer_multiplication = true;
+
+function noise(W, H, scaleX, scaleY, seed) {
+  const d = new Float32Array(W * H);
+  function hash(x, y) {
+    let h = (x * 374761393 + y * 668265263 + seed) | 0;
+    h = Math.imul(h ^ (h >>> 13), 1274126177);
+    return ((h ^ (h >>> 16)) >>> 0) / 4294967295;
+  }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function fade(t) { return t * t * t * (t * (t * 6 - 15) + 10); }
+  function grad(ix, iy, x, y) {
+    const v = hash(ix, iy);
+    const angle = v * Math.PI * 2;
+    return Math.cos(angle) * (x - ix) + Math.sin(angle) * (y - iy);
+  }
+  function perlin(x, y) {
+    const xi = Math.floor(x), yi = Math.floor(y);
+    const xf = x - xi, yf = y - yi;
+    const u = fade(xf), v = fade(yf);
+    const n00 = grad(xi, yi, x, y);
+    const n10 = grad(xi+1, yi, x, y);
+    const n01 = grad(xi, yi+1, x, y);
+    const n11 = grad(xi+1, yi+1, x, y);
+    return lerp(lerp(n00, n10, u), lerp(n01, n11, u), v);
+  }
+  function fbm(x, y, oct) {
+    let v = 0, amp = 0.5, freq = 1, max = 0;
+    for (let i = 0; i < oct; i++) {
+      v += perlin(x * freq, y * freq) * amp;
+      max += amp; amp *= 0.5; freq *= 2;
+    }
+    return v / max;
+  }
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const v = fbm(x * scaleX, y * scaleY, 4);
+      d[y * W + x] = Math.max(0, Math.min(1, v * 1.4 + 0.5));
+    }
+  }
+  return d;
+}
+function drawLayer(canvasId, data, W, H) {
+  const cv = document.getElementById(canvasId);
+  const ctx = cv.getContext('2d');
+  const img = ctx.createImageData(W, H);
+  for (let i = 0; i < W * H; i++) {
+    const v = Math.round(data[i] * 255);
+    img.data[i*4] = v; img.data[i*4+1] = v; img.data[i*4+2] = v; img.data[i*4+3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+}
+function drawResult(canvasId, d0, d1, d2, d3, W, H) {
+  const cv = document.getElementById(canvasId);
+  const ctx = cv.getContext('2d');
+  const img = ctx.createImageData(W, H);
+  const mult = 2.8;
+  for (let i = 0; i < W * H; i++) {
+    const a = Math.min(1, mult * d0[i] * d1[i] * d2[i] * d3[i]);
+    const v = Math.round(a * 255);
+    img.data[i*4] = Math.round(v * 0.76); img.data[i*4+1] = Math.round(v * 0.53); img.data[i*4+2] = v; img.data[i*4+3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+}
+const W = 104, H = 84;
+const d0 = noise(W, H, 0.055, 0.055, 11);
+const d1 = noise(W, H, 0.09,  0.22,  37);
+const d2 = noise(W, H, 0.15,  0.075, 73);
+const d3 = noise(W, H, 0.07,  0.14,  131);
+drawLayer('c0', d0, W, H);
+drawLayer('c1', d1, W, H);
+drawLayer('c2', d2, W, H);
+drawLayer('c3', d3, W, H);
+drawResult('cR', d0, d1, d2, d3, W, H);
+
+}</script>

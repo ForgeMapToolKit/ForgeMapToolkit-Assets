@@ -1,0 +1,36 @@
+<svg viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg" font-family="'Poppins',sans-serif">
+  <rect width="680" height="260" fill="#0e0e10"/>
+
+  <text x="24" y="26" fill="#C86FFF" font-size="8.5" font-weight="700" letter-spacing="0.12em">SKYBOX LAYER STACK</text>
+
+  <!-- Layer 1: Atmosphere -->
+  <rect x="24" y="40" width="632" height="46" fill="rgba(200,111,255,0.05)" stroke="rgba(200,111,255,0.25)" stroke-width="1"/>
+  <rect x="24" y="40" width="3" height="46" fill="#C86FFF" opacity="0.8"/>
+  <text x="36" y="57" fill="#C86FFF" font-size="8" font-weight="700" letter-spacing="0.08em">① ATMOSPHERE</text>
+  <text x="36" y="70" fill="#777" font-size="7.5">Color gradient across dome — HorizonColor → ZenithColor. Albedo &amp; Glow textures painted on dome surface.</text>
+  <text x="36" y="80" fill="#444" font-size="7">HorizonHeight · ZenithHeight · Scale · SubtractHeight · SubdivisionsAxis · SubdivisionsHeight · DecalGlowMultiplier</text>
+
+  <!-- + -->
+  <text x="340" y="99" text-anchor="middle" fill="#2a2a2a" font-size="10">+</text>
+
+  <!-- Layer 2: Cirrus -->
+  <rect x="24" y="106" width="632" height="46" fill="rgba(200,111,255,0.03)" stroke="rgba(200,111,255,0.15)" stroke-width="1"/>
+  <rect x="24" y="106" width="3" height="46" fill="rgba(200,111,255,0.55)"/>
+  <text x="36" y="123" fill="rgba(200,111,255,0.8)" font-size="8" font-weight="700" letter-spacing="0.08em">② CIRRUS</text>
+  <text x="36" y="136" fill="#777" font-size="7.5">4 noise layers multiplied together → animated wispy cloud opacity across the dome</text>
+  <text x="36" y="146" fill="#444" font-size="7">CirrusMultiplier · CirrusColor · 4× { frequency, speed, direction }</text>
+
+  <!-- + -->
+  <text x="340" y="165" text-anchor="middle" fill="#2a2a2a" font-size="10">+</text>
+
+  <!-- Layer 3: Planets -->
+  <rect x="24" y="172" width="632" height="46" fill="rgba(255,140,0,0.03)" stroke="rgba(255,140,0,0.15)" stroke-width="1"/>
+  <rect x="24" y="172" width="3" height="46" fill="#ff8c00" opacity="0.6"/>
+  <text x="36" y="189" fill="#ff8c00" font-size="8" font-weight="700" letter-spacing="0.08em">③ PLANETS &amp; STARS</text>
+  <text x="36" y="202" fill="#777" font-size="7.5">Billboard sprites fixed to the dome — suns, moons, planets, star fields. Each samples a UV region from the shared texture atlas.</text>
+  <text x="36" y="212" fill="#444" font-size="7">Position (XYZ) · Rotation · Scale (XY) · Uv (x, y, z, w) · Albedo texture · Glow texture</text>
+
+  <!-- note -->
+  <rect x="24" y="232" width="632" height="22" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+  <text x="36" y="247" fill="#333" font-size="7.5">④ CUMULUS — engine-managed volumetric cloud sprites, not configurable from map data</text>
+</svg>
