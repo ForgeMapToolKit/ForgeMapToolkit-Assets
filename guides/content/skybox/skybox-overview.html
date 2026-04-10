@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="guide-format" content="forge-map-toolkit-v1">
+<title>The Supreme Commander Skybox</title>
+</head>
+<body class="gs-guide-body">
+<h1 class="gs-md-h1">The Supreme Commander Skybox</h1>
+<p class="gs-md-p">Every map exists inside a dome. Most players never consciously register it, but the skybox shapes the mood of everything they see — the color of the light, the sense of scale, the feeling that the world extends beyond the playfield. Get it right and the map feels alive. Neglect it and something is always slightly off, even if nobody can say why.</p>
+<h2 class="gs-md-h2">What it is</h2>
+<h2 class="gs-md-h2">What it is</h2>
+<p class="gs-md-p">Picture your map sitting under a large upside-down bowl. That bowl is the <strong class="gs-md-strong">sky dome</strong> —  a hemisphere of geometry that wraps around the entire scene. Its size is derived from  your map automatically: the radius scales with <code class="gs-md-code-inline">MapSize</code>, and the resolution of the mesh  is controlled by <code class="gs-md-code-inline">SubdivisionsAxis</code> and <code class="gs-md-code-inline">SubdivisionsHeight</code>. You don't place the dome;  it's always there. What you control is how it looks.</p>
+<p class="gs-md-p">The dome has two key elevation thresholds. <code class="gs-md-code-inline">HorizonHeight</code> marks the base — below it,  the dome is invisible and nothing is rendered. <code class="gs-md-code-inline">ZenithHeight</code> marks the top of the  gradient zone. Between those two values, color blends smoothly from <code class="gs-md-code-inline">HorizonColor</code> at  the bottom to <code class="gs-md-code-inline">ZenithColor</code> at the top. Above <code class="gs-md-code-inline">ZenithHeight</code>, <code class="gs-md-code-inline">ZenithColor</code> is applied  fully. That gradient is the foundation everything else is built on.</p>
+<p class="gs-md-p">On top of it sit two optional layers. A <strong class="gs-md-strong">cirrus</strong> system adds animated clouds that drift  across the dome. A <strong class="gs-md-strong">sky objects</strong> layer places flat billboard sprites — suns, moons,  planets, star fields — at fixed positions in the sky. The three layers together,  atmosphere, cirrus, and sky objects, are what a skybox is made of.</p>
+<p class="gs-md-p">!<a class="gs-md-link" href="skybox/Overview/overview-dome.svg" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','skybox/Overview/overview-dome.svg')}else{window.open('skybox/Overview/overview-dome.svg','_blank')}">Sky dome cross-section</a></p>
+<h2 class="gs-md-h2">The three layers</h2>
+<h2 class="gs-md-h2">How to set one up</h2>
+<p class="gs-md-p">Configuring a skybox by hand means editing raw Lua values blind — no preview, no feedback, just restarting the game repeatedly to check each guess. The <strong class="gs-md-strong">Skybox Generator</strong> in the Forge Map Toolkit replaces that process entirely. It shows a live preview of the dome and its gradient, includes a library of 60+ ready-made skyboxes, and writes everything directly into your map file with a single click.</p>
+<p class="gs-md-p">Using the Generator is strongly recommended over manual editing.</p>
+<h2 class="gs-md-h2">Where to go next</h2>
+<p class="gs-md-p">The following guides cover each layer in detail:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">Atmosphere</strong> — dome shape, color gradient, horizon blending</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Cirrus</strong> — the animated cloud layer</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Planets</strong> — suns, moons, stars, and other sky objects</li>
+</ul>
+</body>
+</html>

@@ -22,7 +22,7 @@
             { "Position": { "x": -10800, "y": 1200, "z": -4400 }, "Rotation": 0.0, "Scale": { "x": 32, "y": 32 }, "Uv": { "x": 0.5, "y": 0.0, "z": 0.5, "w": 0.5 } },
             { "Position": { "x": 7700, "y": 1800, "z": 8100 }, "Rotation": 0.0, "Scale": { "x": 24, "y": 24 }, "Uv": { "x": 0.5, "y": 0.0, "z": 0.5, "w": 0.5 } }
         ],
-        "MidRgbColor": { "r": 0.18, "g": 0.16, "b": 0.05, "a": 0 },
+        "MidRgbColor": { "r": 0, "g": 0, "b": 0, "a": 0 },
         "CirrusMultiplier": 3.8,
         "CirrusColor": { "r": 0.55, "g": 0.5, "b": 0.28, "a": 1.0 },
         "CirrusTexture": "/textures/environment/cirrus000.dds",

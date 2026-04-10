@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="guide-format" content="forge-map-toolkit-v1">
+<title>Water Color &amp; Refraction — Advanced</title>
+</head>
+<body class="gs-guide-body">
+<h1 class="gs-md-h1">Water Color &amp; Refraction — Advanced</h1>
+<h2 class="gs-md-h2">Surface color in the shader</h2>
+<pre class="gs-md-pre"><code class="gs-md-code">float factor = clamp(waterDepth, waterLerp.x, waterLerp.y);
+refractedPixels.rgb = lerp(refractedPixels.rgb, waterColor, factor);</code></pre>
+<p class="gs-md-p">Practical implications:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li">At <code class="gs-md-code-inline">waterDepth &lt; waterLerp.x</code>: terrain is fully visible, surface color has no contribution.</li>
+<li class="gs-md-li">At <code class="gs-md-code-inline">waterDepth &gt; waterLerp.y</code>: terrain is fully replaced by <code class="gs-md-code-inline">waterColor</code>.</li>
+<li class="gs-md-li">The transition between them is linear.</li>
+</ul>
+<h2 class="gs-md-h2">ColorLerp calibration</h2>
+<h2 class="gs-md-h2">Refraction pipeline</h2>
+<pre class="gs-md-pre"><code class="gs-md-code">// unaltered background (behind water)
+float4 backGroundPixels = tex2D(RefractionSampler, screenPos);
+
+// mask: units above water surface (multiplied out)
+float mask = saturate(backGroundPixels.a * 255);
+
+// distorted sample using wave normals and depth
+float2 refractionPos = screenPos;
+refractionPos -= sqrt(waterDepth) * refractionScale * N.xz * OneOverW;
+float4 refractedPixels = tex2D(RefractionSampler, refractionPos);
+
+// exclude unit alpha above waterline from refraction
+refractedPixels.rgb = lerp(refractedPixels, backGroundPixels,
+    saturate(refractedPixels.a * 255)).rgb;</code></pre>
+<p class="gs-md-p">Key points:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li">The distortion offset is <code class="gs-md-code-inline">sqrt(waterDepth) * refractionScale * N.xz</code>. The <code class="gs-md-code-inline">sqrt</code> means shallow areas refract less than deep ones even with the same wave amplitude.</li>
+<li class="gs-md-li"><code class="gs-md-code-inline">N.xz</code> is the combined normal from all four wave layers — so refraction distortion follows wave orientation.</li>
+<li class="gs-md-li"><code class="gs-md-code-inline">OneOverW</code> is the perspective correction factor from clip space.</li>
+<li class="gs-md-li">The unit-above-waterline exclusion (<code class="gs-md-code-inline">refractedPixels.a * 255</code>) is a workaround for unit shaders writing alpha into the refraction buffer.</li>
+</ul>
+<p class="gs-md-p">!<a class="gs-md-link" href="water/color-refraction-pipeline.svg" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','water/color-refraction-pipeline.svg')}else{window.open('water/color-refraction-pipeline.svg','_blank')}">Refraction pipeline diagram</a></p>
+<h2 class="gs-md-h2">WaterRamp texture</h2>
+<h3 class="gs-md-h3">Ramp texture format</h3>
+<p class="gs-md-p">The <strong class="gs-md-strong">alpha channel</strong> encodes depth; the <strong class="gs-md-strong">color</strong> encodes the water color at that depth. For stable results the color should be uniform and the alpha should increase linearly from 0 to 1. The first pixel must have alpha = 0 — otherwise the entire map receives a color tint.</p>
+<p class="gs-md-p">A color gradient is also valid for artistic effects, but the alpha linearity constraint on the first pixel always applies.</p>
+<h2 class="gs-md-h2">Advanced water absorption (exponential mode)</h2>
+<p class="gs-md-p">FAF extended the shader with <strong class="gs-md-strong">exponential light absorption</strong>, which is physically more correct than the original linear model. It is controlled via the lighting multiplier:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Lighting multiplier <strong class="gs-md-strong">&lt; 2.2</strong> → original linear absorption</li>
+<li class="gs-md-li">Lighting multiplier <strong class="gs-md-strong">≥ 2.2</strong> → exponential absorption enabled</li>
+</ul>
+<p class="gs-md-p">When switching to exponential mode:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Reduce sun and ambient color to avoid over-brightening the scene</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Double the height distance</strong> between the surface elevation and the abyss elevation — the absorption increases faster under exponential falloff, so the old depth values will look too dark without this adjustment</li>
+</ul>
+<h2 class="gs-md-h2">Low/Medium fidelity color</h2>
+<p class="gs-md-p">For Low and Medium, the color isn't from the map at all:</p>
+<pre class="gs-md-pre"><code class="gs-md-code">// Low:
+return float4(0.1, 0.5, 2.0, alpha);  // hardcoded blue
+
+// Medium:
+float3 waterColorLowFi = float3(0.7647, 0.8784, 0.9647);  // shader constant
+return float4(waterColorLowFi, alpha);</code></pre>
+<p class="gs-md-p">Your <code class="gs-md-code-inline">SurfaceColor</code> setting has zero effect on Low and Medium fidelity rendering.</p>
+</body>
+</html>

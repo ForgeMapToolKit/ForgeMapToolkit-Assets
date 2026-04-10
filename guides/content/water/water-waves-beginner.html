@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="guide-format" content="forge-map-toolkit-v1">
+<title>Water Waves</title>
+</head>
+<body class="gs-guide-body">
+<h1 class="gs-md-h1">Water Waves</h1>
+<p class="gs-md-p">Waves give water its sense of movement and life. In the engine, waves are not simulated physically — instead, four scrolling normal map textures are layered on top of each other to create the <em class="gs-md-em">appearance</em> of complex wave motion. This guide explains how to control them.</p>
+<h2 class="gs-md-h2">What is a normal map (for waves)?</h2>
+<p class="gs-md-p">A normal map is a texture that encodes surface angles rather than colors. For water, each pixel in the normal map represents &quot;this part of the surface is tilted in this direction&quot; — which tells the lighting and reflection system how to render that spot. As this texture scrolls across the water, it looks like waves are moving.</p>
+<p class="gs-md-p">Four of these textures are combined simultaneously, each at a different scale and speed, which creates the layered complexity of real water.</p>
+<h2 class="gs-md-h2">The four wave layers</h2>
+<p class="gs-md-p">The engine always uses exactly <strong class="gs-md-strong">4 wave texture layers</strong>. Each layer has:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">Texture</strong> (<code class="gs-md-code-inline">TexPath</code>) — Which normal map to use</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Repeat rate</strong> (<code class="gs-md-code-inline">NormalRepeat</code>) — How zoomed-in or zoomed-out the texture appears</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Movement</strong> (<code class="gs-md-code-inline">NormalMovement</code>) — Direction and speed the texture scrolls, as X and Z values</li>
+</ul>
+<p class="gs-md-p">!<a class="gs-md-link" href="water/waves-layers.svg" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','water/waves-layers.svg')}else{window.open('water/waves-layers.svg','_blank')}">Four wave layers diagram</a></p>
+<h3 class="gs-md-h3">Repeat rate</h3>
+<p class="gs-md-p">A low repeat rate (e.g. <code class="gs-md-code-inline">0.05</code>) means the texture is stretched very large — you see big, slow wave features. A high rate (e.g. <code class="gs-md-code-inline">0.8</code>) tiles the texture many times — you see fine, small ripples.</p>
+<p class="gs-md-p">The default setup uses one very large layer for broad ocean swells and three smaller layers for mid-scale and fine detail — this is why the ocean looks like it has multiple &quot;frequencies&quot; of waves.</p>
+<h3 class="gs-md-h3">Movement direction and speed</h3>
+<p class="gs-md-p">Mixing different directions across the four layers (so they don't all scroll the same way) creates the chaotic, natural-looking interference pattern of real water.</p>
+<blockquote class="gs-md-blockquote"><strong class="gs-md-strong">Tip:</strong> If all four layers move in the same direction at the same speed, the waves will look obviously artificial — like a conveyor belt. Use varied angles and speeds.</blockquote>
+<h2 class="gs-md-h2">Available wave textures</h2>
+<p class="gs-md-p">The engine ships with these pre-made wave normal maps:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><code class="gs-md-code-inline">waves1_400m.dds</code> — Very large scale, broad ocean swells</li>
+<li class="gs-md-li"><code class="gs-md-code-inline">waves1_120m.dds</code> — Medium scale, standard ocean chop</li>
+<li class="gs-md-li"><code class="gs-md-code-inline">waves1_40m.dds</code> — Fine scale, surface ripples</li>
+</ul>
+<p class="gs-md-p">You can use the same texture on multiple layers at different repeat rates and movement directions — this is actually what the defaults do.</p>
+<h3 class="gs-md-h3">Higher quality wave textures (FAF)</h3>
+<p class="gs-md-p">FAF provides higher quality versions of these wave textures in the <code class="gs-md-code-inline">textures/engine</code> directory. You can access them by unpacking the <code class="gs-md-code-inline">textures.nx2</code> archive. Using these gives noticeably better results at High fidelity compared to the original engine textures.</p>
+<h2 class="gs-md-h2">What makes waves look good?</h2>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Low movement speeds</li>
+<li class="gs-md-li">High repeat rates on the fine layers (lots of tiny ripples, barely moving)</li>
+<li class="gs-md-li">Lower repeat rates on broad layers (slow, gentle swells)</li>
+</ul>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Faster movement speeds</li>
+<li class="gs-md-li">Mix at least two very different scales (one big, one small)</li>
+<li class="gs-md-li">Slightly different directions per layer</li>
+</ul>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Movement mostly in one axis (along the river direction)</li>
+<li class="gs-md-li">Medium repeat rates</li>
+<li class="gs-md-li">Moderate speeds</li>
+</ul>
+<h2 class="gs-md-h2">Wave crests</h2>
+<p class="gs-md-p">When multiple wave layers align at a point, their combined values can exceed a threshold — and the shader renders that spot as a <strong class="gs-md-strong">white wave crest</strong>. This is automatic and is not a separate parameter you set. It emerges from the wave textures interacting with each other.</p>
+<p class="gs-md-p">The appearance of wave crests depends on your wave texture choices and speeds. More chaotic movement = more frequent and scattered crests.</p>
+</body>
+</html>

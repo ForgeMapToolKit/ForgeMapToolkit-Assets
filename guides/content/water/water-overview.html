@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="guide-format" content="forge-map-toolkit-v1">
+<title>Water Overview — Advanced</title>
+</head>
+<body class="gs-guide-body">
+<h1 class="gs-md-h1">Water Overview — Advanced</h1>
+<h2 class="gs-md-h2">File format structure</h2>
+<p class="gs-md-p">Water data is stored in the binary <code class="gs-md-code-inline">.scmap</code> file. The <code class="gs-md-code-inline">WaterShader.cs</code> loader reads the water block in this order:</p>
+<pre class="gs-md-pre"><code class="gs-md-code">HasWater          : byte (0 or 1)
+Elevation         : float32
+ElevationDeep     : float32
+ElevationAbyss    : float32
+SurfaceColor      : Vector3 (3× float32)
+ColorLerp         : Vector2 (2× float32)
+RefractionScale   : float32
+FresnelBias       : float32   ← unused by shader
+FresnelPower      : float32   ← unused by shader
+UnitReflection    : float32
+SkyReflection     : float32
+SunShininess      : float32
+SunStrength       : float32
+SunDirection      : Vector3
+SunColor          : Vector3
+SunReflection     : float32   
+SunGlow           : float32   
+TexPathCubemap    : null-terminated string
+TexPathWaterRamp  : null-terminated string
+NormalRepeat[0..3]: 4× float32  (all four repeat rates, then wave texture blocks follow)
+WaveTexture[0..3] : 4× WaveTexture structs</code></pre>
+<p class="gs-md-p">Note: <code class="gs-md-code-inline">HasWater = false</code> does <strong class="gs-md-strong">not</strong> skip the elevation floats. The loader reads them regardless and applies defaults if the values are ≤ 0. This means elevation data is always present in the file, even on dry maps. Nonetheless, those vlaues doesnt change anything about the map.</p>
+<p class="gs-md-p">!<a class="gs-md-link" href="water/overview-binary.svg" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','water/overview-binary.svg')}else{window.open('water/overview-binary.svg','_blank')}">Binary read order diagram</a></p>
+<h2 class="gs-md-h2">Fidelity levels</h2>
+<div class="gs-md-table-wrap"><table class="gs-md-table"><thead class="gs-md-thead"><tr class="gs-md-tr"><th class="gs-md-th">Technique</th><th class="gs-md-th">Fidelity</th><th class="gs-md-th">Pixel Shader</th><th class="gs-md-th">What renders</th></tr></thead><tbody><tr class="gs-md-tr"><td class="gs-md-td"><code class="gs-md-code-inline">Water_LowFidelity</code></td><td class="gs-md-td"><code class="gs-md-code-inline">0x00</code></td><td class="gs-md-td">ps_2_0</td><td class="gs-md-td">Flat color from <code class="gs-md-code-inline">UtilityTextureC.g</code>, alpha-blended. Second pass adds wave crests via normal map alpha.</td></tr><tr class="gs-md-tr"><td class="gs-md-td"><code class="gs-md-code-inline">Water_MedFidelity</code></td><td class="gs-md-td"><code class="gs-md-code-inline">0x01</code></td><td class="gs-md-td">ps_2_0</td><td class="gs-md-td">Same as low but uses <code class="gs-md-code-inline">waterColorLowFi</code> constant instead of the hardcoded blue. Wave crest pass identical.</td></tr><tr class="gs-md-tr"><td class="gs-md-td"><code class="gs-md-code-inline">Water_HighFidelity</code></td><td class="gs-md-td"><code class="gs-md-code-inline">0x02</code></td><td class="gs-md-td">ps_2_a</td><td class="gs-md-td">Full deferred-style: refraction, reflection, Fresnel, sun specular, foam, shadow.</td></tr></tbody></table></div>
+<p class="gs-md-p">The engine selects the technique automatically based on graphics settings. Map data is only meaningful for High Fidelity.</p>
+</body>
+</html>

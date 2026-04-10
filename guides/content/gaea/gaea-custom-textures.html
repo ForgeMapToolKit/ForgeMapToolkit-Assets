@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="guide-format" content="forge-map-toolkit-v1">
+<title>Gaea Tutorial: Creating Custom Textures</title>
+</head>
+<body class="gs-guide-body">
+<h1 class="gs-md-h1">Gaea Tutorial: Creating Custom Textures</h1>
+<p class="gs-md-p">The previous texturing tutorials focused on the large-scale work of colouring and texturing the map as a whole. This tutorial covers a more targeted application: using Gaea to create the <strong class="gs-md-strong">tileable textures</strong> themselves — the small repeating images you assign to stratum layers in the FAF editor.</p>
+<p class="gs-md-p">Creating textures in Gaea allows you to tailor them precisely to your map, without navigating licensing issues or relying on stock assets.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Prerequisites</h2>
+<p class="gs-md-p">This tutorial assumes familiarity with Gaea and the earlier tutorials in this series. In particular:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><a class="gs-md-link" href="gaea-basics.md" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','gaea-basics.md')}else{window.open('gaea-basics.md','_blank')}">Gaea Basics</a> — node types, graph structure, export workflow</li>
+<li class="gs-md-li"><a class="gs-md-link" href="gaea-texturing.md" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','gaea-texturing.md')}else{window.open('gaea-texturing.md','_blank')}">Texturing in Gaea</a> — colour nodes and the SatMap/CLUTer workflow</li>
+</ul>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Requirements for Tileable Textures</h2>
+<p class="gs-md-p">For a texture to work well in the FAF editor it must meet two requirements:</p>
+<ol class="gs-md-ol">
+<li class="gs-md-li"><strong class="gs-md-strong">Tileable</strong> — repeating the texture produces no visible seams</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Accompanied by a normal map</strong> — Gaea can generate this directly</li>
+</ol>
+<p class="gs-md-p">For resolution: <strong class="gs-md-strong">512 px</strong> textures generally suffice. <strong class="gs-md-strong">1k</strong> textures are possible at no extra effort in Gaea, since the export resolution is set at build time, not during design.</p>
+<p class="gs-md-p">Note that texture file sizes increase significantly at higher resolutions. 512 px is a practical default.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Making a Texture Tileable</h2>
+<p class="gs-md-p">The <code class="gs-md-code-inline">Seamless</code> node adjusts the edges of any texture to ensure it tiles without visible seams. However, there are some subtleties to its correct use.</p>
+<h3 class="gs-md-h3">For Greyscale (Terrain) Data</h3>
+<p class="gs-md-p">Connecting a terrain node → <code class="gs-md-code-inline">Seamless</code> node works directly. This produces a tileable heightmap, from which a normal map can be generated using the <code class="gs-md-code-inline">Normal Map</code> node.</p>
+<h3 class="gs-md-h3">For Colour Data</h3>
+<p class="gs-md-p">Colour nodes in Gaea produce 3-channel outputs (RGB). The <code class="gs-md-code-inline">Seamless</code> node does not accept 3-channel colour on its <em class="gs-md-em">primary</em> input — but it <strong class="gs-md-strong">does</strong> accept colour data on its <em class="gs-md-em">secondary</em> input.</p>
+<p class="gs-md-p">The correct approach:</p>
+<ol class="gs-md-ol">
+<li class="gs-md-li">Finalise the colour output in a colour or <code class="gs-md-code-inline">Combine</code> node</li>
+<li class="gs-md-li">Connect the underlying <strong class="gs-md-strong">greyscale terrain</strong> to the <strong class="gs-md-strong">primary input</strong> of <code class="gs-md-code-inline">Seamless</code></li>
+<li class="gs-md-li">Connect the <strong class="gs-md-strong">colour output</strong> to the <strong class="gs-md-strong">secondary input</strong> of <code class="gs-md-code-inline">Seamless</code></li>
+</ol>
+<p class="gs-md-p">When rendered, this produces two export files: one for the greyscale terrain (used for the normal map) and one for the colour layer — both seamlessly tileable. The secondary input exists specifically for this purpose.</p>
+<blockquote class="gs-md-blockquote"><strong class="gs-md-strong">Note:</strong> The older workaround using <code class="gs-md-code-inline">RGBSplit</code> / <code class="gs-md-code-inline">RGBMix</code> nodes to manually split and rejoin the colour channels is no longer needed. The secondary input of <code class="gs-md-code-inline">Seamless</code> handles colour data directly as of Gaea's current versions.</blockquote>
+<h3 class="gs-md-h3">Adding Baked Lighting</h3>
+<p class="gs-md-p">Because <code class="gs-md-code-inline">Seamless</code> applied to colour data outputs a flat colour without terrain shadows, the result can look artificially even. To bake lighting into the texture, connect the terrain output to a <code class="gs-md-code-inline">Light</code> node and composite the result onto the colour layer before export.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Generating a Normal Map</h2>
+<p class="gs-md-p">Connect the seamless terrain output (greyscale) to a <code class="gs-md-code-inline">Normal Map</code> node. This produces a standard tangent-space normal map compatible with the FAF editor.</p>
+<p class="gs-md-p">Ensure that the <code class="gs-md-code-inline">Seamless</code> node used for the terrain sits <em class="gs-md-em">before</em> the <code class="gs-md-code-inline">Normal Map</code> node in the chain — not after. A non-seamless normal map will produce visible seams in-game even if the albedo texture does not.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Example: Ice Texture for Project Albus</h2>
+<p class="gs-md-p">For Project Albus, the goal was an ice texture with natural cracks, colour variation, and traces of snow or scuffed ice.</p>
+<p class="gs-md-p">!<a class="gs-md-link" href="/images/mapping/gaea/texturing/projectalbusice_comp.png" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','/images/mapping/gaea/texturing/projectalbusice_comp.png')}else{window.open('/images/mapping/gaea/texturing/projectalbusice_comp.png','_blank')}">projectalbusice_comp.png</a></p>
+<blockquote class="gs-md-blockquote"><em class="gs-md-em">Figure 5: Custom ice texture created for Project Albus. Left: colour output. Right: corresponding normal map.</em></blockquote>
+<h3 class="gs-md-h3">Base Terrain</h3>
+<p class="gs-md-p">Two <code class="gs-md-code-inline">Voronoi</code> nodes were used at different scales:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">Main node:</strong> <code class="gs-md-code-inline">Voronoi [Voronoi: Scale 82, Jitter 45, Seed 102163], [Warp: Complex, Freq 10, Amp 17, Oct 12], [Advanced: ScaleX 1.0, ScaleY 1.0, Funct Euclidian, Form D], [Clamp: 0, 2]</code></li>
+<li class="gs-md-li"><strong class="gs-md-strong">Secondary node</strong> (adjustments from main only): <code class="gs-md-code-inline">Warp Amp 14, ScaleX 2.0, ScaleY 2.0</code></li>
+</ul>
+<p class="gs-md-p">The key setting is the <code class="gs-md-code-inline">Form D</code> mode under Advanced Settings. The <code class="gs-md-code-inline">Form</code> parameter selects the distance function the Voronoi algorithm uses — each mode produces a structurally different pattern. <code class="gs-md-code-inline">Form D</code> produces elongated, crack-like forms appropriate for ice or fractured rock. Other modes (<code class="gs-md-code-inline">A</code>, <code class="gs-md-code-inline">B</code>, <code class="gs-md-code-inline">C</code>) tend toward rounder cell boundaries. Changing <code class="gs-md-code-inline">Form</code> is more significant than adjusting <code class="gs-md-code-inline">Scale</code> or <code class="gs-md-code-inline">Jitter</code> — try each mode before fine-tuning other parameters.</p>
+<p class="gs-md-p">The two nodes were blended using <code class="gs-md-code-inline">Combine, Add, 14%</code>. The low blend strength adds secondary detail without overwhelming the main crack structure.</p>
+<h3 class="gs-md-h3">Normal Map</h3>
+<p class="gs-md-p">The output of the combined Voronoi nodes feeds directly into a <code class="gs-md-code-inline">Normal Map</code> node, producing a matching normal map.</p>
+<h3 class="gs-md-h3">Colour Design</h3>
+<p class="gs-md-p">Several <code class="gs-md-code-inline">Data</code> nodes (<code class="gs-md-code-inline">Texture</code>, <code class="gs-md-code-inline">Soil</code>, <code class="gs-md-code-inline">SurfTex</code>) were used as inputs to <code class="gs-md-code-inline">QuickColor</code> and <code class="gs-md-code-inline">SatMap</code> nodes to produce colour variation based on surface characteristics rather than elevation alone. Multiple stages of <code class="gs-md-code-inline">QuickColor</code> nodes with slightly different inputs and colour settings were blended together for more complex variation. White highlights were added using <code class="gs-md-code-inline">SurfTex</code> outputs.</p>
+<p class="gs-md-p">Broad colour corrections were applied at the end using the <code class="gs-md-code-inline">ColorFX</code> node: brightness, contrast, HSL, and autolevels. Lighter and darker variants of the texture were produced by duplicating the graph and adjusting the final <code class="gs-md-code-inline">ColorFX</code> node.</p>
+<h3 class="gs-md-h3">Final Graph</h3>
+<p class="gs-md-p">!<a class="gs-md-link" href="/images/mapping/gaea/texturing/projectalbusicegraph.png" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','/images/mapping/gaea/texturing/projectalbusicegraph.png')}else{window.open('/images/mapping/gaea/texturing/projectalbusicegraph.png','_blank')}">projectalbusicegraph.png</a></p>
+<blockquote class="gs-md-blockquote"><em class="gs-md-em">Figure 6: The complete node graph for the ice texture. The two <code class="gs-md-code-inline">Seamless</code> nodes connected directly to the <code class="gs-md-code-inline">Voronoi</code> nodes are bypassed — they were kept in the graph to illustrate the older workaround, but are not active in the final setup.</em></blockquote>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">General Workflow</h2>
+<ol class="gs-md-ol">
+<li class="gs-md-li"><strong class="gs-md-strong">Design the base terrain</strong> using noise or pattern nodes (<code class="gs-md-code-inline">Voronoi</code>, <code class="gs-md-code-inline">Perlin</code>, <code class="gs-md-code-inline">Ridgemap</code>, etc.)</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Generate the normal map</strong> from the greyscale terrain</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Design the colour</strong> using <code class="gs-md-code-inline">QuickColor</code>, <code class="gs-md-code-inline">CLUTer</code>, or <code class="gs-md-code-inline">SatMap</code> with <code class="gs-md-code-inline">Data</code> node inputs for variation</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Apply seamless tiling</strong> using the <code class="gs-md-code-inline">Seamless</code> node with colour on the secondary input</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Bake lighting</strong> if desired using a <code class="gs-md-code-inline">Light</code> node</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Apply final colour corrections</strong> with <code class="gs-md-code-inline">ColorFX</code></li>
+<li class="gs-md-li"><strong class="gs-md-strong">Export</strong> at the desired resolution (512px or 1k recommended)</li>
+</ol>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Remaining Questions</h2>
+<p class="gs-md-p">If you are stuck, ask in <strong class="gs-md-strong">#mapping-general</strong> on the <a class="gs-md-link" href="https://discord.gg/6F54xXrEkb" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','https://discord.gg/6F54xXrEkb')}else{window.open('https://discord.gg/6F54xXrEkb','_blank')}">FAF Discord</a>. You can also contact IndexLibrorum (Prohibitorum) directly on Discord, or leave a message on the forum.</p>
+</body>
+</html>

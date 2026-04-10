@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="guide-format" content="forge-map-toolkit-v1">
+<title>Wave Generators — Advanced</title>
+</head>
+<body class="gs-guide-body">
+<h1 class="gs-md-h1">Wave Generators — Advanced</h1>
+<h2 class="gs-md-h2">Binary serialization</h2>
+<pre class="gs-md-pre"><code class="gs-md-code">TextureName    : null-terminated string
+RampName       : null-terminated string
+Position       : Vector3 (3× float32)
+Rotation       : float32
+Velocity       : Vector3 (3× float32)
+LifetimeFirst  : float32
+LifetimeSecond : float32
+PeriodFirst    : float32
+PeriodSecond   : float32
+ScaleFirst     : float32
+ScaleSecond    : float32
+FrameCount     : float32
+FrameRateFirst : float32
+FrameRateSecond: float32
+StripCount     : float32</code></pre>
+<p class="gs-md-p">Total fixed-size data: <code class="gs-md-code-inline">68 bytes</code> (17× float32 / int32). The two null-terminated strings before it are variable length. The <code class="gs-md-code-inline">Skip()</code> method confirms this:</p>
+<pre class="gs-md-pre"><code class="gs-md-code">public static void Skip(BinaryReader Stream)
+{
+    Stream.SeekSkipNull();   // skip TextureName
+    Stream.SeekSkipNull();   // skip RampName
+    Stream.BaseStream.Position += 68;  // skip all floats
+}</code></pre>
+<p class="gs-md-p">!<a class="gs-md-link" href="water/generators-binary.svg" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','water/generators-binary.svg')}else{window.open('water/generators-binary.svg','_blank')}">Binary layout diagram</a></p>
+<h2 class="gs-md-h2">Property ID caching</h2>
+<pre class="gs-md-pre"><code class="gs-md-code">propertyID = Shader.PropertyToID(TextureName + RampName);</code></pre>
+<p class="gs-md-p">On load, a Unity shader property ID is cached from the concatenation of both texture names. This is a performance optimization — <code class="gs-md-code-inline">Shader.PropertyToID</code> is faster than string lookups at runtime. If you have generators sharing the same texture+ramp combination, they'll share the same <code class="gs-md-code-inline">propertyID</code>.</p>
+<h2 class="gs-md-h2">All fields are float32, not int</h2>
+<p class="gs-md-p">Note that <code class="gs-md-code-inline">FrameCount</code>, <code class="gs-md-code-inline">FrameRateFirst</code>, <code class="gs-md-code-inline">FrameRateSecond</code>, and <code class="gs-md-code-inline">StripCount</code> are all declared as <code class="gs-md-code-inline">float</code>, not <code class="gs-md-code-inline">int</code>:</p>
+<pre class="gs-md-pre"><code class="gs-md-code">public float FrameCount;
+public float FrameRateFirst;
+public float FrameRateSecond;
+public float StripCount;</code></pre>
+<p class="gs-md-p">When writing custom parsers, don't read these as integers — they serialize as IEEE 754 float32, even if their logical values are always whole numbers.</p>
+<h2 class="gs-md-h2">Randomization model</h2>
+<p class="gs-md-p">The generator uses uniform random ranges for three properties:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Lifetime: <code class="gs-md-code-inline">random(LifetimeFirst, LifetimeSecond)</code> per sprite</li>
+<li class="gs-md-li">Period: <code class="gs-md-code-inline">random(PeriodFirst, PeriodSecond)</code> between emissions</li>
+<li class="gs-md-li">Scale: <code class="gs-md-code-inline">random(ScaleFirst, ScaleSecond)</code> per sprite</li>
+</ul>
+<p class="gs-md-p">Each emitted sprite gets independently randomized values. This is done at the engine particle system level, not in the shader. The shader only handles rendering the resulting sprites.</p>
+<h2 class="gs-md-h2">Velocity vs. Rotation</h2>
+<h2 class="gs-md-h2">What's in the map file vs. runtime</h2>
+<h2 class="gs-md-h2">Count encoding</h2>
+<p class="gs-md-p">Wave generators are stored as a counted array in the scmap format. The count (uint32) precedes the generator block. To add or remove generators, update the count prefix accordingly — mismatches will corrupt the file or cause silent truncation.</p>
+</body>
+</html>

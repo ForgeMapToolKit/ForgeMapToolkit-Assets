@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="guide-format" content="forge-map-toolkit-v1">
+<title>Gaea Tutorial: A Basic Introduction to Mapping with Gaea</title>
+</head>
+<body class="gs-guide-body">
+<h1 class="gs-md-h1">Gaea Tutorial: A Basic Introduction to Mapping with Gaea</h1>
+<p class="gs-md-p">The various map projects made possible by Quadspinner's Gaea demonstrate how powerful a terrain design application can be for FAF mapping. Gaea is an industry standard that significantly speeds up the creation of heightmaps, masks, and decals. Because of FAF's peculiarities and the fact that the game is more than a decade old, the process of producing these assets is a bit involved. This tutorial discusses the basics of Gaea and how it can be used to create the main heightmap for your terrain.</p>
+<p class="gs-md-p">!<a class="gs-md-link" href="/images/mapping/gaea/basics/luminarybreakdown.jpg" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','/images/mapping/gaea/basics/luminarybreakdown.jpg')}else{window.open('/images/mapping/gaea/basics/luminarybreakdown.jpg','_blank')}">luminarybreakdown.jpg</a></p>
+<blockquote class="gs-md-blockquote"><em class="gs-md-em">Figure 1: A breakdown of the map Project Luminary, showing all the assets generated in Gaea. Some stratum textures are stock FAF textures and are included here to illustrate the different components of the map.</em></blockquote>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Prerequisites</h2>
+<p class="gs-md-p">This tutorial assumes a basic understanding of image editing and FAF mapping. It is also recommended that you familiarise yourself with the concept of <em class="gs-md-em">visual node-based programming</em>. <a class="gs-md-link" href="https://www.youtube.com/watch?v=1A1xXfTlKqM" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','https://www.youtube.com/watch?v=1A1xXfTlKqM')}else{window.open('https://www.youtube.com/watch?v=1A1xXfTlKqM','_blank')}">This 6-minute video</a> is a good starting point, as is the <a class="gs-md-link" href="https://docs.quadspinner.com/Guide/index.html" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','https://docs.quadspinner.com/Guide/index.html')}else{window.open('https://docs.quadspinner.com/Guide/index.html','_blank')}">official Gaea documentation</a>.</p>
+<h3 class="gs-md-h3">Required Tools</h3>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">Gaea</strong> — the Indie version is free and sufficient for maps up to 20 km. <a class="gs-md-link" href="https://quadspinner.com/download" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','https://quadspinner.com/download')}else{window.open('https://quadspinner.com/download','_blank')}">Download here.</a></li>
+<li class="gs-md-li"><strong class="gs-md-strong">An image editor</strong> — Photoshop, GIMP, or the free online alternative <a class="gs-md-link" href="https://www.photopea.com/" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','https://www.photopea.com/')}else{window.open('https://www.photopea.com/','_blank')}">Photopea</a></li>
+<li class="gs-md-li"><strong class="gs-md-strong">The FAF map editor</strong></li>
+</ul>
+<blockquote class="gs-md-blockquote">Footnotes are marked as <code class="gs-md-code-inline">[0]</code> where needed and collected at the bottom of the tutorial.</blockquote>
+<blockquote class="gs-md-blockquote">When specific nodes are referenced, they are highlighted like this: <code class="gs-md-code-inline">Node</code>. Specific parameters are written like this: <code class="gs-md-code-inline">Slope, 30, 90, 0</code>, meaning a <code class="gs-md-code-inline">Slope</code> node with Min 30, Max 90, Falloff 0.</blockquote>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Introducing Gaea</h2>
+<p class="gs-md-p">Gaea is a graph-based application for creating terrain, focused on simulating realistic erosion. Different nodes are linked to one another to create complex shapes and structures. While working in Gaea, you will navigate between several panels.</p>
+<h3 class="gs-md-h3">The Workspace</h3>
+<p class="gs-md-p">A typical workspace in Gaea consists of:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">Viewport</strong> — shows the terrain or mask in 3D. Can be rotated, scaled, and panned. Press the <code class="gs-md-code-inline">2D</code> button in the viewport toolbar for a top-down view.</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Graph surface</strong> — where nodes and their connections are displayed. Clicking a node shows its contents in the viewport.</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Properties panel</strong> — appears when you click a node; lets you adjust its parameters.</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Main toolbar</strong> — contains the save button, viewport resolution selector, and build controls.</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Toolbox</strong> — contains all available nodes, grouped and colour-coded by type.</li>
+</ul>
+<p class="gs-md-p">!<a class="gs-md-link" href="/images/mapping/gaea/basics/workspace.png" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','/images/mapping/gaea/basics/workspace.png')}else{window.open('/images/mapping/gaea/basics/workspace.png','_blank')}">workspace.png</a></p>
+<blockquote class="gs-md-blockquote"><em class="gs-md-em">Figure 2: Typical Gaea workspace. Red: Main toolbar. Orange: Toolbox. Yellow: Viewport and viewport toolbar. Green: Graph surface. Blue: Properties panel.</em></blockquote>
+<blockquote class="gs-md-blockquote"><strong class="gs-md-strong">Tip:</strong> Lock the viewport to a specific node by selecting it and pressing <code class="gs-md-code-inline">F</code>. A green circle appears on the node to indicate it is locked. This is very useful when adjusting parameters early in the chain while watching the result further downstream. Press <code class="gs-md-code-inline">F</code> again to unlock.</blockquote>
+<p class="gs-md-p">The <strong class="gs-md-strong">resolution selector</strong> in the main toolbar is important: Gaea recalculates the terrain every time you switch resolution. Resolution can drastically affect the shape of the terrain — elements may shift or change form. It is generally recommended to work at the resolution you intend to export.</p>
+<p class="gs-md-p">The <strong class="gs-md-strong">save button</strong> has a small <code class="gs-md-code-inline">(+)</code> button next to it. Clicking it creates a versioned copy of your project (e.g. <code class="gs-md-code-inline">Project Luminary V1</code> → <code class="gs-md-code-inline">V1001</code> → <code class="gs-md-code-inline">V1002</code>). Use this frequently. Gaea's undo/redo has historically been unreliable, and versioned saves are your safety net. The save files are very small — do not hesitate to create new versions.</p>
+<hr class="gs-md-hr" />
+<h3 class="gs-md-h3">Nodes and Graphs</h3>
+<p class="gs-md-p">Nodes are colour-coded by type:</p>
+<div class="gs-md-table-wrap"><table class="gs-md-table"><thead class="gs-md-thead"><tr class="gs-md-tr"><th class="gs-md-th">Colour</th><th class="gs-md-th">Type</th><th class="gs-md-th">Examples</th></tr></thead><tbody><tr class="gs-md-tr"><td class="gs-md-td">Green</td><td class="gs-md-td">Terrain primitives</td><td class="gs-md-td"><code class="gs-md-code-inline">Mountain</code>, <code class="gs-md-code-inline">Dunes</code>, <code class="gs-md-code-inline">Canyon</code>, <code class="gs-md-code-inline">Crater</code>, <code class="gs-md-code-inline">Plates</code></td></tr><tr class="gs-md-tr"><td class="gs-md-td">Light blue / Teal</td><td class="gs-md-td">Transform and adjustment nodes</td><td class="gs-md-td"><code class="gs-md-code-inline">Combine</code>, <code class="gs-md-code-inline">Transform</code>, <code class="gs-md-code-inline">Warp</code>, <code class="gs-md-code-inline">Blur</code></td></tr><tr class="gs-md-tr"><td class="gs-md-td">Light/dark orange</td><td class="gs-md-td">Erosion nodes</td><td class="gs-md-td"><code class="gs-md-code-inline">Erosion</code>, <code class="gs-md-code-inline">Wizard</code>, <code class="gs-md-code-inline">Thermal</code></td></tr><tr class="gs-md-tr"><td class="gs-md-td">Darker orange</td><td class="gs-md-td">Data nodes — select terrain features</td><td class="gs-md-td"><code class="gs-md-code-inline">Slope</code>, <code class="gs-md-code-inline">Height</code>, <code class="gs-md-code-inline">Curvature</code>, <code class="gs-md-code-inline">Soil</code>, <code class="gs-md-code-inline">Flow</code></td></tr><tr class="gs-md-tr"><td class="gs-md-td">Purple</td><td class="gs-md-td">Colour nodes</td><td class="gs-md-td"><code class="gs-md-code-inline">QuickColor</code>, <code class="gs-md-code-inline">SatMap</code>, <code class="gs-md-code-inline">CLUTer</code>, <code class="gs-md-code-inline">ColorFX</code></td></tr></tbody></table></div>
+<p class="gs-md-p">The <code class="gs-md-code-inline">Combine</code> node changes from teal to purple when used to blend colour layers.</p>
+<p class="gs-md-p">Nodes have one or more <strong class="gs-md-strong">inputs</strong> and <strong class="gs-md-strong">outputs</strong>. Hovering over a port shows its name and whether a connection is required. Required ports match the node's colour; optional ports are grey. Many nodes also have a dedicated <strong class="gs-md-strong">mask input</strong>, always shown in purple, which restricts the node's effect to the area defined by the connected mask node.</p>
+<p class="gs-md-p">Node states:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">Red dotted border</strong> — improperly connected or errored</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Blue dotted border</strong> — not yet rendered; click to calculate</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Solid border</strong> — rendered successfully</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Blue glow</strong> — currently selected</li>
+</ul>
+<p class="gs-md-p">!<a class="gs-md-link" href="/images/mapping/gaea/basics/nodes.png" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','/images/mapping/gaea/basics/nodes.png')}else{window.open('/images/mapping/gaea/basics/nodes.png','_blank')}">nodes.png</a></p>
+<blockquote class="gs-md-blockquote"><em class="gs-md-em">Figure 4: Left to right: a properly connected selected node, an unrendered node, and a node that produced an error. Note the three inputs (one of which is a mask port) and one output on the first node.</em></blockquote>
+<blockquote class="gs-md-blockquote"><strong class="gs-md-strong">Tip:</strong> If Gaea gets stuck in an error it cannot resolve, select the whole graph and press the <em class="gs-md-em">Force a Refresh</em> button at the bottom right of the graph surface. If that fails, double-check connections — a common mistake is connecting to a secondary rather than a primary input. If all else fails, restart Gaea.</blockquote>
+<hr class="gs-md-hr" />
+<h3 class="gs-md-h3">Node Parameters</h3>
+<p class="gs-md-p">Each node has a set of parameters visible in the Properties panel when the node is selected. Most parameters include a small randomisation button (<code class="gs-md-code-inline">?</code>) that generates a random value, useful for quickly exploring variations.</p>
+<p class="gs-md-p">At the bottom right of the Properties panel are <strong class="gs-md-strong">modifier buttons</strong> — small icons that open additional adjustment layers stacked onto the node. Common modifiers include <code class="gs-md-code-inline">Clamp</code>, <code class="gs-md-code-inline">Raise</code>, and <code class="gs-md-code-inline">Warp</code>. These modifiers behave like hidden nodes inserted between the current node and whatever it feeds into.</p>
+<p class="gs-md-p">All node outputs are essentially greyscale images. Greyscale values can serve as selections: white areas receive the full effect of a downstream node; black areas receive none. Values in between correspond to a proportional effect.</p>
+<p class="gs-md-p">This principle underlies the mask system: feeding a node's output into the mask port of another node restricts that node's effect to the white regions of the mask.</p>
+<p class="gs-md-p">!<a class="gs-md-link" href="/images/mapping/gaea/basics/masks2_copy.png" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','/images/mapping/gaea/basics/masks2_copy.png')}else{window.open('/images/mapping/gaea/basics/masks2_copy.png','_blank')}">masks2_copy.png</a></p>
+<blockquote class="gs-md-blockquote"><em class="gs-md-em">Figure 12: Erosion applied to only half a mountain using a mask. Panel 2 and 3 show the same node in different display modes. The <code class="gs-md-code-inline">Fold</code> node was used to slightly alter the <code class="gs-md-code-inline">Mountain</code> result and does not affect the masking principle.</em></blockquote>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Generating Terrain</h2>
+<h3 class="gs-md-h3">Primitive Nodes</h3>
+<p class="gs-md-p">The starting point for most terrains is one or more <strong class="gs-md-strong">primitive nodes</strong> — nodes that generate a base terrain shape from scratch. Common examples include <code class="gs-md-code-inline">Mountain</code>, <code class="gs-md-code-inline">Dunes</code>, <code class="gs-md-code-inline">Canyon</code>, <code class="gs-md-code-inline">Crater</code>, <code class="gs-md-code-inline">Badlands</code>, and <code class="gs-md-code-inline">Plates</code>. Each accepts a variety of parameters and a seed value for randomisation.</p>
+<p class="gs-md-p">Primitives are generally combined and modified using adjustment nodes such as <code class="gs-md-code-inline">Combine</code>, <code class="gs-md-code-inline">Transform</code>, <code class="gs-md-code-inline">Warp</code>, and <code class="gs-md-code-inline">Blur</code>, and then subjected to erosion.</p>
+<h3 class="gs-md-h3">Erosion</h3>
+<p class="gs-md-p">Erosion nodes are the most powerful tools in Gaea for producing realistic terrain. The two most commonly used are:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong"><code class="gs-md-code-inline">Erosion</code></strong> — a full hydraulic and thermal erosion simulation. Produces realistic riverbeds, sediment deposits, and cliff faces.</li>
+<li class="gs-md-li"><strong class="gs-md-strong"><code class="gs-md-code-inline">Wizard</code></strong> — a simplified erosion node that is easier to control and suitable for most FAF mapping purposes.</li>
+</ul>
+<p class="gs-md-p">Erosion is computationally expensive. Working at a lower resolution during design and switching to a higher resolution only for final export is a practical approach.</p>
+<h3 class="gs-md-h3">Creating Symmetry</h3>
+<p class="gs-md-p">FAF competitive maps require symmetry. Gaea does not produce symmetric terrain by default, but this can be achieved using the <code class="gs-md-code-inline">Flip</code> and <code class="gs-md-code-inline">Combine</code> nodes.</p>
+<p class="gs-md-p">The <code class="gs-md-code-inline">Flip</code> node supports three modes: <em class="gs-md-em">Horizontal</em>, <em class="gs-md-em">Vertical</em>, and <em class="gs-md-em">Both</em>. Combining the flipped copy with the original yields a symmetric heightmap.</p>
+<p class="gs-md-p">!<a class="gs-md-link" href="/images/mapping/gaea/basics/mirroring.png" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','/images/mapping/gaea/basics/mirroring.png')}else{window.open('/images/mapping/gaea/basics/mirroring.png','_blank')}">mirroring.png</a></p>
+<blockquote class="gs-md-blockquote"><em class="gs-md-em">Figure 13: Three types of symmetry using the <code class="gs-md-code-inline">Flip</code> node. <code class="gs-md-code-inline">Combine, Add, 100%</code> was used in each case.</em></blockquote>
+<p class="gs-md-p">For more complex symmetry (rotational, point, diagonal), multiple <code class="gs-md-code-inline">Flip</code> and <code class="gs-md-code-inline">Combine</code> nodes can be chained accordingly.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Rendering Your Heightmap</h2>
+<p class="gs-md-p">When your terrain is complete, mark the final node for export by selecting it and pressing <code class="gs-md-code-inline">F3</code>, or by right-clicking and choosing <em class="gs-md-em">Mark for Export</em>. The marked node will appear under the <strong class="gs-md-strong">Build</strong> tab in the top right.</p>
+<p class="gs-md-p">Adjust the build settings as follows:</p>
+<div class="gs-md-table-wrap"><table class="gs-md-table"><thead class="gs-md-thead"><tr class="gs-md-tr"><th class="gs-md-th">Setting</th><th class="gs-md-th">Value</th></tr></thead><tbody><tr class="gs-md-tr"><td class="gs-md-td">File type</td><td class="gs-md-td"><code class="gs-md-code-inline">.raw</code></td></tr><tr class="gs-md-tr"><td class="gs-md-td">Method</td><td class="gs-md-td">Normal Build</td></tr><tr class="gs-md-tr"><td class="gs-md-td">Resolution</td><td class="gs-md-td">Match your map's heightmap exactly: 257 px (5 km), 513 px (10 km), 1025 px (20 km)</td></tr><tr class="gs-md-tr"><td class="gs-md-td">Colorspace</td><td class="gs-md-td">sRGB</td></tr><tr class="gs-md-tr"><td class="gs-md-td">Range</td><td class="gs-md-td">Raw</td></tr><tr class="gs-md-tr"><td class="gs-md-td">Baked Cache</td><td class="gs-md-td">Use</td></tr></tbody></table></div>
+<blockquote class="gs-md-blockquote"><strong class="gs-md-strong">Fallback:</strong> If Gaea refuses to render a specific node, add a <code class="gs-md-code-inline">Transform</code> node after it and mark the <code class="gs-md-code-inline">Transform</code> node for export instead. Some terminal nodes are known to fail as export targets; <code class="gs-md-code-inline">Transform</code> reliably produces output.</blockquote>
+<h3 class="gs-md-h3">Rescaling Height</h3>
+<p class="gs-md-p">If the vertical scale is wrong after importing into the FAF editor, several options are available:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong"><code class="gs-md-code-inline">Clamp</code> node</strong> — scale the heightmap proportionally before export</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Raise modifier</strong> — available in the modifier panel of any node; behaves similarly to <code class="gs-md-code-inline">Clamp</code></li>
+<li class="gs-md-li"><strong class="gs-md-strong">Remapped range</strong> — set the <em class="gs-md-em">Range</em> option in the Build menu to <em class="gs-md-em">Remapped</em> and adjust the maximum value</li>
+</ul>
+<p class="gs-md-p">Some trial and error is expected.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Common Errors and Checklist</h2>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Verify you are using the correct resolution</li>
+<li class="gs-md-li">Verify the file is exported as <code class="gs-md-code-inline">.raw</code></li>
+<li class="gs-md-li">Try setting <em class="gs-md-em">Baked Cache</em> to <em class="gs-md-em">None</em> and re-rendering</li>
+</ul>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Verify all connections are correct — the most common mistake is connecting to a secondary input instead of a primary one</li>
+<li class="gs-md-li">Force-refresh the graph (button at bottom right of graph surface)</li>
+<li class="gs-md-li">Replace the bugged node</li>
+<li class="gs-md-li">Restart Gaea</li>
+</ul>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Add a <code class="gs-md-code-inline">Transform</code> node at the end of the chain and mark that for export instead. Some nodes are known to fail as export targets; <code class="gs-md-code-inline">Transform</code> is reliable.</li>
+</ul>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Remaining Questions</h2>
+<p class="gs-md-p">If you are stuck, ask in the <strong class="gs-md-strong">#mapping-general</strong> channel on the <a class="gs-md-link" href="https://discord.gg/6F54xXrEkb" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','https://discord.gg/6F54xXrEkb')}else{window.open('https://discord.gg/6F54xXrEkb','_blank')}">FAF Discord</a>. You can also contact IndexLibrorum (Prohibitorum) directly on Discord, or leave a message on the forum.</p>
+</body>
+</html>

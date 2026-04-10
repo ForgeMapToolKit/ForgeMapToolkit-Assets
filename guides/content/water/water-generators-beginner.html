@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="guide-format" content="forge-map-toolkit-v1">
+<title>Wave Generators</title>
+</head>
+<body class="gs-guide-body">
+<h1 class="gs-md-h1">Wave Generators</h1>
+<p class="gs-md-p">Wave generators create animated wave effects at shorelines — splashing surf, foam, and spray where water meets land. They're different from the four global wave texture layers, which cover the entire map uniformly. Wave generators are localized to the water's edge.</p>
+<h2 class="gs-md-h2">How they work</h2>
+<p class="gs-md-p">Wave generators are <strong class="gs-md-strong">particle emitters specialized for water effects</strong>. Each generator continuously spawns animated sprites that drift in a direction, fade out over time, and cycle through animation frames — creating the appearance of breaking surf or shoreline foam.</p>
+<h2 class="gs-md-h2">Automatic generation</h2>
+<p class="gs-md-p">In the editor, wave generators are <strong class="gs-md-strong">not placed manually</strong>. The <strong class="gs-md-strong">Shore Waves</strong> tool generates them automatically along the water-land boundary. You configure the parameters and click <strong class="gs-md-strong">Generate</strong> — the editor walks the shoreline and places generators wherever water meets terrain.</p>
+<p class="gs-md-p">The key generation parameters are:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">Shore depth</strong> — How far below the water surface the shoreline detection reaches. Higher values include shallower slopes further from the actual water edge.</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Density</strong> — How many generators are placed per unit of shoreline length. Higher density = more coverage, but also more rendering cost.</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Try prevent close waves</strong> — Attempts to avoid placing generators too close to each other, reducing overlap.</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Search angle / Angle range</strong> — Controls the angular spread used when detecting the shore direction at each placement point.</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Wave type</strong> — Selects which sprite effect is used (e.g. <em class="gs-md-em">short waves</em>, <em class="gs-md-em">long waves</em>, foam variants).</li>
+</ul>
+<p class="gs-md-p">After generating, you can use <strong class="gs-md-strong">Export waves</strong> and <strong class="gs-md-strong">Import waves</strong> to save and reload generator placement across editing sessions.</p>
+<h2 class="gs-md-h2">The animation system</h2>
+<p class="gs-md-p">Each generator sprite is animated using a <strong class="gs-md-strong">sprite strip</strong> — a single texture with multiple frames in a row, cycled to create animation.</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">FrameCount</strong> — Number of frames in the texture</li>
+<li class="gs-md-li"><strong class="gs-md-strong">FrameRateFirst / FrameRateSecond</strong> — Animation speed is randomized between these two values, preventing all generators from pulsing in sync</li>
+<li class="gs-md-li"><strong class="gs-md-strong">StripCount</strong> — Number of separate animation strips in the texture (for atlases with multiple effect variants)</li>
+</ul>
+<p class="gs-md-p">!<a class="gs-md-link" href="water/generators-sprite.svg" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','water/generators-sprite.svg')}else{window.open('water/generators-sprite.svg','_blank')}">Wave generator sprite strip diagram</a></p>
+<h2 class="gs-md-h2">Timing and scale randomization</h2>
+<p class="gs-md-p">Each generator randomizes several properties per emitted sprite to look organic:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">LifetimeFirst / LifetimeSecond</strong> — Each sprite lives for a random duration (in seconds) between these values</li>
+<li class="gs-md-li"><strong class="gs-md-strong">PeriodFirst / PeriodSecond</strong> — New sprites emit on a random interval between these values</li>
+<li class="gs-md-li"><strong class="gs-md-strong">ScaleFirst / ScaleSecond</strong> — Each sprite spawns at a random size between these values</li>
+</ul>
+<p class="gs-md-p">This variance is what makes a line of generators along a shore look natural rather than mechanical.</p>
+<h2 class="gs-md-h2">Textures</h2>
+<p class="gs-md-p">Each generator references two textures:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">TextureName</strong> — The main sprite texture (the visual wave/foam/spray content)</li>
+<li class="gs-md-li"><strong class="gs-md-strong">RampName</strong> — Controls color and opacity over the sprite's lifetime</li>
+</ul>
+<p class="gs-md-p">These are engine assets — you choose from available ones rather than creating custom ones.</p>
+<h2 class="gs-md-h2">Practical advice</h2>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Use <strong class="gs-md-strong">Generate</strong> first, then tweak density and shore depth if coverage is too sparse or too heavy.</li>
+<li class="gs-md-li">More generators = more rendering cost. Start with lower density and increase only if gaps are visible.</li>
+<li class="gs-md-li">For calm shores, try lower density and longer lifetimes. For rough surf, higher density and shorter lifetimes.</li>
+<li class="gs-md-li">The wave type dropdown significantly changes the visual character — try a few presets on your specific shoreline shape.</li>
+</ul>
+<p class="gs-md-p">!<a class="gs-md-link" href="water/generators-placement.svg" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','water/generators-placement.svg')}else{window.open('water/generators-placement.svg','_blank')}">Shoreline placement diagram</a></p>
+</body>
+</html>

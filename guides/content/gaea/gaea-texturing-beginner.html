@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="guide-format" content="forge-map-toolkit-v1">
+<title>Texturing in Gaea — Beginner's Guide</title>
+</head>
+<body class="gs-guide-body">
+<h1 class="gs-md-h1">Texturing in Gaea — Beginner's Guide</h1>
+<p class="gs-md-p">This page explains the core idea behind texturing in Gaea before you work through the full tutorial.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">What does &quot;texturing in Gaea&quot; mean?</h2>
+<p class="gs-md-p">In the FAF editor, you texture a map by assigning images to stratum layers and using masks to control where each texture appears. Gaea can replicate this process visually — letting you preview what your map will look like <em class="gs-md-em">before</em> you import anything into the editor.</p>
+<p class="gs-md-p">Beyond previewing, Gaea can also generate a <strong class="gs-md-strong">map-wide albedo decal</strong>: a single large image that covers the whole map with custom colour and detail, used alongside the normal tiled textures.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Why bother doing this in Gaea?</h2>
+<p class="gs-md-p">Two main reasons:</p>
+<p class="gs-md-p">Once you have masks, you want to know if they make sense visually. Are the cliff textures ending up on the cliffs? Is the valley texture too aggressive? By setting up a colour preview in Gaea, you see the answer immediately — without having to go back and forth to the FAF editor.</p>
+<p class="gs-md-p">The colour output from Gaea's colour nodes can be exported as a large image and imported into the FAF editor as an albedo decal. This adds large-scale colour variation that tiled textures cannot provide on their own.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Key concepts</h2>
+<h3 class="gs-md-h3">Colour nodes</h3>
+<p class="gs-md-p">Gaea has a set of purple nodes that work with colour rather than terrain shape. The most important ones are:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong"><code class="gs-md-code-inline">QuickColor</code></strong> — maps two colours across the terrain by elevation. Simple and fast.</li>
+<li class="gs-md-li"><strong class="gs-md-strong"><code class="gs-md-code-inline">CLUTer</code></strong> — maps many colours across the terrain with more control.</li>
+<li class="gs-md-li"><strong class="gs-md-strong"><code class="gs-md-code-inline">SatMap</code></strong> — applies real-world satellite colour maps (desert, tundra, alpine, etc.) with one click. The fastest way to get a realistic-looking result.</li>
+</ul>
+<h3 class="gs-md-h3">Stacking layers</h3>
+<p class="gs-md-p">To emulate the FAF editor, you stack colour layers using <code class="gs-md-code-inline">Combine</code> nodes, feeding in a mask for each layer. The mask controls where each colour shows. The result looks like your map will look in the editor — approximately.</p>
+<h3 class="gs-md-h3">It's an approximation</h3>
+<p class="gs-md-p">Gaea uses flat colours (one colour per stratum). The FAF editor uses tiled textures with surface detail. The in-Gaea preview will look smoother and more uniform than the final in-game result. Use it for layout decisions, not as a final quality check.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">What's next?</h2>
+<p class="gs-md-p">If you haven't set up your masks yet, start there:</p>
+<p class="gs-md-p">→ <strong class="gs-md-strong"><a class="gs-md-link" href="gaea-masks.md" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','gaea-masks.md')}else{window.open('gaea-masks.md','_blank')}">Terrain Masks</a></strong></p>
+<p class="gs-md-p">Then work through the full texturing tutorial:</p>
+<p class="gs-md-p">→ <strong class="gs-md-strong"><a class="gs-md-link" href="gaea-texturing.md" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','gaea-texturing.md')}else{window.open('gaea-texturing.md','_blank')}">Full texturing tutorial</a></strong></p>
+<p class="gs-md-p">If you want to go further with custom tileable textures created entirely in Gaea, see:</p>
+<p class="gs-md-p">→ <strong class="gs-md-strong"><a class="gs-md-link" href="gaea-custom-textures.md" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','gaea-custom-textures.md')}else{window.open('gaea-custom-textures.md','_blank')}">Creating Custom Textures</a></strong></p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Getting help</h2>
+<p class="gs-md-p">Ask in <strong class="gs-md-strong">#mapping-general</strong> on the <a class="gs-md-link" href="https://discord.gg/6F54xXrEkb" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','https://discord.gg/6F54xXrEkb')}else{window.open('https://discord.gg/6F54xXrEkb','_blank')}">FAF Discord</a>.</p>
+</body>
+</html>

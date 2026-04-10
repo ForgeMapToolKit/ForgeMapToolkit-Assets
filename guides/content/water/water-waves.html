@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="guide-format" content="forge-map-toolkit-v1">
+<title>Water Waves — Advanced</title>
+</head>
+<body class="gs-guide-body">
+<h1 class="gs-md-h1">Water Waves — Advanced</h1>
+<h2 class="gs-md-h2">Vertex shader: UV computation</h2>
+<p class="gs-md-p">All four wave layer UVs are computed in the vertex shader (<code class="gs-md-code-inline">WaterVS</code>) and passed to the pixel shader:</p>
+<pre class="gs-md-pre"><code class="gs-md-code">// Each layer i:
+TexCoord[i] = (WorldPos.xz * NormalRepeat[i])
+            + (Time * NormalMovement[i].xy);</code></pre>
+<p class="gs-md-p">!<a class="gs-md-link" href="water/waves-uv.svg" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','water/waves-uv.svg')}else{window.open('water/waves-uv.svg','_blank')}">UV scrolling diagram</a></p>
+<h2 class="gs-md-h2">Normal map blending in the pixel shader</h2>
+<p class="gs-md-p">In <code class="gs-md-code-inline">HighFidelityPS</code>, the four normal samples are fetched and combined:</p>
+<pre class="gs-md-pre"><code class="gs-md-code">float3 N0 = tex2D(WaveNormalSampler0, TexCoord0).xyz * 2 - 1;
+float3 N1 = tex2D(WaveNormalSampler1, TexCoord1).xyz * 2 - 1;
+float3 N2 = tex2D(WaveNormalSampler2, TexCoord2).xyz * 2 - 1;
+float3 N3 = tex2D(WaveNormalSampler3, TexCoord3).xyz * 2 - 1;
+float3 N  = normalize(N0 + N1 + N2 + N3);</code></pre>
+<p class="gs-md-p">The four normals are summed and renormalized. This is a simple additive blend — not a fancy normal-blending algorithm. The result is the per-pixel water surface normal used for all subsequent lighting, reflection, and refraction calculations.</p>
+<h2 class="gs-md-h2">Wave crest threshold</h2>
+<p class="gs-md-p">Wave crests are rendered in a second pass. The alpha channel of the wave normal texture encodes the wave height. When the summed alpha exceeds <code class="gs-md-code-inline">WaterShaderConstants.CrestThreshold</code>, the shader blends in the white crest color:</p>
+<pre class="gs-md-pre"><code class="gs-md-code">float crest = saturate((N0.a + N1.a + N2.a + N3.a) - CrestThreshold);
+color = lerp(color, WaterCrestColor, crest);</code></pre>
+<h2 class="gs-md-h2">Optimization notes</h2>
+<p class="gs-md-p">All four wave layers are always sampled — there is no LOD system that skips layers at a distance. Performance impact is constant. The cost is primarily texture bandwidth (four dependent texture reads per pixel). Using the same texture for multiple layers (different UVs only) does not reduce bandwidth since each layer uses a separate sampler state.</p>
+<h2 class="gs-md-h2">Higher quality wave textures</h2>
+<p class="gs-md-p">FAF provides higher quality wave normal maps in the <code class="gs-md-code-inline">textures/engine</code> directory inside the <code class="gs-md-code-inline">textures.nx2</code> archive. These are drop-in replacements for the default engine textures and produce better results at High fidelity. Unpack the archive to access them.</p>
+</body>
+</html>

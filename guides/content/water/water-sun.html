@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="guide-format" content="forge-map-toolkit-v1">
+<title>Water Sun &amp; Specular — Advanced</title>
+</head>
+<body class="gs-guide-body">
+<h1 class="gs-md-h1">Water Sun &amp; Specular — Advanced</h1>
+<h2 class="gs-md-h2">Sun reflection computation</h2>
+<p class="gs-md-p">The High Fidelity shader uses a full PBR microfacet BRDF for the sun specular, not a simple Phong or Blinn-Phong model:</p>
+<pre class="gs-md-pre"><code class="gs-md-code">float3 calculateSunReflection(float3 R, float3 v, float3 n) {
+    float3 color = 0;
+    float roughness = max(1 - SunShininess / 200.0, 0.01);
+    float facingSpecular = 0.08;
+
+    float3 l = -SunDirection;
+    float3 h = normalize(v + l);
+    float nDotL = max(dot(n, l), 0.0);
+    float nDotV = abs(dot(n, v)) + 0.001;
+
+    float3 F = FresnelSchlick(max(dot(h, v), 0.0), facingSpecular).xxx;
+    float NDF = NormalDistribution(n, h, roughness);
+    float G = GeometrySmith(n, nDotV, l, roughness);
+
+    float3 numerator = PI * NDF * G * F;
+    float denominator = 4.0 * nDotV * nDotL + 0.0001;
+    float3 reflected = numerator / denominator;
+    color = reflected * SunColor * nDotL;
+    return color;
+}</code></pre>
+<p class="gs-md-p">This is the Cook-Torrance BRDF: NDF (GGX normal distribution), G (Smith geometry term), F (Schlick Fresnel). <code class="gs-md-code-inline">facingSpecular = 0.08</code> matches the reflection Fresnel F0 — both are calibrated for water.</p>
+<h2 class="gs-md-h2">SunShininess → roughness mapping</h2>
+<pre class="gs-md-pre"><code class="gs-md-code">float roughness = max(1 - SunShininess / 200.0, 0.01);</code></pre>
+<div class="gs-md-table-wrap"><table class="gs-md-table"><thead class="gs-md-thead"><tr class="gs-md-tr"><th class="gs-md-th">SunShininess</th><th class="gs-md-th">roughness</th></tr></thead><tbody><tr class="gs-md-tr"><td class="gs-md-td">0</td><td class="gs-md-td">1.0 (fully rough)</td></tr><tr class="gs-md-tr"><td class="gs-md-td">80</td><td class="gs-md-td">0.6</td></tr><tr class="gs-md-tr"><td class="gs-md-td">150</td><td class="gs-md-td">0.25</td></tr><tr class="gs-md-tr"><td class="gs-md-td">200</td><td class="gs-md-td">0.01 (nearly mirror)</td></tr></tbody></table></div>
+<p class="gs-md-p">Note the clamp at <code class="gs-md-code-inline">0.01</code> — setting <code class="gs-md-code-inline">SunShininess &gt; 200</code> doesn't make roughness go negative. The effective ceiling for shininess is 200.</p>
+<p class="gs-md-p">!<a class="gs-md-link" href="water/sun-brdf.svg" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','water/sun-brdf.svg')}else{window.open('water/sun-brdf.svg','_blank')}">BRDF terms diagram</a></p>
+<h2 class="gs-md-h2">SunStrength application</h2>
+<pre class="gs-md-pre"><code class="gs-md-code">// sun shouldn't be visible where unit reflection is
+sunReflection *= (1 - saturate(unitReflections.a * 4));
+// terrain shadow via UtilityTextureC red channel
+sunReflection *= waterTexture.r;
+water += sunReflection;</code></pre>
+<h2 class="gs-md-h2">Unused parameters</h2>
+<p class="gs-md-p">From the shader source:</p>
+<pre class="gs-md-pre"><code class="gs-md-code">// unused by the shaders
+float SunGlow;</code></pre>
+<h2 class="gs-md-h2">SunDirection convention</h2>
+<p class="gs-md-p">The shader uses <code class="gs-md-code-inline">-SunDirection</code> as the light vector <code class="gs-md-code-inline">l</code>:</p>
+<pre class="gs-md-pre"><code class="gs-md-code">float3 l = -SunDirection;</code></pre>
+<p class="gs-md-p">So <code class="gs-md-code-inline">SunDirection</code> in the map file points <strong class="gs-md-strong">from</strong> the sun <strong class="gs-md-strong">toward</strong> the scene (the direction light travels), not the standard &quot;direction to light source&quot; convention. The <code class="gs-md-code-inline">WaterShader.cs</code> default <code class="gs-md-code-inline">(0.099, -0.963, 0.252)</code> points mostly downward — the sun is roughly overhead, light hitting the surface steeply.</p>
+</body>
+</html>

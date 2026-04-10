@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="guide-format" content="forge-map-toolkit-v1">
+<title>Gaea Tutorial: Creating Map-Wide Assets</title>
+</head>
+<body class="gs-guide-body">
+<h1 class="gs-md-h1">Gaea Tutorial: Creating Map-Wide Assets</h1>
+<p class="gs-md-p">With terrain generated, masks defined, and a texture design in place, the next step is producing the <em class="gs-md-em">map-wide assets</em> that bring everything together visually. These are large decals — each covering the entire playable area — that layer on top of the stratum-based textures and add lighting, surface detail, and large-scale colour that tiled textures alone cannot provide.</p>
+<p class="gs-md-p">This tutorial covers three such assets:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">The albedo decal</strong> — map-wide colour and ambient occlusion</li>
+<li class="gs-md-li"><strong class="gs-md-strong">The normal-map decal</strong> — large-scale surface normals</li>
+<li class="gs-md-li"><strong class="gs-md-strong">The shadow decal</strong> — baked directional lighting</li>
+</ul>
+<blockquote class="gs-md-blockquote">This tutorial assumes you have completed the tutorials on heightmap generation, terrain masks, and texturing. The texture design built in the texturing tutorial is the starting point here.</blockquote>
+<blockquote class="gs-md-blockquote">When specific nodes are referenced, they are highlighted like this: <code class="gs-md-code-inline">Node</code>. Specific parameters are written like this: <code class="gs-md-code-inline">Slope, 30, 90, 0</code>, meaning a <code class="gs-md-code-inline">Slope</code> node with Min 30, Max 90, Falloff 0.</blockquote>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">What Are Map-Wide Decals?</h2>
+<p class="gs-md-p">The FAF editor applies textures through tiled stratum layers exposed by masks. These tiled textures repeat across the whole map and achieve high per-pixel density — but they cannot encode specific lighting, large-scale colour gradients, or ambient occlusion that reacts to the actual shape of the terrain. Map-wide decals fill this gap.</p>
+<p class="gs-md-p">!<a class="gs-md-link" href="/images/mapping/gaea/mapwide/mapwide_concept.svg" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','/images/mapping/gaea/mapwide/mapwide_concept.svg')}else{window.open('/images/mapping/gaea/mapwide/mapwide_concept.svg','_blank')}">mapwide_concept.svg</a></p>
+<blockquote class="gs-md-blockquote"><em class="gs-md-em">Figure 1: The three decal types and how they stack over the tiled stratum textures.</em></blockquote>
+<p class="gs-md-p">Each decal type serves a distinct role:</p>
+<div class="gs-md-table-wrap"><table class="gs-md-table"><thead class="gs-md-thead"><tr class="gs-md-tr"><th class="gs-md-th">Decal</th><th class="gs-md-th">What it adds</th><th class="gs-md-th">Produced with</th></tr></thead><tbody><tr class="gs-md-tr"><td class="gs-md-td">Albedo</td><td class="gs-md-td">Large-scale colour, AO, staining</td><td class="gs-md-td">Colour nodes + <code class="gs-md-code-inline">AO</code></td></tr><tr class="gs-md-tr"><td class="gs-md-td">Normal map</td><td class="gs-md-td">Macro-scale surface normals</td><td class="gs-md-td"><code class="gs-md-code-inline">Normal Map</code> node</td></tr><tr class="gs-md-tr"><td class="gs-md-td">Shadow</td><td class="gs-md-td">Baked directional lighting</td><td class="gs-md-td"><code class="gs-md-code-inline">Light</code> node</td></tr></tbody></table></div>
+<p class="gs-md-p">The three are used together in the FAF editor as separate decal layers. Their combined effect gives the map a sense of depth, coherent lighting, and colour that feels grounded rather than uniformly tiled.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">The Resolution Problem</h2>
+<p class="gs-md-p">Gaea recalculates terrain procedurally at each render resolution. A heightmap rendered at 1k is not pixel-identical to one rendered at 2k — terrain features shift slightly, erosion details change. If you render your heightmap at one resolution and your decals at a higher resolution for extra detail, you will observe a spatial mismatch between the two.</p>
+<p class="gs-md-p">This means the albedo decal is limited to the same resolution as your heightmap. For a 10 km map (513 px heightmap), the decal is effectively 512 px. At this resolution, fine texture detail is not meaningful — use the decal for broad colour gradients, ambient occlusion, and large-scale staining. Leave close-range surface quality to the tiled textures.</p>
+<blockquote class="gs-md-blockquote">If you have a Gaea license above Indie tier, you can work at 2k or 4k. The resolution mismatch concern remains — always render heightmap and decals from the same project at the same resolution.</blockquote>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">The Albedo Decal</h2>
+<h3 class="gs-md-h3">What It Does</h3>
+<p class="gs-md-p">The albedo decal is placed on top of the tiled stratum textures as a large colour image. It can carry:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">Ambient occlusion</strong> — darkening valleys and concavities for perceived depth</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Large-scale colour variation</strong> — gradients that follow the terrain's major elevation zones</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Staining effects</strong> — waterline marks, dust deposits, snow-line variation</li>
+</ul>
+<p class="gs-md-p">It works best as a <em class="gs-md-em">support</em> layer rather than a replacement for tiled textures. A well-designed albedo decal with well-chosen stratum textures produces a result that neither could achieve alone.</p>
+<h3 class="gs-md-h3">Producing the Albedo Decal in Gaea</h3>
+<p class="gs-md-p">The albedo decal is simply the <strong class="gs-md-strong">texture design</strong> from the texturing tutorial, exported at the correct resolution and with ambient occlusion baked in.</p>
+<p class="gs-md-p">Your stacked <code class="gs-md-code-inline">Combine</code>/<code class="gs-md-code-inline">QuickColor</code>/<code class="gs-md-code-inline">SatMap</code> graph from the texturing tutorial is the starting point. If not already done, complete the colour design until satisfied.</p>
+<p class="gs-md-p">Add an <code class="gs-md-code-inline">AO</code> (Ambient Occlusion) node connected to your heightmap. This node generates a greyscale map of concavities and shadow areas. Blend this into the colour design using a <code class="gs-md-code-inline">Combine</code> node set to <em class="gs-md-em">Multiply</em> at a low strength (10–25%). Too much AO makes the map look muddy; a subtle amount significantly improves depth perception.</p>
+<p class="gs-md-p">Mark the final colour node for export (<code class="gs-md-code-inline">F3</code>). Set the file type to <code class="gs-md-code-inline">.png</code> or <code class="gs-md-code-inline">.tiff</code> (16-bit preferred for colour accuracy). Set the resolution to match your heightmap. Build.</p>
+<p class="gs-md-p">In the FAF editor, add the exported image as a decal. Set the decal type to <em class="gs-md-em">Albedo</em>. Scale and position it to cover the entire playable area. Set the blend mode and opacity as appropriate — typically a low-to-moderate opacity so the tiled textures remain visible underneath.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">The Normal-Map Decal</h2>
+<h3 class="gs-md-h3">What It Does</h3>
+<p class="gs-md-p">The normal-map decal adds large-scale surface normals on top of those generated from the heightmap. In-game, the engine uses normals to compute how light interacts with the terrain surface. The heightmap-derived normals capture micro-scale surface detail at the map's rendered resolution — but macro-scale surface structure (large smooth rock faces, broad dune slopes) can benefit from supplemental normal data at a finer scale than the heightmap provides.</p>
+<h3 class="gs-md-h3">Producing the Normal-Map Decal in Gaea</h3>
+<p class="gs-md-p">Add a <code class="gs-md-code-inline">Normal Map</code> node to your graph and connect it to the final terrain node (the same node you marked for export as your heightmap). The <code class="gs-md-code-inline">Normal Map</code> node generates a tangent-space normal map from the terrain.</p>
+<p class="gs-md-p">The <code class="gs-md-code-inline">Normal Map</code> node has a <em class="gs-md-em">Strength</em> parameter. Higher values exaggerate surface normals; lower values produce a subtler result. For a map-wide decal intended to supplement rather than replace the engine's own normals, a moderate strength is appropriate.</p>
+<p class="gs-md-p">Mark the <code class="gs-md-code-inline">Normal Map</code> node for export. Set the file type to <code class="gs-md-code-inline">.png</code> (16-bit). Resolution and other settings match the heightmap. Build.</p>
+<p class="gs-md-p">Add the exported image as a decal. Set the decal type to <em class="gs-md-em">Normal Map</em>. Scale and position to cover the play area. Normal-map decals are typically blended at full or near-full strength.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">The Shadow Decal</h2>
+<h3 class="gs-md-h3">What It Does</h3>
+<p class="gs-md-p">The shadow decal is a greyscale image representing baked directional lighting — which areas of the terrain are lit and which are in shadow, from a fixed light direction. Placed as a decal, it adds a static but convincing sense of directional light that the engine's real-time lighting cannot fully replicate at the macro scale.</p>
+<p class="gs-md-p">The shadow decal is the most optional of the three. For maps with complex terrain and prominent ridgelines, it can dramatically improve the sense of depth. For flatter maps, the benefit is smaller.</p>
+<h3 class="gs-md-h3">Producing the Shadow Decal in Gaea</h3>
+<p class="gs-md-p">Connect a <code class="gs-md-code-inline">Light</code> node to your terrain. The <code class="gs-md-code-inline">Light</code> node simulates a directional light source hitting the terrain and outputs a greyscale image: white where the terrain is lit, dark where it is in shadow.</p>
+<p class="gs-md-p">Choose a light direction consistent with FAF's in-game sun angle for the environment you are targeting. Mismatched light directions between the baked shadow and the engine's real-time sun produce a visually confusing result.</p>
+<p class="gs-md-p">Key <code class="gs-md-code-inline">Light</code> node parameters:</p>
+<div class="gs-md-table-wrap"><table class="gs-md-table"><thead class="gs-md-thead"><tr class="gs-md-tr"><th class="gs-md-th">Parameter</th><th class="gs-md-th">Description</th></tr></thead><tbody><tr class="gs-md-tr"><td class="gs-md-td">Azimuth</td><td class="gs-md-td">Horizontal angle of the light source (compass direction)</td></tr><tr class="gs-md-tr"><td class="gs-md-td">Altitude</td><td class="gs-md-td">Vertical angle of the sun above the horizon</td></tr><tr class="gs-md-tr"><td class="gs-md-td">Intensity</td><td class="gs-md-td">Strength of the lit areas</td></tr><tr class="gs-md-tr"><td class="gs-md-td">Shadow Intensity</td><td class="gs-md-td">Strength of shadowed areas</td></tr></tbody></table></div>
+<p class="gs-md-p">A <code class="gs-md-code-inline">Blur</code> node on the output of the <code class="gs-md-code-inline">Light</code> node softens hard shadow edges. Real-world shadows from distant light sources are soft; sharp shadow edges from Gaea's <code class="gs-md-code-inline">Light</code> node can look unrealistic at map scale.</p>
+<p class="gs-md-p">Mark the <code class="gs-md-code-inline">Light</code> node for export. Set the file type to <code class="gs-md-code-inline">.png</code>. Resolution matches the heightmap. Build.</p>
+<p class="gs-md-p">Add the exported image as a decal. Set the decal type to <em class="gs-md-em">Albedo</em> (shadow decals are treated as a darkening colour layer). Set the blend mode to <em class="gs-md-em">Multiply</em> and adjust opacity — typically 30–60% depending on the desired shadow strength.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Stacking All Three Decals</h2>
+<p class="gs-md-p">In the FAF editor, the three decals are applied in the following logical order (bottom to top):</p>
+<ol class="gs-md-ol">
+<li class="gs-md-li"><strong class="gs-md-strong">Tiled stratum textures</strong> (base)</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Albedo decal</strong> — large-scale colour and AO</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Shadow decal</strong> — Multiply blend to darken shadowed areas</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Normal-map decal</strong> — contributes to lighting response</li>
+</ol>
+<p class="gs-md-p">The combined result adds a coherent layer of depth, lighting, and colour that brings the map to a level of visual quality that tiled textures alone cannot achieve.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Common Mistakes</h2>
+<h3 class="gs-md-h3">Decal does not align with terrain</h3>
+<p class="gs-md-p">This is almost always a resolution mismatch — the decal was rendered at a different resolution than the heightmap, causing a spatial offset. Ensure all assets are rendered from the same project at the same resolution.</p>
+<h3 class="gs-md-h3">Ambient occlusion too aggressive</h3>
+<p class="gs-md-p">The <code class="gs-md-code-inline">AO</code> node at full strength darkens valleys severely. Blend at low opacity (10–25% Multiply) and increase only if the result looks too flat.</p>
+<h3 class="gs-md-h3">Shadow direction conflicts with in-game lighting</h3>
+<p class="gs-md-p">Choose the light direction of your <code class="gs-md-code-inline">Light</code> node to match the in-game sun angle. The sun angle in FAF is set per-environment in the map script.</p>
+<h3 class="gs-md-h3">Normal map shows tiling seams</h3>
+<p class="gs-md-p">This indicates the normal map was not exported seamlessly, or that the terrain was modified after the normal map was rendered. Always render the normal map last, from the same final terrain node used for the heightmap export.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Remaining Questions</h2>
+<p class="gs-md-p">If you are stuck, ask in <strong class="gs-md-strong">#mapping-general</strong> on the <a class="gs-md-link" href="https://discord.gg/6F54xXrEkb" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','https://discord.gg/6F54xXrEkb')}else{window.open('https://discord.gg/6F54xXrEkb','_blank')}">FAF Discord</a>. You can also contact IndexLibrorum (Prohibitorum) directly on Discord, or leave a message on the forum.</p>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="guide-format" content="forge-map-toolkit-v1">
+<title>Atmosphere — Advanced</title>
+</head>
+<body class="gs-guide-body">
+<h1 class="gs-md-h1">Atmosphere — Advanced</h1>
+<p class="gs-md-p">This guide walks through the atmosphere rendering code in <code class="gs-md-code-inline">sky.fx</code> and explains exactly how each parameter maps to shader behavior.</p>
+<h2 class="gs-md-h2">The dome mesh</h2>
+<p class="gs-md-p">The sky dome is a hemisphere of triangles. Each vertex carries two attributes beyond its 3D position:</p>
+<pre class="gs-md-pre"><code class="gs-md-code">struct DomeVertex {
+    float4 position   : POSITION0;
+    float1 elevation  : TEXCOORD0;   // world-space Y of this vertex
+    float1 theta      : TEXCOORD1;   // horizontal angle around the dome
+    float4 texcoord0  : TEXCOORD2;   // cirrus UV pair 0+1
+    float4 texcoord1  : TEXCOORD3;   // cirrus UV pair 2+3
+};</code></pre>
+<p class="gs-md-p">The vertex shader (<code class="gs-md-code-inline">DomeVS</code>) computes cirrus UV coordinates and passes everything through. The atmosphere pixel shader only uses <code class="gs-md-code-inline">elevation</code> and <code class="gs-md-code-inline">theta</code>.</p>
+<h2 class="gs-md-h2">AtmospherePS — the full gradient computation</h2>
+<pre class="gs-md-pre"><code class="gs-md-code">float4 AtmospherePS( DomePixel pixel ) : COLOR0
+{
+    float th = INV_TWO_PI * clamp(pixel.theta, 0, TWO_PI);
+    float tv = clamp(
+        (pixel.elevation - horizonBegin) / (horizonEnd - horizonBegin),
+        0.0, 1.0
+    );
+    float t = tex2D(horizonLookupSampler, float2(th, 0.25)).a
+            * tex2D(horizonLookupSampler, float2(tv, 0.75)).a;
+
+    return float4(lerp(horizonColor, skyColor, 1 - t.rrr).rgb, 0);
+}</code></pre>
+<h3 class="gs-md-h3">Step by step</h3>
+<pre class="gs-md-pre"><code class="gs-md-code">tv = (elevation - horizonBegin) / (horizonEnd - horizonBegin)</code></pre>
+<ul class="gs-md-ul">
+<li class="gs-md-li">When <code class="gs-md-code-inline">elevation == horizonBegin</code>: <code class="gs-md-code-inline">tv = 0</code> → pure horizon color</li>
+<li class="gs-md-li">When <code class="gs-md-code-inline">elevation == horizonEnd</code>: <code class="gs-md-code-inline">tv = 1</code> → pure zenith color</li>
+<li class="gs-md-li">Below <code class="gs-md-code-inline">horizonBegin</code> or above <code class="gs-md-code-inline">horizonEnd</code>: clamped</li>
+</ul>
+<pre class="gs-md-pre"><code class="gs-md-code">float t = horizontalLookup.a * verticalLookup.a;</code></pre>
+<p class="gs-md-p">This allows the horizon gradient to vary by azimuth — so one side of the sky can look different from another. In practice, most maps use a uniform lookup texture and this has no visible directional effect.</p>
+<p class="gs-md-p">This is counterintuitive — the variable name <code class="gs-md-code-inline">t</code> acts as a &quot;horizon-ness&quot; value, not a &quot;zenith-ness&quot; value. The lerp direction is inverted.</p>
+<p class="gs-md-p">!<a class="gs-md-link" href="skybox/atmosphere-shader-flow.svg" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','skybox/atmosphere-shader-flow.svg')}else{window.open('skybox/atmosphere-shader-flow.svg','_blank')}">AtmospherePS data flow diagram</a></p>
+<h2 class="gs-md-h2">HorizonHeight vs horizonBegin</h2>
+<p class="gs-md-p">In the Lua skybox table, <code class="gs-md-code-inline">HorizonHeight</code> maps to <code class="gs-md-code-inline">horizonBegin</code> in the shader and <code class="gs-md-code-inline">ZenithHeight</code> maps to <code class="gs-md-code-inline">horizonEnd</code>. The naming difference is a legacy artifact.</p>
+<pre class="gs-md-pre"><code class="gs-md-code">HorizonHeight → horizonBegin  (where gradient starts)
+ZenithHeight  → horizonEnd    (where gradient ends, fully zenith color)</code></pre>
+<h2 class="gs-md-h2">The lookup texture's role</h2>
+<p class="gs-md-p">If you need a strictly linear gradient, the lookup texture's alpha must be linear itself (which the default engine texture approximately is).</p>
+<h2 class="gs-md-h2">Rendering state</h2>
+<pre class="gs-md-pre"><code class="gs-md-code">technique Atmosphere {
+    pass P0 {
+        CullMode = CW;
+        AlphaState( AlphaBlend_Disable_Write_RGB );
+        ZWriteEnable = false;
+        ZEnable = false;
+    }
+}</code></pre>
+<p class="gs-md-p">Key points:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">ZEnable = false</strong> — the dome ignores the depth buffer entirely. It always renders behind everything.</li>
+<li class="gs-md-li"><strong class="gs-md-strong">ZWriteEnable = false</strong> — it writes nothing to the depth buffer. The rest of the scene draws on top.</li>
+<li class="gs-md-li"><strong class="gs-md-strong">CullMode = CW</strong> — the dome is only visible from inside. Clockwise winding is culled, meaning only the inner surface is rendered to the player inside the dome.</li>
+<li class="gs-md-li"><strong class="gs-md-strong">AlphaBlend_Disable_Write_RGB</strong> — atmosphere is fully opaque, writes directly to the RGB framebuffer with no blending.</li>
+</ul>
+<h2 class="gs-md-h2">Scale and SubtractHeight</h2>
+<h2 class="gs-md-h2">SubdivisionsAxis and SubdivisionsHeight</h2>
+<p class="gs-md-p">These control dome tessellation. Both default to 64. The dome has <code class="gs-md-code-inline">SubdivisionsAxis</code> segments around its circumference and <code class="gs-md-code-inline">SubdivisionsHeight</code> rings of segments from base to apex. Increasing them only makes sense if you see visible faceting on low-end hardware — the default is overkill for the gradient which has no high-frequency detail.</p>
+<h2 class="gs-md-h2">DecalGlowMultiplier</h2>
+<pre class="gs-md-pre"><code class="gs-md-code">float4 DecalGlowPS( DecalPixel pixel ) : COLOR0 {
+    float4 texel = tex2D(decalGlowSampler, pixel.texcoord);
+    return float4(0, 0, 0, decalGlowMultiplier * texel.a);
+}</code></pre>
+<p class="gs-md-p">The glow pass writes only to the alpha channel (<code class="gs-md-code-inline">Write_A</code>). The RGB output is black. The glow effect is created by writing <code class="gs-md-code-inline">decalGlowMultiplier × texture.alpha</code> into the framebuffer alpha, which subsequent compositing passes use to create bloom-like effects. Lower values = less glow. The rendering technique is:</p>
+<pre class="gs-md-pre"><code class="gs-md-code">AlphaState( AlphaBlend_Disable_Write_A )</code></pre>
+<p class="gs-md-p">This pass is separate from the albedo pass (which writes RGB only). Two passes together form the complete decal/planet rendering.</p>
+</body>
+</html>
