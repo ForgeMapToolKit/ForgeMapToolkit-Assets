@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="guide-format" content="forge-map-toolkit-v1">
 <title>Cirrus Clouds</title>
-  <link rel="stylesheet" href="https://seraphimnoob01.github.io/ForgeMapToolkit-Assets/guides/assets/guide-standalone.css">
 </head>
 <body class="gs-guide-body">
 <h1 class="gs-md-h1">Cirrus Clouds</h1>
@@ -163,7 +162,7 @@ return float4(cirrusColor, alpha);</code></pre>
 <p class="gs-md-p"><strong class="gs-md-strong">Frequency</strong> (<code class="gs-md-code-inline">frequency.x</code>, <code class="gs-md-code-inline">frequency.y</code>) controls how many times the cloud texture repeats across the dome. Higher values produce smaller, finer cloud detail. Lower values create large, sweeping patterns. Both axes can be set independently — a uniform value on both produces an even pattern, while setting x and y to clearly different values stretches the pattern into long horizontal or vertical streaks. This alone is one of the most effective tools for making clouds feel directional and wispy rather than uniform.</p>
 <p class="gs-md-p"><strong class="gs-md-strong">Speed</strong> controls how fast a layer scrolls across the dome. Values between roughly <code class="gs-md-code-inline">0.5</code> and <code class="gs-md-code-inline">4.0</code> look natural at normal game speed. Each layer should move at a different speed — if they all scroll at the same rate, the interference pattern stops evolving and the clouds feel frozen.</p>
 <p class="gs-md-p"><strong class="gs-md-strong">Direction</strong> is a normalized 2D vector that sets the angle of travel. The four layers should point in clearly different directions. If they all drift the same way, the entire pattern slides as a block rather than generating the churning, organic interference of real high-altitude wind.</p>
-<p class="gs-md-p">![](skybox/Cirrus<em class="gs-md-em">Clouds/cirrus</em>layer_params.svg)</p>
+<span class="gs-img-figure"><span class="gs-svg-wrap"><img class="gs-md-img" src="skybox/Cirrus_Clouds/cirrus_layer_params.svg" alt=""></span></span>
 <p class="gs-md-p">Together with the Cirrus Color</p>
 <pre class="gs-md-pre"><code class="gs-md-code">&quot;CirrusColor&quot;: { &quot;r&quot;: 0.78, &quot;g&quot;: 0.6, &quot;b&quot;: 0.72, &quot;a&quot;: 1.0 },</code></pre>
 <p class="gs-md-p">it creates a soft, luminous overcast — pale rose-white cloud banks drifting across a deep violet dome, catching the pink light of the horizon beneath them.</p>
