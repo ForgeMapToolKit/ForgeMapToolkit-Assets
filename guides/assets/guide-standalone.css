@@ -1,0 +1,248 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   guide-standalone.css  ·  ForgeMapToolkit Guide — standalone renderer
+   Host this file on GitHub and reference it from all guide HTML files.
+   Only includes classes needed to render guide content in a browser.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --gs-tab:        #C86FFF;
+  --gs-tab-glow:   rgba(200, 111, 255, 0.18);
+  --gs-tab-glow-s: rgba(200, 111, 255, 0.35);
+  --gs-accent:     #ff8c00;
+  --gs-bg:         #0c0c0d;
+  --gs-surface:    rgba(255, 255, 255, 0.03);
+  --gs-surface2:   rgba(255, 255, 255, 0.055);
+  --gs-border:     rgba(255, 255, 255, 0.08);
+  --gs-border-dim: rgba(255, 255, 255, 0.04);
+  --gs-text:       #d0d0d0;
+  --gs-text-dim:   #888;
+  --gs-text-ghost: #383838;
+  --gs-font:       'Poppins', sans-serif;
+  --gs-mono:       'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* ── Base ───────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+.gs-guide-body {
+  background: var(--gs-bg);
+  font-family: var(--gs-font);
+  color: var(--gs-text);
+  margin: 0;
+  padding: 48px;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+
+/* ── Headings ───────────────────────────────────────────────────────────── */
+.gs-md-h1 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gs-text);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 28px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--gs-border-dim);
+  position: relative;
+}
+.gs-md-h1::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 0;
+  width: 60px; height: 2px;
+  background: var(--gs-tab);
+  box-shadow: 0 0 10px var(--gs-tab-glow);
+}
+
+.gs-md-h2 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gs-tab);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 40px 0 14px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.gs-md-h2::before {
+  content: '';
+  width: 3px; height: 1em;
+  flex-shrink: 0;
+  background: var(--gs-tab);
+  box-shadow: 0 0 8px var(--gs-tab-glow);
+}
+
+.gs-md-h3 {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gs-text);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 28px 0 10px 0;
+}
+
+/* ── Body text ──────────────────────────────────────────────────────────── */
+.gs-md-p   { font-size: 12px; color: var(--gs-text-dim); line-height: 1.85; margin: 0 0 16px 0; }
+.gs-md-strong { color: #ccc; font-weight: 600; }
+.gs-md-em  { color: #999; font-style: italic; }
+.gs-md-hr  { border: none; border-top: 1px solid var(--gs-border-dim); margin: 32px 0; }
+
+.gs-md-ul,
+.gs-md-ol  { margin: 0 0 16px 0; padding-left: 20px; }
+.gs-md-li  { font-size: 12px; color: #777; line-height: 1.75; margin-bottom: 5px; }
+
+/* ── Links ──────────────────────────────────────────────────────────────── */
+.gs-md-link {
+  color: var(--gs-tab);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(200,111,255,0.3);
+  transition: border-color 0.15s, color 0.15s;
+}
+.gs-md-link:hover { color: #d98fff; border-color: rgba(200,111,255,0.7); }
+
+/* ── Blockquote ─────────────────────────────────────────────────────────── */
+.gs-md-blockquote {
+  border-left: 2px solid rgba(200,111,255,0.4);
+  margin: 0 0 20px 0;
+  padding: 10px 18px;
+  background: rgba(200,111,255,0.04);
+}
+.gs-md-blockquote .gs-md-p { color: #666; margin: 0; font-style: italic; }
+
+/* ── Code ───────────────────────────────────────────────────────────────── */
+.gs-md-pre {
+  background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.015) 100%);
+  border: 1px solid var(--gs-border);
+  padding: 16px 20px;
+  margin: 0 0 20px 0;
+  overflow-x: auto;
+  position: relative;
+}
+.gs-md-pre::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, var(--gs-tab), transparent);
+  opacity: 0.4;
+}
+.gs-md-pre::-webkit-scrollbar { height: 4px; }
+.gs-md-pre::-webkit-scrollbar-thumb { background: rgba(200,111,255,0.1); }
+
+.gs-md-code { font-family: var(--gs-mono); font-size: 11px; color: #c0a0ff; line-height: 1.7; }
+.gs-md-code-inline {
+  font-family: var(--gs-mono);
+  font-size: 10.5px;
+  color: var(--gs-text);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--gs-border);
+  padding: 1px 6px;
+}
+.gs-md-code-hl {
+  font-family: var(--gs-mono);
+  font-size: 10.5px;
+  color: var(--gs-tab);
+  background: rgba(200,111,255,0.08);
+  border: 1px solid rgba(200,111,255,0.3);
+  padding: 1px 6px;
+}
+
+/* ── Images & SVG ───────────────────────────────────────────────────────── */
+.gs-md-img { display: block; width: 100%; margin: 4px 0 20px 0; border: 1px solid var(--gs-border); }
+.gs-md-svg { display: block; width: 100%; margin: 4px 0 20px 0; }
+
+.gs-svg-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 4px 0 20px 0;
+  cursor: zoom-in;
+}
+.gs-svg-wrap .gs-md-svg { display: block; width: 100%; margin: 0; pointer-events: none; }
+
+/* ── Image figure + caption ─────────────────────────────────────────────── */
+.gs-img-figure { display: block; max-width: 100%; margin: 4px 0 8px; }
+.gs-img-figure .gs-svg-wrap { display: block; }
+.gs-img-caption {
+  display: block;
+  font-size: 11px;
+  color: rgba(255,255,255,0.38);
+  text-align: center;
+  margin-top: 6px;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+/* ── Comparison block ───────────────────────────────────────────────────── */
+.gs-comparison { display: flex; gap: 12px; margin: 4px 0 24px 0; flex-wrap: wrap; }
+.gs-comparison-item { flex: 1 1 0; min-width: 140px; display: flex; flex-direction: column; gap: 7px; }
+.gs-comparison-item .gs-md-img { width: 100%; height: auto; margin: 0; display: block; }
+.gs-comparison-label { font-size: 10.5px; color: #555; text-align: center; line-height: 1.35; letter-spacing: 0.03em; }
+
+/* ── Tables ─────────────────────────────────────────────────────────────── */
+.gs-md-table-wrap {
+  overflow-x: auto;
+  margin: 0 0 24px 0;
+  border: 1px solid var(--gs-border);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(200,111,255,0.1) transparent;
+}
+.gs-md-table-wrap::-webkit-scrollbar { height: 4px; }
+.gs-md-table-wrap::-webkit-scrollbar-thumb { background: rgba(200,111,255,0.1); }
+.gs-md-table { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 400px; }
+.gs-md-thead { background: rgba(200,111,255,0.07); }
+.gs-md-tr { transition: background 0.1s; }
+.gs-md-tbody .gs-md-tr:hover { background: rgba(255,255,255,0.025); }
+.gs-md-tbody .gs-md-tr:nth-child(even) { background: rgba(255,255,255,0.014); }
+.gs-md-th {
+  color: var(--gs-tab);
+  text-align: left;
+  padding: 9px 14px;
+  border-bottom: 2px solid rgba(200,111,255,0.3);
+  border-right: 1px solid var(--gs-border-dim);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.gs-md-th:last-child { border-right: none; }
+.gs-md-td {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--gs-border-dim);
+  border-right: 1px solid var(--gs-border-dim);
+  color: var(--gs-text-dim);
+  vertical-align: top;
+  line-height: 1.55;
+}
+.gs-md-td:last-child { border-right: none; }
+.gs-md-tbody .gs-md-tr:last-child .gs-md-td { border-bottom: none; }
+
+/* ── Nav-style callout ──────────────────────────────────────────────────── */
+.gs-nav-style-block {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 16px 0;
+  padding: 5px 10px;
+  background: rgba(200,111,255,0.06);
+  border: 1px solid rgba(200,111,255,0.22);
+  border-left: 3px solid var(--gs-tab);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+.gs-nav-style-title { font-weight: 700; color: var(--gs-tab); font-size: 11px; letter-spacing: 0.04em; white-space: nowrap; }
+.gs-nav-style-body  { color: rgba(200,111,255,0.7); font-size: 11.5px; }
+
+/* ── Video ──────────────────────────────────────────────────────────────── */
+.gs-video-wrap  { display: inline-block; position: relative; margin: 12px 0; }
+.gs-md-video    { max-width: 100%; display: block; border-radius: 6px; }
+
+/* ── Animations ─────────────────────────────────────────────────────────── */
+@keyframes gsFadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes gsModalIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
