@@ -117,10 +117,20 @@ body, .gs-guide-body {
   padding: 10px 18px;
   background: rgba(200,111,255,0.04);
   border-radius: 0;
+  /* Direct text content (no <p> wrapper from converter) */
+  color: #666;
+  font-style: italic;
+  font-size: 12px;
+  line-height: 1.85;
 }
 .gs-md-blockquote .gs-md-p { color: #666; margin: 0; font-style: italic; }
 /* Plain <p> inside blockquote (no class applied by converter) */
 .gs-md-blockquote p { color: #666; margin: 0; font-style: italic; font-size: 12px; line-height: 1.85; }
+/* strong/em inside blockquote inherit the muted tone */
+.gs-md-blockquote strong,
+.gs-md-blockquote .gs-md-strong { color: #888; font-weight: 600; }
+.gs-md-blockquote em,
+.gs-md-blockquote .gs-md-em     { color: #666; font-style: italic; }
 
 /* ── Code ───────────────────────────────────────────────────────────────── */
 .gs-md-pre {
