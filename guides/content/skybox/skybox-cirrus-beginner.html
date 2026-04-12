@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="guide-format" content="forge-map-toolkit-v1">
 <title>Cirrus Clouds</title>
-  <link rel="stylesheet" href="https://seraphimnoob01.github.io/ForgeMapToolkit-Assets/guides/assets/guide-standalone.css">
 </head>
 <body class="gs-guide-body">
 <h1 class="gs-md-h1">Cirrus Clouds</h1>
@@ -15,7 +14,7 @@
 <p class="gs-md-p">Because the layers move independently in different directions, their combined pattern is constantly shifting — streaks appear, thicken, and dissolve without ever repeating exactly.</p>
 <blockquote class="gs-md-blockquote"><strong class="gs-md-strong">The key insight:</strong> Multiplication means a point is only bright — only cloudy — when <em class="gs-md-em">all four layers</em> are bright at that location simultaneously. A single dark layer cancels everything, because anything multiplied by zero is zero. This is what creates a shifting, evolving pattern rather than a single texture scrolling across the dome.</blockquote>
 <p class="gs-md-p">The diagram below shows four independent noise layers and their multiplied result:</p>
-<p class="gs-md-p"><div class="gs-html-embed-wrap" data-src="skybox/Cirrus_Clouds/cirrus_layer_multiplication.html"><div class="gs-html-embed">
+<p class="gs-md-p"><div class="gs-html-embed-wrap"><div class="gs-html-embed">
 <style>
   .wrap { background: #13121a; border-radius: 8px; padding: 24px 28px 20px; font-family: monospace; box-sizing: border-box; }
   .title { font-size: 11px; color: #a855f7; font-weight: 700; letter-spacing: 1px; margin-bottom: 14px; }
@@ -163,7 +162,7 @@ return float4(cirrusColor, alpha);</code></pre>
 <p class="gs-md-p"><strong class="gs-md-strong">Frequency</strong> (<code class="gs-md-code-inline">frequency.x</code>, <code class="gs-md-code-inline">frequency.y</code>) controls how many times the cloud texture repeats across the dome. Higher values produce smaller, finer cloud detail. Lower values create large, sweeping patterns. Both axes can be set independently — a uniform value on both produces an even pattern, while setting x and y to clearly different values stretches the pattern into long horizontal or vertical streaks. This alone is one of the most effective tools for making clouds feel directional and wispy rather than uniform.</p>
 <p class="gs-md-p"><strong class="gs-md-strong">Speed</strong> controls how fast a layer scrolls across the dome. Values between roughly <code class="gs-md-code-inline">0.5</code> and <code class="gs-md-code-inline">4.0</code> look natural at normal game speed. Each layer should move at a different speed — if they all scroll at the same rate, the interference pattern stops evolving and the clouds feel frozen.</p>
 <p class="gs-md-p"><strong class="gs-md-strong">Direction</strong> is a normalized 2D vector that sets the angle of travel. The four layers should point in clearly different directions. If they all drift the same way, the entire pattern slides as a block rather than generating the churning, organic interference of real high-altitude wind.</p>
-<p class="gs-md-p"><img class="gs-md-img" src="https://raw.githubusercontent.com/SeraphimNoob01/ForgeMapToolkit-Assets/main/guides/assets/skybox/Cirrus_Clouds/cirrus_layer_params.svg" alt="" style="max-width:100%"></p>
+<p class="gs-md-p"><img class="gs-md-img" src="skybox/Cirrus_Clouds/cirrus_layer_params.svg" alt="" style="max-width:100%"></p>
 <p class="gs-md-p">Together with the Cirrus Color</p>
 <pre class="gs-md-pre"><code class="gs-md-code">&quot;CirrusColor&quot;: { &quot;r&quot;: 0.78, &quot;g&quot;: 0.6, &quot;b&quot;: 0.72, &quot;a&quot;: 1.0 },</code></pre>
 <p class="gs-md-p">it creates a soft, luminous overcast — pale rose-white cloud banks drifting across a deep violet dome, catching the pink light of the horizon beneath them.</p>
@@ -182,7 +181,6 @@ return float4(cirrusColor, alpha);</code></pre>
 <p class="gs-md-p">In Toxic Flood, the dome is a deep, toxic green. Scaling the horizon color up proportionally kept the cirrus in that same contaminated palette — just bright enough to streak across the sky without breaking the atmosphere:</p>
 <pre class="gs-md-pre"><code class="gs-md-code">&quot;HorizonColor&quot;: { &quot;r&quot;: 0.3,  &quot;g&quot;: 0.44, &quot;b&quot;: 0.08, &quot;a&quot;: 1.0 },
 &quot;CirrusColor&quot;:  { &quot;r&quot;: 0.35, &quot;g&quot;: 0.52, &quot;b&quot;: 0.1,  &quot;a&quot;: 1.0 },
-——————————————————————————————————————————————————————————————
 Ratio:          [ &quot;r&quot;: 1.17, &quot;g&quot;: 1.18, &quot;b&quot;: 1.25 ]</code></pre>
 <p class="gs-md-p">The ratios don't align perfectly across channels which is the result of post-processing and iteration rather than pure math. The point isn't to hit exact numbers, it's to use the horizon color as an anchor and adjust from there until it looks right.</p>
 <p class="gs-md-p"><div class="gs-comparison"><div class="gs-comparison-item"><img class="gs-md-img" src="https://raw.githubusercontent.com/SeraphimNoob01/ForgeMapToolkit-Assets/main/guides/assets/skybox/Cirrus_Clouds/Toxic_Flood_1.png" alt="" style="max-width:100%" /></div><div class="gs-comparison-item"><img class="gs-md-img" src="https://raw.githubusercontent.com/SeraphimNoob01/ForgeMapToolkit-Assets/main/guides/assets/skybox/Cirrus_Clouds/Toxic_Flood_2.png" alt="" style="max-width:100%" /></div></div></p>

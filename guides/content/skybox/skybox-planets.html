@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="guide-format" content="forge-map-toolkit-v1">
+<title>Planets &amp; Stars</title>
+  <link rel="stylesheet" href="https://seraphimnoob01.github.io/ForgeMapToolkit-Assets/guides/assets/guide-standalone.css">
+</head>
+<body class="gs-guide-body">
+<h1 class="gs-md-h1">Planets &amp; Stars</h1>
+<p class="gs-md-p">Planets and stars are the 2D objects you place directly inside the sky dome. A sun, a distant moon, a gas giant on the horizon, a scattered field of stars — all of these are the same type of object: a flat rectangular sprite, positioned somewhere on the inside surface of the dome, showing a portion of a texture.</p>
+<h2 class="gs-md-h2">What a planet actually is</h2>
+<p class="gs-md-p">Every planet or star is a <strong class="gs-md-strong">billboard</strong> — a flat rectangle that always faces the camera. No matter where the player looks or moves, the planet always presents its flat face toward the viewer. Because it lives on the dome which moves with the camera, it appears fixed in the sky at all times.</p>
+<p class="gs-md-p">The rectangle has:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li">A <strong class="gs-md-strong">position</strong> in 3D space (where on the dome it sits)</li>
+<li class="gs-md-li">A <strong class="gs-md-strong">size</strong> (how large it appears)</li>
+<li class="gs-md-li">A <strong class="gs-md-strong">rotation</strong> (tilted in-plane — for adding axial tilt or varied star orientations)</li>
+<li class="gs-md-li">A <strong class="gs-md-strong">UV region</strong> (which part of the texture sheet to show)</li>
+</ul>
+<p class="gs-md-p">!<a class="gs-md-link" href="skybox/planets-billboard.svg" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','skybox/planets-billboard.svg')}else{window.open('skybox/planets-billboard.svg','_blank')}">Planet billboard on dome diagram</a></p>
+<h2 class="gs-md-h2">Position: placing objects in the sky</h2>
+<p class="gs-md-p">A planet's position is a 3D coordinate — X, Y, Z. The numbers look large (thousands of units) because they refer to world-space positions on the dome's surface, which has a radius of over a thousand units.</p>
+<p class="gs-md-p">The three axes determine where in the sky the object appears:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">Y</strong> controls elevation — how high in the sky. Positive Y moves it upward (toward zenith), negative Y pushes it toward or below the horizon. A Y value of <code class="gs-md-code-inline">1800</code> is near the top of the dome; <code class="gs-md-code-inline">-100</code> is near or below the horizon.</li>
+<li class="gs-md-li"><strong class="gs-md-strong">X and Z</strong> together control the horizontal position — compass direction. Think of them as how far east/west (X) and north/south (Z) the object is placed.</li>
+</ul>
+<p class="gs-md-p">The magnitude of X and Z relative to each other determines the azimuth angle. To place a planet exactly east, use a large positive X and Z near zero.</p>
+<blockquote class="gs-md-blockquote"><strong class="gs-md-strong">Tip:</strong> You don't need to calculate exact positions by hand. In the Skybox Generator, click anywhere on the dome preview to place a planet at that location. The coordinates are computed automatically.</blockquote>
+<p class="gs-md-p">!<a class="gs-md-link" href="skybox/planets-position.svg" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','skybox/planets-position.svg')}else{window.open('skybox/planets-position.svg','_blank')}">Position coordinate system on dome</a></p>
+<h2 class="gs-md-h2">Scale: how large the object is</h2>
+<p class="gs-md-p">For the Fungal Spore World:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li">The large central planet: <code class="gs-md-code-inline">Scale = (580, 580)</code> — enormous, dominates the sky</li>
+<li class="gs-md-li">Small stars: <code class="gs-md-code-inline">Scale = (22–55, 22–55)</code> — varied sizes for depth</li>
+</ul>
+<p class="gs-md-p">Large planets placed high in Y will appear dramatic. Small objects near Y = 0 read as background stars.</p>
+<h2 class="gs-md-h2">Rotation: tilting the sprite</h2>
+<h2 class="gs-md-h2">UV: which part of the texture to show</h2>
+<p class="gs-md-p">This is the key to using one texture for many different objects. The <code class="gs-md-code-inline">Uv</code> field defines a <strong class="gs-md-strong">rectangular window</strong> into the albedo/glow textures:</p>
+<pre class="gs-md-pre"><code class="gs-md-code">Uv = { x, y, z, w }</code></pre>
+<p class="gs-md-p">Where x, y is the top-left corner of the window and z, w is the size of the window — all in 0–1 texture coordinates.</p>
+<p class="gs-md-p">Think of the texture as a grid of sprites:</p>
+<p class="gs-md-p">!<a class="gs-md-link" href="skybox/planets-uv-grid.svg" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','skybox/planets-uv-grid.svg')}else{window.open('skybox/planets-uv-grid.svg','_blank')}">UV grid showing 4 quadrants with example sprites</a></p>
+<p class="gs-md-p">The default texture has four quadrants (2×2 grid). Each quadrant is 0.5 × 0.5 in UV space:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Top-left: <code class="gs-md-code-inline">(0.0, 0.0, 0.5, 0.5)</code> — typically a large planet</li>
+<li class="gs-md-li">Top-right: <code class="gs-md-code-inline">(0.5, 0.0, 0.5, 0.5)</code> — another planet variant</li>
+<li class="gs-md-li">Bottom-left: <code class="gs-md-code-inline">(0.0, 0.5, 0.5, 0.5)</code> — star cluster or nebula</li>
+<li class="gs-md-li">Bottom-right: <code class="gs-md-code-inline">(0.5, 0.5, 0.5, 0.5)</code> — small stars or moon</li>
+</ul>
+<p class="gs-md-p">In the Fungal Spore World, the large planet uses <code class="gs-md-code-inline">Uv = (0.0, 0.0, 0.5, 0.5)</code> — the top-left quadrant. The many small stars mostly use <code class="gs-md-code-inline">(0.5, 0.0, 0.5, 0.5)</code> — the top-right quadrant, which contains a simple star sprite.</p>
+<h2 class="gs-md-h2">Two texture slots: Albedo and Glow</h2>
+<p class="gs-md-p">Planets draw from two separate textures:</p>
+<p class="gs-md-p">Both textures are map-wide — all planets on your map share the same albedo and glow texture. The UV region selects which part of the sheet each planet shows.</p>
+<h2 class="gs-md-h2">Stars: many planets at once</h2>
+<p class="gs-md-p">Stars are just many small planet objects with tiny scales, spread across the dome. The Skybox Generator can place dozens or hundreds of stars automatically using a cluster distribution — this is what all those entries with Y values near -100 to 3000 are in the Fungal Spore World example.</p>
+<p class="gs-md-p">Each star gets a random position, a random rotation, and a random scale within a defined range, all sampling the same star UV region from the texture.</p>
+<h2 class="gs-md-h2">Practical tips</h2>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Place your dominant object (sun, primary planet) first and build the rest around it.</li>
+<li class="gs-md-li">Vary star scales even slightly — identical sizes look artificial.</li>
+<li class="gs-md-li">A very large planet (scale 400–800) placed with a high Y value (near zenith) creates dramatic sci-fi skies.</li>
+<li class="gs-md-li">Objects with Y below approximately <code class="gs-md-code-inline">-200</code> will clip below the horizon and become invisible.</li>
+<li class="gs-md-li">The albedo texture's alpha channel determines transparency — fully opaque sprites look painted-on; partially transparent ones blend more naturally with the sky gradient.</li>
+</ul>
+<h2 class="gs-md-h2">The albedo and glow textures</h2>
+<p class="gs-md-p">(add more infos once ive figured the issues with the custom skybox rendering) (it needs like specifi alpha channel stuff so the border of the texture doesnt appear behind the atmosphere)</p>
+<blockquote class="gs-md-blockquote">Dont use X/Y Values which are bigger than 14000. The view distance is limited to 15000 which means that you'll lose some stars when youre further away. the biggest map commonly played are 20x20 (1024) so if the player is at the very end of the map he can just see every star still rendered.</blockquote>
+<h3 class="gs-md-h3">DecalGlowMultiplier</h3>
+<p class="gs-md-p">This controls how brightly planet and star objects glow. It's a map-wide multiplier that affects all planets/decals in the sky. Keep the values moderate. High values ( usually &gt; 1.2) create ugly artefacts and show the borders of &quot;where it was cut-out&quot;.Id recommend keeping it between 0 and 1.1.</p>
+</body>
+</html>

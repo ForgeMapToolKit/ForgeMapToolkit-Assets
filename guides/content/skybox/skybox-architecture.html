@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="guide-format" content="forge-map-toolkit-v1">
+<title>Architecture</title>
+  <link rel="stylesheet" href="https://seraphimnoob01.github.io/ForgeMapToolkit-Assets/guides/assets/guide-standalone.css">
+</head>
+<body class="gs-guide-body">
+<h1 class="gs-md-h1">Architecture</h1>
+<h2 class="gs-md-h2">1. What the Dome Is</h2>
+<p class="gs-md-p">The sky dome is a hemisphere placed over the entire map built from a grid of latitude rings and meridian spokes. Think of an inverted bowl. You stand inside it and look up at its inner surface. Its shape is controlled entirely by the parameters described in this guide.</p>
+<div class="gs-html-embed-wrap"><div class="gs-html-embed"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.wrap {
+  padding: 1rem 0;
+  font-family: 'Poppins', var(--font-sans, sans-serif);
+  color: #d0d0d0;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 28px;
+  margin-bottom: 1.25rem;
+}
+
+.ctrl { display: flex; flex-direction: column; gap: 5px; }
+
+label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(200, 111, 255, 0.55);
+}
+
+.ctrl-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+input[type=range] {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  background: rgba(200, 111, 255, 0.15);
+  border-radius: 0;
+  outline: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+input[type=range]:hover { background: rgba(200, 111, 255, 0.25); }
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px; height: 13px;
+  background: #C86FFF;
+  border-radius: 0;
+  box-shadow: 0 0 8px rgba(200, 111, 255, 0.55);
+  cursor: pointer;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+input[type=range]::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 14px rgba(200, 111, 255, 0.8);
+  transform: scale(1.15);
+}
+input[type=range]::-moz-range-thumb {
+  width: 13px; height: 13px;
+  background: #C86FFF;
+  border: none; border-radius: 0;
+  box-shadow: 0 0 8px rgba(200, 111, 255, 0.55);
+  cursor: pointer;
+}
+input[type=range]::-moz-range-track {
+  height: 3px;
+  background: rgba(200, 111, 255, 0.15);
+  border-radius: 0;
+}
+
+.val-wrap { position: relative; min-width: 52px; text-align: right; }
+
+.val {
+  display: inline-block;
+  font-size: 12px; font-weight: 600;
+  color: #C86FFF;
+  min-width: 52px;
+  text-align: right;
+  cursor: text;
+  padding: 2px 4px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  transition: border-color 0.15s, background 0.15s;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  user-select: none;
+}
+.val:hover {
+  border-color: rgba(200, 111, 255, 0.3);
+  background: rgba(200, 111, 255, 0.05);
+}
+
+.val-input {
+  display: none;
+  font-size: 12px; font-weight: 600;
+  color: #C86FFF;
+  background: rgba(200, 111, 255, 0.08);
+  border: 1px solid rgba(200, 111, 255, 0.5);
+  border-radius: 0;
+  outline: none;
+  padding: 2px 4px;
+  width: 64px;
+  text-align: right;
+  font-family: inherit;
+  letter-spacing: 0.02em;
+  box-shadow: 0 0 8px rgba(200, 111, 255, 0.15);
+}
+.val-input:focus {
+  border-color: rgba(200, 111, 255, 0.8);
+  box-shadow: 0 0 12px rgba(200, 111, 255, 0.25);
+}
+
+.derived { display: flex; gap: 10px; margin-bottom: 1.25rem; flex-wrap: wrap; }
+
+.card {
+  background: rgba(200, 111, 255, 0.05);
+  border: 1px solid rgba(200, 111, 255, 0.14);
+  padding: 9px 14px;
+  flex: 1; min-width: 90px;
+  position: relative;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200,111,255,0.35), transparent);
+}
+.card-label {
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: rgba(200, 111, 255, 0.45); margin-bottom: 4px;
+}
+.card-val { font-size: 16px; font-weight: 600; color: #C86FFF; letter-spacing: 0.02em; }
+
+canvas {
+  width: 100%; display: block;
+  border: 1px solid rgba(200, 111, 255, 0.1);
+}
+</style>
+
+<div class="wrap">
+  <div class="controls">
+
+    <div class="ctrl">
+      <label>SubdivisionsHeight</label>
+      <div class="ctrl-row">
+        <input type="range" id="subH" min="2" max="12" step="1" value="4">
+        <div class="val-wrap">
+          <span class="val" id="subH-out">4</span>
+          <input class="val-input" id="subH-in" type="number" min="2" max="12" step="1">
+        </div>
+      </div>
+    </div>
+
+    <div class="ctrl">
+      <label>SubdivisionsAxis</label>
+      <div class="ctrl-row">
+        <input type="range" id="subA" min="4" max="24" step="2" value="8">
+        <div class="val-wrap">
+          <span class="val" id="subA-out">8</span>
+          <input class="val-input" id="subA-in" type="number" min="4" max="24" step="2">
+        </div>
+      </div>
+    </div>
+
+    <div class="ctrl">
+      <label>SubtractHeight</label>
+      <div class="ctrl-row">
+        <input type="range" id="subS" min="0.5" max="1.6" step="0.05" value="1.3">
+        <div class="val-wrap">
+          <span class="val" id="subS-out">1.30</span>
+          <input class="val-input" id="subS-in" type="number" min="0.5" max="1.6" step="0.05">
+        </div>
+      </div>
+    </div>
+
+    <div class="ctrl">
+      <label>HorizonHeight</label>
+      <div class="ctrl-row">
+        <input type="range" id="hh" min="-500" max="500" step="1" value="-50">
+        <div class="val-wrap">
+          <span class="val" id="hh-out">-50</span>
+          <input class="val-input" id="hh-in" type="number" min="-500" max="500" step="1">
+        </div>
+      </div>
+    </div>
+
+    <div class="ctrl">
+      <label>ZenithHeight</label>
+      <div class="ctrl-row">
+        <input type="range" id="zh" min="-200" max="4000" step="10" value="500">
+        <div class="val-wrap">
+          <span class="val" id="zh-out">500</span>
+          <input class="val-input" id="zh-in" type="number" min="-200" max="4000" step="10">
+        </div>
+      </div>
+    </div>
+
+    <div class="ctrl">
+      <label>MapSize</label>
+      <div class="ctrl-row">
+        <input type="range" id="mapSize" min="0" max="4" step="1" value="2">
+        <div class="val-wrap">
+          <span class="val" id="mapSize-out">1024</span>
+          <input class="val-input" id="mapSize-in" type="number">
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="derived">
+    <div class="card"><div class="card-label">SphereLerp</div><div class="card-val" id="d-lerp">—</div></div>
+    <div class="card"><div class="card-label">Apex Y</div><div class="card-val" id="d-apex">—</div></div>
+  </div>
+
+  <canvas id="c" height="430"></canvas>
+</div>
+
+<script>
+console.log(`[Widget] script executing — guard=${window.__guard_architecture_dome}`);
+if (!window.__guard_architecture_dome) { window.__guard_architecture_dome = true;
+
+const canvas = document.getElementById('c');
+console.log(`[Widget] getElementById('c') =`, canvas, `— isConnected=${canvas?.isConnected}`);
+const ctx    = canvas.getContext('2d');
+const MAP_SIZES = [256, 512, 1024, 2048, 4096];
+
+const els = {
+  subH:    document.getElementById('subH'),
+  subA:    document.getElementById('subA'),
+  subS:    document.getElementById('subS'),
+  hh:      document.getElementById('hh'),
+  zh:      document.getElementById('zh'),
+  mapSize: document.getElementById('mapSize'),
+};
+
+function draw() {
+  const dpr = window.devicePixelRatio || 1;
+  const W   = canvas.clientWidth;
+  const H   = 430;
+  console.log(`[Widget:draw] called — canvas.clientWidth=${W} canvas.offsetWidth=${canvas.offsetWidth} canvas.isConnected=${canvas.isConnected}`);
+  if (W === 0) {
+    if (canvas.isConnected) requestAnimationFrame(draw);
+    return;
+  }
+  canvas.width  = W * dpr;
+  canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+
+  const subH = +els.subH.value;
+  const subA = +els.subA.value;
+  const subS = +els.subS.value;
+  const hH   = +els.hh.value;
+  const zH   = +els.zh.value;
+  const MAP  = MAP_SIZES[+els.mapSize.value];
+
+  const sc         = MAP * 2.288;
+  const sphereLerp = Math.max(0, Math.min(1, 1 - (subS * 2) / Math.PI));
+
+  document.getElementById('d-lerp').textContent = sphereLerp.toFixed(3);
+  const rings = [];
+  for (let h = 0; h < subH; h++) {
+    const lerp  = h / (subH - 1);
+    const xNorm = (1 - sphereLerp) * (1 - lerp) + sphereLerp * Math.cos(lerp * Math.PI / 2);
+    const yNorm = sphereLerp * Math.sin(lerp * Math.PI / 2);
+    rings.push({ worldY: hH + yNorm * sc, worldX: xNorm * sc });
+  }
+
+  const apexY = rings[subH - 1].worldY;
+  document.getElementById('d-apex').textContent = Math.round(apexY);
+
+  const PAD         = 40;
+  const pxPerUnit   = (W - PAD * 2) / (2 * sc);
+  const cx          = W / 2;
+  const baseScreenY = H - PAD - 28;
+
+  function toSY(worldY)  { return baseScreenY - worldY * pxPerUnit; }
+  function toSXr(worldX) { return cx + worldX * pxPerUnit; }
+  function toSXl(worldX) { return cx - worldX * pxPerUnit; }
+
+  const sRimY     = toSY(hH);
+  const sZenithY  = toSY(zH);
+  const sApexY    = toSY(apexY);
+  const sTerrainY = toSY(0);
+
+  // Sky gradient
+  {
+    const gradTop    = Math.min(sRimY, sZenithY);
+    const gradBottom = Math.max(sRimY, sZenithY);
+    const clipTop    = Math.max(gradTop, 0);
+    const clipBottom = Math.min(gradBottom, H);
+    if (clipBottom > clipTop) {
+      const g = ctx.createLinearGradient(0, sRimY, 0, sZenithY);
+      g.addColorStop(0, 'rgba(200,111,255,0.18)');
+      g.addColorStop(1, 'rgba(255,255,255,0.18)');
+      ctx.save(); ctx.fillStyle = g;
+      ctx.fillRect(PAD, clipTop, W - PAD * 2, clipBottom - clipTop);
+      ctx.restore();
+    }
+  }
+
+  // Dome fill
+  ctx.save();
+  ctx.fillStyle = 'rgba(200,111,255,0.07)';
+  ctx.beginPath();
+  ctx.moveTo(toSXl(rings[0].worldX), toSY(rings[0].worldY));
+  for (let h = 1; h < subH; h++) ctx.lineTo(toSXl(rings[h].worldX), toSY(rings[h].worldY));
+  for (let h = subH - 1; h >= 0; h--) ctx.lineTo(toSXr(rings[h].worldX), toSY(rings[h].worldY));
+  ctx.closePath(); ctx.fill(); ctx.restore();
+
+  // Spokes
+  for (let ai = 0; ai < subA; ai++) {
+    const phi    = (ai / subA) * Math.PI * 2;
+    const cosPhi = Math.cos(phi);
+    const alpha  = 0.06 + 0.14 * Math.abs(cosPhi);
+    ctx.save();
+    ctx.strokeStyle = `rgba(62,207,207,${alpha})`;
+    ctx.lineWidth = 0.85;
+    if (Math.abs(cosPhi) < 0.12) ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    rings.forEach((r, i) => {
+      const px = cx + r.worldX * pxPerUnit * cosPhi;
+      const py = toSY(r.worldY);
+      i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+    });
+    ctx.stroke(); ctx.setLineDash([]); ctx.restore();
+  }
+
+  // Inner rings
+  for (let h = 1; h < subH - 1; h++) {
+    const r   = rings[h];
+    const sy  = toSY(r.worldY);
+    const sr  = r.worldX * pxPerUnit;
+    const alp = 0.25 + 0.10 * (h / subH);
+    ctx.save();
+    ctx.strokeStyle = `rgba(232,160,48,${alp})`;
+    ctx.lineWidth = 0.9;
+    ctx.beginPath(); ctx.moveTo(cx - sr, sy); ctx.lineTo(cx + sr, sy); ctx.stroke();
+    ctx.restore();
+    if (sr > 20) {
+      ctx.fillStyle = 'rgba(232,160,48,0.50)';
+      ctx.font = '10px Poppins, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(`ring ${h}`, cx + sr + 4, sy + 3);
+    }
+  }
+
+  // Silhouette
+  ctx.save();
+  ctx.strokeStyle = 'rgba(200,111,255,0.70)';
+  ctx.lineWidth = 1.5;
+  ['right', 'left'].forEach(side => {
+    ctx.beginPath();
+    rings.forEach((r, i) => {
+      const px = side === 'right' ? toSXr(r.worldX) : toSXl(r.worldX);
+      const py = toSY(r.worldY);
+      i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+    });
+    ctx.stroke();
+  });
+  ctx.restore();
+
+  // Apex
+  ctx.save();
+  ctx.fillStyle = '#C86FFF';
+  ctx.beginPath(); ctx.arc(cx, sApexY, 3.5, 0, Math.PI * 2); ctx.fill();
+  ctx.font = '11px Poppins, sans-serif';
+  ctx.textAlign = 'right'; ctx.fillStyle = '#C86FFF';
+  ctx.fillText('APEX', cx - 7, sApexY - 6);
+  ctx.restore();
+
+  // Reference lines
+  function hline(sy, color, dash, label, below) {
+    if (sy < -20 || sy > H + 20) return;
+    ctx.save();
+    ctx.strokeStyle = color; ctx.lineWidth = 1;
+    if (dash) ctx.setLineDash([5, 3]);
+    ctx.beginPath(); ctx.moveTo(PAD, sy); ctx.lineTo(W - PAD, sy); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = color;
+    ctx.font = '10px Poppins, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(label, PAD + 4, below ? sy + 13 : sy - 4);
+    ctx.restore();
+  }
+
+  hline(sTerrainY, '#ff8c00',                    false, 'Y = 0  Terrain',     sTerrainY < sApexY + 14);
+  hline(sRimY,     'rgba(200,111,255,0.75)',      true,  `HorizonHeight ${hH}`, true);
+  hline(sZenithY,  'rgba(160,160,160,0.70)',      true,  `ZenithHeight ${zH}`,  sZenithY > sRimY - 16);
+
+  // Gradient bar
+  {
+    const by1 = Math.min(sRimY, sZenithY);
+    const by2 = Math.max(sRimY, sZenithY);
+    const cb1 = Math.max(by1, PAD), cb2 = Math.min(by2, H - PAD);
+    if (cb2 > cb1 + 6) {
+      const g = ctx.createLinearGradient(0, sRimY, 0, sZenithY);
+      g.addColorStop(0, 'rgba(200,111,255,0.55)');
+      g.addColorStop(1, 'rgba(255,255,255,0.55)');
+      ctx.fillStyle = g;
+      ctx.fillRect(W - PAD - 10, cb1, 4, cb2 - cb1);
+    }
+  }
+
+  // Legend
+  ctx.save();
+  ctx.font = '10px Poppins, sans-serif';
+  ctx.fillStyle = 'rgba(62,207,207,0.60)';
+  ctx.textAlign = 'left';
+  ctx.fillText('SubdivisionsAxis', PAD + 4, H - 6);
+  ctx.fillStyle = 'rgba(232,160,48,0.60)';
+  ctx.textAlign = 'right';
+  ctx.fillText(`SubdivisionsHeight: ${subH}`, W - PAD - 4, H - 6);
+  ctx.restore();
+}
+
+// ── Click-to-edit helper ──────────────────────────────────────────────────────
+function makeEditable(sliderId, outId, inputId, fmt, minVal, maxVal) {
+  const slider = document.getElementById(sliderId);
+  const out    = document.getElementById(outId);
+  const inp    = document.getElementById(inputId);
+
+  function showInput() {
+    out.style.display = 'none';
+    inp.style.display = 'inline-block';
+    inp.value = slider.value;
+    inp.focus(); inp.select();
+  }
+
+  function commitInput() {
+    const raw = parseFloat(inp.value);
+    if (!isNaN(raw)) {
+      const clamped = Math.max(minVal, Math.min(maxVal, raw));
+      slider.value = clamped;
+      out.textContent = fmt(clamped);
+    }
+    inp.style.display = 'none';
+    out.style.display = 'inline-block';
+    draw();
+  }
+
+  out.addEventListener('click', showInput);
+  inp.addEventListener('blur', commitInput);
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'Enter') inp.blur();
+    if (e.key === 'Escape') { inp.style.display = 'none'; out.style.display = 'inline-block'; }
+  });
+  slider.addEventListener('input', () => { out.textContent = fmt(slider.value); draw(); });
+}
+
+makeEditable('subH', 'subH-out', 'subH-in', v => Math.round(v),            2,    12);
+makeEditable('subA', 'subA-out', 'subA-in', v => Math.round(v),            4,    24);
+makeEditable('subS', 'subS-out', 'subS-in', v => parseFloat(v).toFixed(2), 0.5,  1.6);
+makeEditable('hh',   'hh-out',   'hh-in',   v => Math.round(v),            -500, 500);
+makeEditable('zh',   'zh-out',   'zh-in',   v => Math.round(v),            -200, 4000);
+
+// MapSize (index-based)
+const mapSizeEl  = document.getElementById('mapSize');
+const mapSizeOut = document.getElementById('mapSize-out');
+const mapSizeIn  = document.getElementById('mapSize-in');
+
+mapSizeEl.addEventListener('input', () => { mapSizeOut.textContent = MAP_SIZES[+mapSizeEl.value]; draw(); });
+
+mapSizeOut.addEventListener('click', () => {
+  mapSizeOut.style.display = 'none';
+  mapSizeIn.style.display = 'inline-block';
+  mapSizeIn.value = MAP_SIZES[+mapSizeEl.value];
+  mapSizeIn.focus(); mapSizeIn.select();
+});
+mapSizeIn.addEventListener('blur', () => {
+  const raw = parseInt(mapSizeIn.value, 10);
+  const closest = MAP_SIZES.reduce((a, b) => Math.abs(b - raw) < Math.abs(a - raw) ? b : a);
+  mapSizeEl.value = MAP_SIZES.indexOf(closest);
+  mapSizeOut.textContent = closest;
+  mapSizeIn.style.display = 'none';
+  mapSizeOut.style.display = 'inline-block';
+  draw();
+});
+mapSizeIn.addEventListener('keydown', e => {
+  if (e.key === 'Enter') mapSizeIn.blur();
+  if (e.key === 'Escape') { mapSizeIn.style.display = 'none'; mapSizeOut.style.display = 'inline-block'; }
+});
+
+console.log(`[Widget] calling initial draw()`);
+draw();
+console.log(`[Widget] adding resize listener`);
+window.addEventListener('resize', draw);
+
+}
+</script>
+</div></div>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">2. Position</h2>
+<p class="gs-md-p">The dome is always centered horizontally on the map. Its center point sits at the midpoint of the playable area at world height Y=0.</p>
+<p class="gs-md-p">For a map of size S (in FA world units), the center is at <code class="gs-md-code-inline">(MapSize/2, 0, MapSize/2)</code>. Setting it manually is never required. The FAF Map Editor as well as the Skybox Generator will set this automatically and override everything you might type in.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">3. Scale and Radius</h2>
+<p class="gs-md-p">The dome's <strong class="gs-md-strong">radius</strong> — how wide it stretches — is derived from the map size using a fixed multiplier:</p>
+<pre class="gs-md-pre"><code class="gs-md-code">Scale = MapSize × 2.288</code></pre>
+<p class="gs-md-p">This multiplier ensures the dome always extends well beyond the playable area edges. The sky always fills the view correctly without visible seams at the horizon sides.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">4. HorizonHeight</h2>
+<p class="gs-md-p">This value should almost always be <code class="gs-md-code-inline">≤ 0</code>. The camera always sits above terrain and looks slightly downward rather than horizontally. With HorizonHeight <code class="gs-md-code-inline">&gt; 0</code>, the dome's rim sits above terrain level. The difference between the HorizonHeight and <code class="gs-md-code-inline">Y = 0</code> visible as a hard black band. The higher above zero, the more pronounced the artifact becomes.</p>
+<p class="gs-md-p">Note that <code class="gs-md-code-inline">HorizonHeight = 0</code> itself is generally fine in practice even if you see the artifact in the Map Editor. The Game places a map border beyond the Map that acts as a buffer. The problem reliably appears once <code class="gs-md-code-inline">HorizonHeight</code> goes above zero.</p>
+<p class="gs-md-p">Personally i mostly use <code class="gs-md-code-inline">HorizonHeight &lt; 0</code>. With that it looks correct in the Editor and you can create a smoother color gradient. But this will be discussed in the Atmosphere Guide. For a 20×20 km map (size 1024), a value between <code class="gs-md-code-inline">-40</code> and <code class="gs-md-code-inline">-60</code> works well. To scale this to other map sizes calculate:</p>
+<pre class="gs-md-pre"><code class="gs-md-code">Scaling Factor = New Mapsize / 1024</code></pre>
+<pre class="gs-md-pre"><code class="gs-md-code">New HorizonHeight = [-40 .. -60] × Scaling Factor</code></pre>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">5. SubtractHeight</h2>
+<p class="gs-md-p">We already know that the Dome is a Hemisphere. Now a perfect Hemisphere looks very unnatural. We introduce another value, a curvature factor called <code class="gs-md-code-inline">SubtractHeight</code>. That value lowers the apex, flattening the dome into a shape that reads as a real sky rather than a geometric object.</p>
+<hr class="gs-md-hr" />
+<p class="gs-md-p">Ask yourself what feeling the sky should create. A denser, more oppressive atmosphere — where cirrus clouds sit close to the ground and the sky feels heavy? Choose a higher value within the sweet spot. A bright, open, realistic sky looks better when you choose a lower value between <code class="gs-md-code-inline">1.2</code> and <code class="gs-md-code-inline">1.3</code>. In my experience, nearly every skybox lands somewhere between 1.2 and 1.4 — and the rare exceptions stay within 0.05 of that range.</p>
+<h2 class="gs-md-h2">6. The Apex Calculation</h2>
+<p class="gs-md-p">The engine computes an intermediate value called <strong class="gs-md-strong">SphereLerp</strong> and uses it to interpolate the apex position within the dome's scale.</p>
+<h3 class="gs-md-h3">Formula Overview</h3>
+<pre class="gs-md-pre"><code class="gs-md-code">Apex       = HorizonHeight + ( SphereLerp × Scale )
+
+SphereLerp = clamp( 1 − SubtractHeight × 2/π,  0, 1 )
+Scale      = MapSize × 2.288</code></pre>
+<h3 class="gs-md-h3">Step 1 — Compute Scale</h3>
+<pre class="gs-md-pre"><code class="gs-md-code">Scale = MapSize × 2.288</code></pre>
+<h3 class="gs-md-h3">Step 2 — Compute SphereLerp</h3>
+<pre class="gs-md-pre"><code class="gs-md-code">SphereLerp = clamp( 1 − SubtractHeight × 2/π,  0, 1 )</code></pre>
+<p class="gs-md-p">The result, SphereLerp, is always between <strong class="gs-md-strong">0 and 1</strong> and controls how high the apex sits within the dome:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li">A <strong class="gs-md-strong">lower</strong> <code class="gs-md-code-inline">SubtractHeight</code> → SphereLerp closer to <strong class="gs-md-strong">1</strong> → apex sits <strong class="gs-md-strong">higher</strong></li>
+<li class="gs-md-li">A <strong class="gs-md-strong">higher</strong> <code class="gs-md-code-inline">SubtractHeight</code> → SphereLerp closer to <strong class="gs-md-strong">0</strong> → apex sits <strong class="gs-md-strong">lower</strong>, until the dome becomes flat</li>
+</ul>
+<blockquote class="gs-md-blockquote">Once <code class="gs-md-code-inline">SubtractHeight ≥ π/2 ≈ 1.5708</code>, SphereLerp clamps to <strong class="gs-md-strong">0</strong> and</blockquote>
+<p class="gs-md-p">the apex collapses down to <code class="gs-md-code-inline">HorizonHeight</code>. That's why the problems mentioned earlier occurred at <code class="gs-md-code-inline">~1.5</code></p>
+<h3 class="gs-md-h3">Step 3 — Compute Apex</h3>
+<h3 class="gs-md-h3">Example</h3>
+<div class="gs-md-table-wrap"><table class="gs-md-table"><thead class="gs-md-thead"><tr class="gs-md-tr"><th class="gs-md-th">Variable</th><th class="gs-md-th">Value</th></tr></thead><tbody><tr class="gs-md-tr"><td class="gs-md-td">MapSize</td><td class="gs-md-td">512</td></tr><tr class="gs-md-tr"><td class="gs-md-td">SubtractHeight</td><td class="gs-md-td">1.3</td></tr><tr class="gs-md-tr"><td class="gs-md-td">HorizonHeight</td><td class="gs-md-td">-30</td></tr></tbody></table></div>
+<pre class="gs-md-pre"><code class="gs-md-code">Scale      = 512 × 2.288              = 1171.456
+
+SphereLerp = clamp(1 − 1.3 × 0.6366, 0, 1)
+           = clamp(1 − 0.8276, 0, 1)
+           ≈ 0.1724
+
+ApexY      = −30 + (0.1724 × 1171.456)
+           ≈ −30 + 201.9
+           ≈ 171.9</code></pre>
+<p class="gs-md-p">The apex sits at approximately <strong class="gs-md-strong">Y = 171.9</strong> in world space — well above the terrain, giving the sky dome its height.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">7. SubdivisionsAxis</h2>
+<p class="gs-md-p">A dome with <code class="gs-md-code-inline">subDivAx = 8</code> has 8 triangular &quot;wedges&quot;. A dome with <code class="gs-md-code-inline">subDivAx = 16</code> has 16, and so on.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">8. SubdivisionsHeight</h2>
+<p class="gs-md-p">SubdivisionsHeight is the number of horizontal rings the dome is divided into — parallel circles running from the rim up to the apex, stacking on top of each other like latitude lines on a globe.</p>
+<p class="gs-md-p">A dome with subDivHeight = 4 has 4 horizontal bands between the rim and the apex. A dome with subDivHeight = 8 has 8.</p>
+<blockquote class="gs-md-blockquote">The same rule applies to SubdivisionsHeight as described in the SubdivisionsAxis section.</blockquote>
+</body>
+</html>

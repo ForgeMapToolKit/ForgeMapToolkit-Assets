@@ -3,88 +3,44 @@
 <head>
 <meta charset="UTF-8">
 <meta name="guide-format" content="forge-map-toolkit-v1">
-<title>Gaea Tutorial: Texturing in Gaea</title>
+<title>Texturing in Gaea — Beginner's Guide</title>
   <link rel="stylesheet" href="https://seraphimnoob01.github.io/ForgeMapToolkit-Assets/guides/assets/guide-standalone.css">
 </head>
 <body class="gs-guide-body">
-<h1 class="gs-md-h1">Gaea Tutorial: Texturing in Gaea</h1>
-<p class="gs-md-p">This tutorial focuses on texturing your maps in Gaea. Using Gaea to texture your map is useful for three related purposes: quickly experimenting with different aesthetics, verifying that your masks are set up correctly, and creating the basis for a map-wide albedo decal.</p>
-<p class="gs-md-p">This tutorial explains how to set up Gaea in a way that emulates how the FAF editor applies textures, and how to use this system to create a textured map.</p>
-<p class="gs-md-p">Creating texture designs is, ultimately, a matter of taste. This tutorial focuses on the <em class="gs-md-em">concepts</em> behind making map designs rather than prescribing any particular aesthetic.</p>
+<h1 class="gs-md-h1">Texturing in Gaea — Beginner's Guide</h1>
+<p class="gs-md-p">This page explains the core idea behind texturing in Gaea before you work through the full tutorial.</p>
 <hr class="gs-md-hr" />
-<h2 class="gs-md-h2">Prerequisites</h2>
-<p class="gs-md-p">This tutorial assumes a basic understanding of image editing and FAF mapping. Familiarity with visual node-based programming and the Gaea basics is required. Refer to:</p>
+<h2 class="gs-md-h2">What does &quot;texturing in Gaea&quot; mean?</h2>
+<p class="gs-md-p">In the FAF editor, you texture a map by assigning images to stratum layers and using masks to control where each texture appears. Gaea can replicate this process visually — letting you preview what your map will look like <em class="gs-md-em">before</em> you import anything into the editor.</p>
+<p class="gs-md-p">Beyond previewing, Gaea can also generate a <strong class="gs-md-strong">map-wide albedo decal</strong>: a single large image that covers the whole map with custom colour and detail, used alongside the normal tiled textures.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Why bother doing this in Gaea?</h2>
+<p class="gs-md-p">Two main reasons:</p>
+<p class="gs-md-p">Once you have masks, you want to know if they make sense visually. Are the cliff textures ending up on the cliffs? Is the valley texture too aggressive? By setting up a colour preview in Gaea, you see the answer immediately — without having to go back and forth to the FAF editor.</p>
+<p class="gs-md-p">The colour output from Gaea's colour nodes can be exported as a large image and imported into the FAF editor as an albedo decal. This adds large-scale colour variation that tiled textures cannot provide on their own.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Key concepts</h2>
+<h3 class="gs-md-h3">Colour nodes</h3>
+<p class="gs-md-p">Gaea has a set of purple nodes that work with colour rather than terrain shape. The most important ones are:</p>
 <ul class="gs-md-ul">
-<li class="gs-md-li"><a class="gs-md-link" href="https://docs.quadspinner.com/Guide/index.html" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','https://docs.quadspinner.com/Guide/index.html')}else{window.open('https://docs.quadspinner.com/Guide/index.html','_blank')}">Official Gaea documentation</a></li>
-<li class="gs-md-li"><a class="gs-md-link" href="gaea-masks.md" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','gaea-masks.md')}else{window.open('gaea-masks.md','_blank')}">Producing terrain masks in Gaea</a></li>
+<li class="gs-md-li"><strong class="gs-md-strong"><code class="gs-md-code-inline">QuickColor</code></strong> — maps two colours across the terrain by elevation. Simple and fast.</li>
+<li class="gs-md-li"><strong class="gs-md-strong"><code class="gs-md-code-inline">CLUTer</code></strong> — maps many colours across the terrain with more control.</li>
+<li class="gs-md-li"><strong class="gs-md-strong"><code class="gs-md-code-inline">SatMap</code></strong> — applies real-world satellite colour maps (desert, tundra, alpine, etc.) with one click. The fastest way to get a realistic-looking result.</li>
 </ul>
-<p class="gs-md-p">Texturing requires masks. Creating masks in Gaea is covered in the masks tutorial.</p>
-<h3 class="gs-md-h3">Required Tools</h3>
-<ul class="gs-md-ul">
-<li class="gs-md-li"><strong class="gs-md-strong">Gaea</strong> — the Indie version is free and sufficient for maps up to 20 km. <a class="gs-md-link" href="https://quadspinner.com/download" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','https://quadspinner.com/download')}else{window.open('https://quadspinner.com/download','_blank')}">Download here.</a></li>
-<li class="gs-md-li"><strong class="gs-md-strong">An image editor</strong> — Photoshop, GIMP, or <a class="gs-md-link" href="https://www.photopea.com/" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','https://www.photopea.com/')}else{window.open('https://www.photopea.com/','_blank')}">Photopea</a></li>
-<li class="gs-md-li"><strong class="gs-md-strong">The FAF map editor</strong></li>
-</ul>
-<blockquote class="gs-md-blockquote">When specific nodes are referenced, they are highlighted like this: <code class="gs-md-code-inline">Node</code>. Specific parameters are written like this: <code class="gs-md-code-inline">Slope, 30, 90, 0</code>, meaning a <code class="gs-md-code-inline">Slope</code> node with Min 30, Max 90, Falloff 0.</blockquote>
+<h3 class="gs-md-h3">Stacking layers</h3>
+<p class="gs-md-p">To emulate the FAF editor, you stack colour layers using <code class="gs-md-code-inline">Combine</code> nodes, feeding in a mask for each layer. The mask controls where each colour shows. The result looks like your map will look in the editor — approximately.</p>
+<h3 class="gs-md-h3">It's an approximation</h3>
+<p class="gs-md-p">Gaea uses flat colours (one colour per stratum). The FAF editor uses tiled textures with surface detail. The in-Gaea preview will look smoother and more uniform than the final in-game result. Use it for layout decisions, not as a final quality check.</p>
 <hr class="gs-md-hr" />
-<h2 class="gs-md-h2">Terminology</h2>
-<p class="gs-md-p">In this tutorial:</p>
-<ul class="gs-md-ul">
-<li class="gs-md-li"><strong class="gs-md-strong">Texture</strong> refers to the small tileable images used in the FAF editor to cover a stratum.</li>
-<li class="gs-md-li"><strong class="gs-md-strong">To texture</strong> refers to the entire process of applying colour and texture to terrain.</li>
-<li class="gs-md-li"><strong class="gs-md-strong">Texture design</strong> or <strong class="gs-md-strong">map design</strong> refers to the colour output of Gaea's colour nodes. This can be used as the basis for a map-wide albedo decal.</li>
-</ul>
+<h2 class="gs-md-h2">What's next?</h2>
+<p class="gs-md-p">If you haven't set up your masks yet, start there:</p>
+<p class="gs-md-p">→ <strong class="gs-md-strong"><a class="gs-md-link" href="gaea-masks.md" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','gaea-masks.md')}else{window.open('gaea-masks.md','_blank')}">Terrain Masks</a></strong></p>
+<p class="gs-md-p">Then work through the full texturing tutorial:</p>
+<p class="gs-md-p">→ <strong class="gs-md-strong"><a class="gs-md-link" href="gaea-texturing.md" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','gaea-texturing.md')}else{window.open('gaea-texturing.md','_blank')}">Full texturing tutorial</a></strong></p>
+<p class="gs-md-p">If you want to go further with custom tileable textures created entirely in Gaea, see:</p>
+<p class="gs-md-p">→ <strong class="gs-md-strong"><a class="gs-md-link" href="gaea-custom-textures.md" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','gaea-custom-textures.md')}else{window.open('gaea-custom-textures.md','_blank')}">Creating Custom Textures</a></strong></p>
 <hr class="gs-md-hr" />
-<h2 class="gs-md-h2">A Review of Texturing Approaches</h2>
-<h3 class="gs-md-h3">Tiled Textures (FAF Editor Approach)</h3>
-<p class="gs-md-p">FAF uses tiled textures: small images repeated across the map, exposed to specific terrain areas using masks. This gives high effective pixel density per area — especially at low zoom — but the textures are not specific to individual terrain features, only to the areas the mask exposes.</p>
-<h3 class="gs-md-h3">Map-Wide Albedo Decal</h3>
-<p class="gs-md-p">A map-wide albedo decal is a single large image placed over the entire map. Unlike tiled textures, it can be very specific — every pixel can encode a different colour or detail. However, file size constraints mean the decal cannot approach the per-pixel resolution of tiled textures, especially on large maps.</p>
-<h3 class="gs-md-h3">The Best of Both</h3>
-<p class="gs-md-p">The recommended approach is to combine both methods:</p>
-<ol class="gs-md-ol">
-<li class="gs-md-li">Design the full map texture in Gaea</li>
-<li class="gs-md-li">Render a map-wide albedo decal from the design</li>
-<li class="gs-md-li">Use that decal alongside tiled textures and stratum masks in the FAF editor</li>
-</ol>
-<p class="gs-md-p">The decal adds large-scale colour variation and detail; the tiled textures add close-range surface quality. Since the masks need to be set up anyway, this workflow adds little extra effort.</p>
-<hr class="gs-md-hr" />
-<h2 class="gs-md-h2">Colour Nodes</h2>
-<p class="gs-md-p">To texture your heightmap in Gaea, the following colour nodes are most important. These nodes are coloured <strong class="gs-md-strong">purple</strong> in Gaea. The <code class="gs-md-code-inline">Combine</code> node also turns purple when used to combine colour layers.</p>
-<h3 class="gs-md-h3">QuickColor</h3>
-<p class="gs-md-p">If both colour slots are set to the same colour, the node produces a flat single colour — useful for emulating a single FAF stratum texture.</p>
-<h3 class="gs-md-h3">CLUTer and Synth</h3>
-<h3 class="gs-md-h3">SatMap</h3>
-<p class="gs-md-p">!<a class="gs-md-link" href="/images/mapping/gaea/texturing/satmap.png" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','/images/mapping/gaea/texturing/satmap.png')}else{window.open('/images/mapping/gaea/texturing/satmap.png','_blank')}">satmap.png</a></p>
-<blockquote class="gs-md-blockquote"><em class="gs-md-em">Figure 1: Example of a SatMap applied to terrain. The colour distribution follows the terrain's elevation and slope data.</em></blockquote>
-<hr class="gs-md-hr" />
-<h2 class="gs-md-h2">Emulating the FAF Editor in Gaea</h2>
-<p class="gs-md-p">The FAF editor applies textures by stacking stratum layers on top of each other, each exposed by its mask. This can be replicated in Gaea to preview what your textures and masks will look like in the editor.</p>
-<p class="gs-md-p">The approach works as follows:</p>
-<ol class="gs-md-ol">
-<li class="gs-md-li">Start with a base colour (a <code class="gs-md-code-inline">QuickColor</code> node representing stratum 0, the base layer)</li>
-<li class="gs-md-li">For each additional stratum, create a <code class="gs-md-code-inline">QuickColor</code> node representing that texture</li>
-<li class="gs-md-li">Use the corresponding mask node as the <strong class="gs-md-strong">mask input</strong> of a <code class="gs-md-code-inline">Combine</code> node</li>
-<li class="gs-md-li">Feed the previous result and the new <code class="gs-md-code-inline">QuickColor</code> into the <code class="gs-md-code-inline">Combine</code> node</li>
-<li class="gs-md-li">Repeat for each stratum</li>
-</ol>
-<p class="gs-md-p">!<a class="gs-md-link" href="/images/mapping/gaea/texturing/fafemulatorgraph.png" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','/images/mapping/gaea/texturing/fafemulatorgraph.png')}else{window.open('/images/mapping/gaea/texturing/fafemulatorgraph.png','_blank')}">fafemulatorgraph.png</a></p>
-<blockquote class="gs-md-blockquote"><em class="gs-md-em">Figure 4: Emulating the FAF editor by sequentially stacking <code class="gs-md-code-inline">Combine</code> nodes, with <code class="gs-md-code-inline">QuickColor</code> nodes providing the texture colours and mask nodes providing the blend masks.</em></blockquote>
-<p class="gs-md-p">With careful tweaking of masks and colours, this emulated result can closely match the actual in-editor appearance. Both the masks and the <code class="gs-md-code-inline">QuickColor</code> outputs can then be exported and used directly in the FAF editor — the <code class="gs-md-code-inline">QuickColor</code> exports serving as single-colour stand-ins for real textures.</p>
-<p class="gs-md-p">Note that single-colour planes lack the surface detail of real tileable textures. This approach is best for layout validation and albedo decal generation, not as a final substitute for proper textures.</p>
-<hr class="gs-md-hr" />
-<h2 class="gs-md-h2">Workflow: From Design to Map</h2>
-<ol class="gs-md-ol">
-<li class="gs-md-li"><strong class="gs-md-strong">Define your masks</strong> — see <a class="gs-md-link" href="gaea-masks.md" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','gaea-masks.md')}else{window.open('gaea-masks.md','_blank')}">Producing Terrain Masks</a></li>
-<li class="gs-md-li"><strong class="gs-md-strong">Choose colour nodes</strong> — <code class="gs-md-code-inline">SatMap</code> for rapid results; <code class="gs-md-code-inline">CLUTer</code> or stacked <code class="gs-md-code-inline">QuickColor</code> nodes for precision control</li>
-<li class="gs-md-li"><strong class="gs-md-strong">Build the FAF emulation graph</strong> — stack <code class="gs-md-code-inline">Combine</code> nodes with masks and colours</li>
-<li class="gs-md-li"><strong class="gs-md-strong">Evaluate and iterate</strong> — adjust mask parameters and colour choices until the design matches your intent</li>
-<li class="gs-md-li"><strong class="gs-md-strong">Export the texture design</strong> as a <code class="gs-md-code-inline">.png</code> or <code class="gs-md-code-inline">.tiff</code> for use as an albedo decal (see <a class="gs-md-link" href="gaea-mapwide-assets.md" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','gaea-mapwide-assets.md')}else{window.open('gaea-mapwide-assets.md','_blank')}">Map-Wide Assets</a>)</li>
-<li class="gs-md-li"><strong class="gs-md-strong">Export the masks</strong> — see the masks tutorial for the complete export workflow</li>
-<li class="gs-md-li"><strong class="gs-md-strong">Import into FAF editor</strong> — import masks, set up strata with real textures, layer the albedo decal on top</li>
-</ol>
-<hr class="gs-md-hr" />
-<h2 class="gs-md-h2">Remaining Questions</h2>
-<p class="gs-md-p">If you are stuck, ask in <strong class="gs-md-strong">#mapping-general</strong> on the <a class="gs-md-link" href="https://discord.gg/6F54xXrEkb" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','https://discord.gg/6F54xXrEkb')}else{window.open('https://discord.gg/6F54xXrEkb','_blank')}">FAF Discord</a>. You can also contact IndexLibrorum (Prohibitorum) directly on Discord, or leave a message on the forum.</p>
+<h2 class="gs-md-h2">Getting help</h2>
+<p class="gs-md-p">Ask in <strong class="gs-md-strong">#mapping-general</strong> on the <a class="gs-md-link" href="https://discord.gg/6F54xXrEkb" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','https://discord.gg/6F54xXrEkb')}else{window.open('https://discord.gg/6F54xXrEkb','_blank')}">FAF Discord</a>.</p>
 </body>
 </html>

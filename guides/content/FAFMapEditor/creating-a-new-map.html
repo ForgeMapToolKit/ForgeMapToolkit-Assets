@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="guide-format" content="forge-map-toolkit-v1">
+<title>Creating a New Map</title>
+<link rel="stylesheet" href="https://seraphimnoob01.github.io/ForgeMapToolkit-Assets/guides/assets/guide-standalone.css">
+</head>
+<body class="gs-guide-body">
+<h1 class="gs-md-h1">Creating a New Map</h1>
+<p class="gs-md-p">To create a new map, go to <strong class="gs-md-strong">File → New Map</strong> in the top menu bar. This opens the <strong class="gs-md-strong">Create New Map</strong> dialog where you set the fundamental properties of your map. Some of these can be changed later, others cannot — so it is worth taking a moment to get them right.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Name</h2>
+<p class="gs-md-p">Give your map a name. This field must be filled in — the editor will not let you proceed without it. The name is used for the map folder and all related files, so keep it clean: no special characters, no leading numbers. Spaces are fine.</p>
+<p class="gs-md-p">The description field below it is optional and can be filled in later via the Map tab.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Type</h2>
+<p class="gs-md-p">Three options are available: <strong class="gs-md-strong">Skirmish</strong>, <strong class="gs-md-strong">Campaign</strong>, and <strong class="gs-md-strong">Special</strong>. For the vast majority of maps you will ever make, this is <strong class="gs-md-strong">Skirmish</strong>. Campaign and Special are intended for mission-based content — the differences between them are outside the scope of this guide.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Players</h2>
+<p class="gs-md-p">Set how many players your map is designed for. While this value can technically be adjusted later, I recommend getting it right from the start — changing it afterwards requires manually editing army and marker setups, which gets tedious quickly. Think about your intended game format before hitting Create.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Width &amp; Height</h2>
+<p class="gs-md-p">This is the most important decision in this dialog. <strong class="gs-md-strong">Map size cannot be changed after creation</strong> — at least not without external tools. Choose carefully.</p>
+<p class="gs-md-p">The available sizes and what they typically mean in practice:</p>
+<div class="gs-md-table-wrap"><table class="gs-md-table"><thead class="gs-md-thead"><tr class="gs-md-tr"><th class="gs-md-th">Size</th><th class="gs-md-th">Resolution</th><th class="gs-md-th">Typical use</th></tr></thead><tbody><tr class="gs-md-tr"><td class="gs-md-td">5 km</td><td class="gs-md-td">256px</td><td class="gs-md-td">Very small, usually 1v1 maps</td></tr><tr class="gs-md-tr"><td class="gs-md-td">10 km</td><td class="gs-md-td">512px</td><td class="gs-md-td">Medium sized map. Good for 1v1 - 4v4</td></tr><tr class="gs-md-tr"><td class="gs-md-td">20 km</td><td class="gs-md-td">1024px</td><td class="gs-md-td">From 1v1 - 8v8, the standard &quot;large&quot; map</td></tr><tr class="gs-md-tr"><td class="gs-md-td">40 km</td><td class="gs-md-td">2048px</td><td class="gs-md-td">Typically considered &quot;too big&quot; but for people who arent competetive and want long, huge games the ideal size</td></tr><tr class="gs-md-tr"><td class="gs-md-td">80 km</td><td class="gs-md-td">4096px</td><td class="gs-md-td">Massive maps, rarely used</td></tr></tbody></table></div>
+<p class="gs-md-p">Width and Height can be set independently, so non-square maps are possible.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Initial Height</h2>
+<p class="gs-md-p">This sets the default elevation of the flat terrain when the map is first created. Leave it at the default value of <strong class="gs-md-strong">35</strong>. You will sculpt the terrain yourself afterwards anyway, and the starting height has no meaningful impact on the final result.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Water</h2>
+<p class="gs-md-p">The Water checkbox and its three elevation values (Water Elevation, Depth Elevation, Abyss Elevation) control whether water is present on the map by default. All of these settings can be adjusted freely at any time in the Terrain tab, so there is no need to configure them here. Leave them as they are and move on.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Creating the Map</h2>
+<p class="gs-md-p">Once you have set your name, type, player count, and size, click <strong class="gs-md-strong">Create New Map</strong>. The editor will generate the map files and load the empty terrain. From here, the full editor interface opens and you are ready to start building.</p>
+</body>
+</html>
