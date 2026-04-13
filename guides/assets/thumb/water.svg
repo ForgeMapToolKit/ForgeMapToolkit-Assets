@@ -1,0 +1,97 @@
+<svg viewBox="0 0 800 480" width="100%" height="106.67" preserveAspectRatio="xMidYMid slice" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title style="fill:rgb(0, 0, 0);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto">Water Thumbnail</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#02080e"/>
+      <stop offset="55%" stop-color="#030d18"/>
+      <stop offset="100%" stop-color="#010407"/>
+    </linearGradient>
+    <linearGradient id="deepwater" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a2540" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#010810" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="diamond" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="18%" stop-color="#E0F4FF"/>
+      <stop offset="42%" stop-color="#7EC8F5"/>
+      <stop offset="62%" stop-color="#C8EEFF"/>
+      <stop offset="82%" stop-color="#5AAEE0"/>
+      <stop offset="100%" stop-color="#2E88C4"/>
+    </linearGradient>
+    <linearGradient id="linefade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#40AADD" stop-opacity="0"/>
+      <stop offset="15%" stop-color="#90D8FF" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="85%" stop-color="#90D8FF" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#40AADD" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="linecore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="30%" stop-color="#C8EFFF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#40AADD" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-center" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1A6ECC" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#1A6ECC" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="caustic1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4ABAFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#4ABAFF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="textglow" x="-20%" y="-60%" width="140%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="b1"/>
+      <feGaussianBlur stdDeviation="12" result="b2"/>
+      <feMerge><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="lineglow" x="-60%" y="-1200%" width="220%" height="2600%">
+      <feGaussianBlur stdDeviation="2" result="b1"/>
+      <feGaussianBlur stdDeviation="6" result="b2"/>
+      <feGaussianBlur stdDeviation="14" result="b3"/>
+      <feMerge><feMergeNode in="b3"/><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="causticblur">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    
+  <mask id="imagine-text-gaps-bkwgws" maskUnits="userSpaceOnUse"><rect x="0" y="0" width="800" height="480" fill="white"/><rect x="192.95216369628906" y="137.3580322265625" width="414.0956726074219" height="137.3333282470703" fill="black" rx="2"/><rect x="192.95216369628906" y="137.3580322265625" width="414.0956726074219" height="137.3333282470703" fill="black" rx="2"/></mask></defs>
+
+  <!-- Background — covers full viewBox + extra margin so slice never shows gaps -->
+  <rect x="-10" y="-10" width="820" height="470" fill="url(#bg)" style="stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+  <!-- Ambient glow -->
+  <ellipse cx="400" cy="225" rx="380" ry="200" fill="url(#glow-center)" style="stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+  <!-- Deep water body -->
+  <path d="M-10 295 Q100 282 200 293 Q300 305 400 287 Q500 270 600 287 Q700 305 820 290 L820 470 L-10 470Z" fill="url(#deepwater)" style="stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+  <!-- Surface waves -->
+  <path d="M-10 290 Q67 282 134 290 Q200 298 267 284 Q334 270 400 284 Q466 298 534 282 Q600 267 667 282 Q734 296 820 285" fill="none" stroke="#1E6FA8" stroke-width="0.8" opacity="0.5" mask="url(#imagine-text-gaps-bkwgws)" style="fill:none;stroke:rgb(30, 111, 168);color:rgb(255, 255, 255);stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.5;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <path d="M-10 302 Q60 297 120 302 Q180 308 240 298 Q300 288 360 300 Q420 312 480 298 Q540 285 600 298 Q680 310 820 298" fill="none" stroke="#1A5A88" stroke-width="0.5" opacity="0.3" style="fill:none;stroke:rgb(26, 90, 136);color:rgb(255, 255, 255);stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.3;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+  <!-- Caustics -->
+  <ellipse cx="140" cy="350" rx="55" ry="14" fill="url(#caustic1)" filter="url(#causticblur)" style="stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <ellipse cx="380" cy="370" rx="40" ry="10" fill="url(#caustic1)" filter="url(#causticblur)" style="stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <ellipse cx="620" cy="355" rx="50" ry="12" fill="url(#caustic1)" filter="url(#causticblur)" style="stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+  <!-- Surface specular -->
+  <path d="M160 288 Q190 285 220 288" fill="none" stroke="#A8DCFF" stroke-width="0.5" opacity="0.4" style="fill:none;stroke:rgb(168, 220, 255);color:rgb(255, 255, 255);stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.4;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <path d="M350 282 Q380 279 410 283" fill="none" stroke="#A8DCFF" stroke-width="0.5" opacity="0.35" style="fill:none;stroke:rgb(168, 220, 255);color:rgb(255, 255, 255);stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.35;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <path d="M570 286 Q600 283 630 287" fill="none" stroke="#A8DCFF" stroke-width="0.5" opacity="0.35" style="fill:none;stroke:rgb(168, 220, 255);color:rgb(255, 255, 255);stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.35;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+  <!-- Sparkles -->
+  <circle cx="160" cy="288" r="0.8" fill="#FFFFFF" opacity="0.7" style="fill:rgb(255, 255, 255);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.7;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <circle cx="390" cy="282" r="1.0" fill="#FFFFFF" opacity="0.65" style="fill:rgb(255, 255, 255);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.65;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <circle cx="610" cy="286" r="0.8" fill="#C8EEFF" opacity="0.6" style="fill:rgb(200, 238, 255);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.6;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+  <!-- Text glow -->
+  <text x="400" y="248" font-family="Orbitron, Futura, 'Century Gothic', sans-serif" font-size="112" font-weight="300" text-anchor="middle" letter-spacing="8" fill="#7EC8FF" opacity="0.22" filter="url(#textglow)" style="fill:rgb(126, 200, 255);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.22;font-family:Orbitron, Futura, &quot;Century Gothic&quot;, sans-serif;font-size:112px;font-weight:300;text-anchor:middle;dominant-baseline:auto">WATER</text>
+
+  <!-- Main text -->
+  <text x="400" y="248" font-family="Orbitron, Futura, 'Century Gothic', sans-serif" font-size="112" font-weight="300" text-anchor="middle" letter-spacing="8" fill="url(#diamond)" style="stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:Orbitron, Futura, &quot;Century Gothic&quot;, sans-serif;font-size:112px;font-weight:300;text-anchor:middle;dominant-baseline:auto">WATER</text>
+
+  <!-- Underline -->
+  <rect x="120" y="262" width="560" height="2.5" rx="1.25" fill="url(#linefade)" filter="url(#lineglow)" opacity="0.75" style="stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.75;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <rect x="150" y="263" width="500" height="1.5" rx="0.75" fill="url(#linefade)" opacity="0.9" style="stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.9;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <ellipse cx="400" cy="263.5" rx="100" ry="5" fill="url(#linecore)" opacity="0.7" style="stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.7;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <ellipse cx="400" cy="263.5" rx="20" ry="1.8" fill="#FFFFFF" opacity="1" style="fill:rgb(255, 255, 255);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+</svg>

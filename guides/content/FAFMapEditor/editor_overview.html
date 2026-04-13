@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="guide-format" content="forge-map-toolkit-v1">
+<title>Editor Overview</title>
+<link rel="stylesheet" href="https://seraphimnoob01.github.io/ForgeMapToolkit-Assets/guides/assets/guide-standalone.css">
+</head>
+<body class="gs-guide-body">
+<h1 class="gs-md-h1">Editor Overview</h1>
+<h2 class="gs-md-h2">Layout Overview</h2>
+<p class="gs-md-p">The editor consists of four main areas:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">Menubar</strong> – at the very top, contains File, Edit, View, Tools, Symmetry and Help</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Tab Panel</strong> – on the left, displays all settings for the currently active tab</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Viewport</strong> – the large area in the center, this is where you view and edit your map</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Coordinate Display</strong> – top right, shows the current cursor position in 3D space</li>
+</ul>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Menubar</h2>
+<h3 class="gs-md-h3">File</h3>
+<p class="gs-md-p">The File menu is where you create, open and save maps.</p>
+<p class="gs-md-p"><img class="gs-md-img" src="FAFMapEditor/overview/File.png" alt="||50" style="max-width:100%"></p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">New Map</strong> – creates a new map (covered in the previous guide)</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Open</strong> – opens an existing map</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Open Recent</strong> – quick access to recently opened maps</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Save</strong> – saves the current map</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Save as</strong> – saves the map under a new name.</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Save as new version</strong> – creates a new version of the map (important for the FAF Vault – the version number should not be changed manually)</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Render</strong> – renders a screenshot of the map. Its used to generate a preview Image of the map.</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Play map</strong> – launches the map directly in-game for testing. This is a Legacy-Button - The feature is broken</li>
+</ul>
+<hr class="gs-md-hr" />
+<h3 class="gs-md-h3">Edit</h3>
+<p class="gs-md-p">Basic editing functions.</p>
+<p class="gs-md-p"><img class="gs-md-img" src="FAFMapEditor/overview/Edit.png" alt="||50" style="max-width:100%"></p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">Undo / Redo</strong> – undo or redo actions</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Copy / Paste</strong> – copy and paste objects</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Duplicate</strong> – duplicates a selection</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Preferences</strong> – opens the editor settings</li>
+</ul>
+<hr class="gs-md-hr" />
+<h3 class="gs-md-h3">View</h3>
+<p class="gs-md-p">The View menu controls what is displayed in the viewport. These options help you while working but do not change the map itself.</p>
+<p class="gs-md-p"><img class="gs-md-img" src="FAFMapEditor/overview/View.png" alt="||50" style="max-width:100%"></p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">Center Lines</strong> – displays guide lines at the center of the map</li>
+<li class="gs-md-li"><strong class="gs-md-strong">oGrid</strong> – toggles an overlay grid <code class="gs-md-code-inline">(G)</code></li>
+<li class="gs-md-li"><strong class="gs-md-strong">Build Grid</strong> – toggles the build grid <code class="gs-md-code-inline">(G)</code></li>
+<li class="gs-md-li"><strong class="gs-md-strong">AI Intel Grid</strong> – toggles the grid for AI visibility <code class="gs-md-code-inline">(G)</code></li>
+</ul>
+<p class="gs-md-p">:::comparison 20 FAFMapEditor/overview/Center<em class="gs-md-em">Lines.png | Center Lines FAFMapEditor/overview/oGrid.png | oGrid FAFMapEditor/overview/Build</em>Grid.png | Build Grid FAFMapEditor/overview/AI<em class="gs-md-em">Intel</em>Grid.png | AI Intel Grid :::</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">Untextured</strong> – displays the map without textures</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Layer Mask</strong> – displays the texture layer mask</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Slope</strong> – displays terrain slope as a color overlay <code class="gs-md-code-inline">(Ctrl+G)</code></li>
+<li class="gs-md-li"><strong class="gs-md-strong">Normals</strong> – displays terrain normals</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Roughness</strong> – displays the roughness map</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Ambient Occlusion</strong> – displays ambient occlusion</li>
+</ul>
+<blockquote class="gs-md-blockquote"><strong class="gs-md-strong">Tip:</strong> View options marked with <code class="gs-md-code-inline">(G)</code> can also be toggled directly via keyboard shortcut. More on that in the dedicated Hotkeys guide.</blockquote>
+<hr class="gs-md-hr" />
+<h3 class="gs-md-h3">Tools</h3>
+<p class="gs-md-p"><img class="gs-md-img" src="FAFMapEditor/overview/Tools.png" alt="||50" style="max-width:100%"></p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">Ruler</strong> – measures distances on the map</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Resource Browser</strong> – browse available assets such as textures and props</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Unit Browser</strong> – browse all available units</li>
+</ul>
+<hr class="gs-md-hr" />
+<h3 class="gs-md-h3">Symmetry</h3>
+<p class="gs-md-p"><img class="gs-md-img" src="FAFMapEditor/overview/Symmetry.png" alt="||50" style="max-width:100%"></p>
+<p class="gs-md-p">The Symmetry menu opens a separate window with the following options:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">Tolerance</strong> – tolerance value for symmetry detection. If e.g. a marker is &lt; Tolerance away it will be treated as a symmetry pair</li>
+<li class="gs-md-li"><strong class="gs-md-strong">None</strong> – no symmetry active</li>
+<li class="gs-md-li"><strong class="gs-md-strong">X</strong> – horizontal mirroring</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Z</strong> – vertical mirroring</li>
+<li class="gs-md-li"><strong class="gs-md-strong">X + Z</strong> – horizontal and vertical mirroring combined</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Diagonal (Top Left – Bottom Right)</strong> – diagonal mirroring</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Diagonal (Bottom Left – Top Right)</strong> – opposite diagonal mirroring</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Diagonal + Diagonal</strong> – both diagonals combined</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Center by angle (2–16)</strong> – rotational symmetry around the center point, with configurable rotation steps</li>
+</ul>
+<p class="gs-md-p">Symmetry is especially important for multiplayer maps to ensure all players have fair and equal starting conditions.</p>
+<hr class="gs-md-hr" />
+<h3 class="gs-md-h3">Help</h3>
+<p class="gs-md-p"><img class="gs-md-img" src="FAFMapEditor/overview/Help.png" alt="||50" style="max-width:100%"></p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">Help through Discord</strong> – opens the FAF Discord for direct help</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Help through forums</strong> – opens the FAF forums</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Tutorials on Wiki</strong> – links to the FAF Wiki</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Keyboard shortcuts</strong> – displays all available keyboard shortcuts</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Tutorials on Gaea</strong> – links to external tutorials for Gaea (a tool used for heightmap creation)</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Editor log</strong> – opens the editor log, useful for troubleshooting</li>
+</ul>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Tab Panel</h2>
+<p class="gs-md-p">The tab panel on the left side has 8 tabs:</p>
+<p class="gs-md-p"><img class="gs-md-img" src="FAFMapEditor/overview/Tabs.png" alt="||50" style="max-width:100%"></p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">Map</strong> – general map settings like Name or Map Description, armies and areas</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Terrain</strong> – heightmap and terrain editing</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Textures</strong> – painting and managing textures</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Lighting</strong> – light, shadows and environment effects</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Markers</strong> – spawn points, resources and other markers</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Props</strong> – decoration such as trees, rocks and ruins</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Decals</strong> – ground decals such as cracks, stains or logos</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Units</strong> – pre-placed units</li>
+</ul>
+<p class="gs-md-p">Each of these tabs will get its own dedicated guide. For now it's enough to know what each tab is roughly responsible for.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Coordinate Display</h2>
+<p class="gs-md-p">In the top right corner of the editor you can see the current cursor position in 3D space:</p>
+<p class="gs-md-p"><img class="gs-md-img" src="FAFMapEditor/overview/Coordinates.png" alt="||50" style="max-width:100%"></p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">X</strong> – position on the horizontal axis (West–East)</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Y</strong> – height at this position</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Z</strong> – position on the vertical axis (North–South)</li>
+</ul>
+<p class="gs-md-p">This is especially useful when placing markers or objects at precise positions.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">What's Next</h2>
+<p class="gs-md-p">You now know the basic structure of the editor. In the next guide we will take a detailed look at the <strong class="gs-md-strong">Map Tab</strong> – covering the General, Armies and Areas sections.</p>
+</body>
+</html>
