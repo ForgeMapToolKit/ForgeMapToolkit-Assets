@@ -3,26 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="guide-format" content="forge-map-toolkit-v1">
-<title>The Supreme Commander Skybox</title>
-  <link rel="stylesheet" href="https://seraphimnoob01.github.io/ForgeMapToolkit-Assets/guides/assets/guide-standalone.css">
+<title>Skybox Overview</title>
+<link rel="icon" href="https://seraphimnoob01.github.io/ForgeMapToolkit-Assets/img/favicon.ico">
+<link rel="stylesheet" href="https://seraphimnoob01.github.io/ForgeMapToolkit-Assets/guides/assets/guide-standalone.css">
 </head>
 <body class="gs-guide-body">
-<h1 class="gs-md-h1">The Supreme Commander Skybox</h1>
-<p class="gs-md-p">Every map exists inside a dome. Most players never consciously register it, but the skybox shapes the mood of everything they see — the color of the light, the sense of scale, the feeling that the world extends beyond the playfield. Get it right and the map feels alive. Neglect it and something is always slightly off, even if nobody can say why.</p>
+<h1 class="gs-md-h1">Skybox Overview</h1>
+<p class="gs-md-p">Every map exists inside a dome. Most players never consciously notice it since Supreme Commander is typically played from a top-down perspective — but the moment someone switches to cinematic mode, everything changes. Half the screen becomes sky, and if that sky feels disconnected from the landscape beneath it, the entire map loses its convincing power. A great map does not just have well-placed terrain and structures. It works as a unified concept where every element reinforces the same atmosphere. The skybox is a large part of that. This guide series explains what a skybox is, how it is structured, and how you can create one that genuinely elevates your map.</p>
+<p class="gs-md-p"><img class="gs-md-img" src="https://raw.githubusercontent.com/SeraphimNoob01/ForgeMapToolkit-Assets/main/guides/assets/skybox/Overview/overview-dome.svg" alt="" style="max-width:100%"></p>
 <h2 class="gs-md-h2">What it is</h2>
-<h2 class="gs-md-h2">What it is</h2>
-<p class="gs-md-p">Picture your map sitting under a large upside-down bowl. That bowl is the <strong class="gs-md-strong">sky dome</strong> —  a hemisphere of geometry that wraps around the entire scene. Its size is derived from  your map automatically: the radius scales with <code class="gs-md-code-inline">MapSize</code>, and the resolution of the mesh  is controlled by <code class="gs-md-code-inline">SubdivisionsAxis</code> and <code class="gs-md-code-inline">SubdivisionsHeight</code>. You don't place the dome;  it's always there. What you control is how it looks.</p>
-<p class="gs-md-p">The dome has two key elevation thresholds. <code class="gs-md-code-inline">HorizonHeight</code> marks the base — below it,  the dome is invisible and nothing is rendered. <code class="gs-md-code-inline">ZenithHeight</code> marks the top of the  gradient zone. Between those two values, color blends smoothly from <code class="gs-md-code-inline">HorizonColor</code> at  the bottom to <code class="gs-md-code-inline">ZenithColor</code> at the top. Above <code class="gs-md-code-inline">ZenithHeight</code>, <code class="gs-md-code-inline">ZenithColor</code> is applied  fully. That gradient is the foundation everything else is built on.</p>
-<p class="gs-md-p">On top of it sit two optional layers. A <strong class="gs-md-strong">cirrus</strong> system adds animated clouds that drift  across the dome. A <strong class="gs-md-strong">sky objects</strong> layer places flat billboard sprites — suns, moons,  planets, star fields — at fixed positions in the sky. The three layers together,  atmosphere, cirrus, and sky objects, are what a skybox is made of.</p>
-<p class="gs-md-p">!<a class="gs-md-link" href="skybox/Overview/overview-dome.svg" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','skybox/Overview/overview-dome.svg')}else{window.open('skybox/Overview/overview-dome.svg','_blank')}">Sky dome cross-section</a></p>
+<p class="gs-md-p">Picture your map sitting beneath a large upside-down bowl. That bowl is the <strong class="gs-md-strong">sky dome</strong> — a hemisphere of geometry that wraps around the entire scene. The inside of that bowl is painted with a linear gradient that transitions from the <strong class="gs-md-strong">Horizon Height</strong> at the bottom to the <strong class="gs-md-strong">Zenith Height</strong> at the top. Layered on top of that gradient sits an animated cirrus layer that introduces drifting cloud formations. And far beyond all of that, in the depths of space, you will find planets and stars. Together these three layers form everything you see when you look up.</p>
 <h2 class="gs-md-h2">The three layers</h2>
+<h3 class="gs-md-h3">Atmosphere</h3>
+<p class="gs-md-p">The atmosphere is the foundation of the sky dome. It defines the overall shape of the hemisphere and fills it with a linear color gradient running from the horizon up to the zenith. Every color decision you make here sets the fundamental tone of your map. A deep orange horizon reads as desert or dusk. A cold blue one reads as arctic or dawn. Everything else you add will sit on top of this base, so it is worth getting it right before moving on.</p>
+<h3 class="gs-md-h3">Cirrus Clouds</h3>
+<p class="gs-md-p">A gradient alone looks flat and lifeless. The cirrus layer solves that by introducing an animated pattern of cloud formations that slowly shift across the dome. You have full control over their speed, direction, density, and color. Used well, cirrus clouds make the sky feel alive and in motion without demanding the player's attention. They work quietly in the background and contribute enormously to perceived realism.</p>
+<h3 class="gs-md-h3">Planets</h3>
+<p class="gs-md-p">Planets and stars complete the picture. They occupy the space beyond the atmosphere and give the sky a sense of depth and scale. You can use small, scattered, distant stars to suggest a vast and lonely planet far out in space, or you can fill the dome with a rich variety of celestial objects to create something dramatic and otherworldly. Whatever mood you have built through your terrain and atmosphere, the planet layer is your opportunity to underline it.</p>
 <h2 class="gs-md-h2">How to set one up</h2>
-<p class="gs-md-p">Configuring a skybox by hand means editing raw Lua values blind — no preview, no feedback, just restarting the game repeatedly to check each guess. The <strong class="gs-md-strong">Skybox Generator</strong> in the Forge Map Toolkit replaces that process entirely. It shows a live preview of the dome and its gradient, includes a library of 60+ ready-made skyboxes, and writes everything directly into your map file with a single click.</p>
+<p class="gs-md-p">Configuring a skybox manually means writing a <code class="gs-md-code-inline">.scmskybox</code> file in JSON. Without a visual reference that process is slow and frustrating. Every value you change requires a restart of the game to see its effect, and starting from scratch with only numbers gives you very little to work with.</p>
+<p class="gs-md-p">The <strong class="gs-md-strong">Skybox Generator</strong> in the Forge Map Toolkit replaces that process entirely. It provides a live preview of the dome and its gradient, a library of over 60 ready-made skyboxes to start from, and writes everything directly into your map file in a single click. There is no JSON editing and no restarting the game to check a value. Everything the Generator offers is documented inside its built-in help modal.</p>
 <p class="gs-md-p">Using the Generator is strongly recommended over manual editing.</p>
 <h2 class="gs-md-h2">Where to go next</h2>
 <p class="gs-md-p">The following guides cover each layer in detail:</p>
 <ul class="gs-md-ul">
-<li class="gs-md-li"><strong class="gs-md-strong">Atmosphere</strong> — dome shape, color gradient, horizon blending</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Architecture</strong> — The dome mesh itself</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Atmosphere</strong> — color gradient and horizon blending</li>
 <li class="gs-md-li"><strong class="gs-md-strong">Cirrus</strong> — the animated cloud layer</li>
 <li class="gs-md-li"><strong class="gs-md-strong">Planets</strong> — suns, moons, stars, and other sky objects</li>
 </ul>

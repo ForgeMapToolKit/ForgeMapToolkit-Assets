@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="guide-format" content="forge-map-toolkit-v1">
+<title>The Map Tab</title>
+<link rel="stylesheet" href="https://seraphimnoob01.github.io/ForgeMapToolkit-Assets/guides/assets/guide-standalone.css">
+</head>
+<body class="gs-guide-body">
+<h1 class="gs-md-h1">The Map Tab</h1>
+<p class="gs-md-p">The <strong class="gs-md-strong">Map Tab</strong> is the central configuration panel for your map's core properties. It is divided into three sub-tabs: <strong class="gs-md-strong">General</strong>, <strong class="gs-md-strong">Armies</strong>, and <strong class="gs-md-strong">Areas</strong>. Together they define how your map is identified, who plays on it, and where the playable space begins and ends.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">General</h2>
+<p class="gs-md-p"><img class="gs-md-img" src="https://raw.githubusercontent.com/SeraphimNoob01/ForgeMapToolkit-Assets/main/guides/assets/FAFMapEditor/MapTab/General.png" alt="" style="max-width:100%"></p>
+<h3 class="gs-md-h3">Name &amp; Description</h3>
+<p class="gs-md-p">The <strong class="gs-md-strong">Name</strong> is what players see when browsing the vault. Write a clear, concise description that communicates the map's theme, lore, size, and any special mechanics. Credits for third-party assets (textures, heightmaps, etc.) should also go here.</p>
+<hr class="gs-md-hr" />
+<h3 class="gs-md-h3">Map Version</h3>
+<blockquote class="gs-md-blockquote"><strong class="gs-md-strong">Do not change the version number manually.</strong> The editor manages versioning automatically when you use <em class="gs-md-em">File → Save as new version…</em>. Manually editing this value can cause pathing bugs after uploading to the vault.</blockquote>
+<hr class="gs-md-hr" />
+<h3 class="gs-md-h3">Tools</h3>
+<p class="gs-md-p"><strong class="gs-md-strong">Edit Army Spawn IDs</strong></p>
+<p class="gs-md-p">This button opens the <strong class="gs-md-strong">Army Spawns</strong> dialog, which shows a minimap preview of all spawn positions and lets you assign each army to a team slot.</p>
+<p class="gs-md-p"><img class="gs-md-img" src="https://raw.githubusercontent.com/SeraphimNoob01/ForgeMapToolkit-Assets/main/guides/assets/FAFMapEditor/MapTab/Army_Spawns.png" alt="" style="max-width:100%"></p>
+<p class="gs-md-p"><strong class="gs-md-strong">Always configure spawns as Odd vs. Even.</strong></p>
+<p class="gs-md-p">FAF's matchmaking assigns player positions automatically based on army numbering. The convention is:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">Odd armies</strong> (ARMY<em class="gs-md-em">1, ARMY</em>3, …) → Team 1</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Even armies</strong> (ARMY<em class="gs-md-em">2, ARMY</em>4, …) → Team 2</li>
+</ul>
+<p class="gs-md-p">Positions are distributed so that odd and even players alternate around the map, ensuring balanced team placement regardless of lobby order. If your spawn IDs do not follow this pattern, the automatic matchmaking will assign positions incorrectly.</p>
+<p class="gs-md-p">Use the <strong class="gs-md-strong">Auto Team Preview → Odd vs Even</strong> button in the dialog to verify that your layout looks correct before finalising.</p>
+<hr class="gs-md-hr" />
+<p class="gs-md-p"><strong class="gs-md-strong">No Rush Offset</strong></p>
+<p class="gs-md-p">The <strong class="gs-md-strong">No Rush Offset</strong> defines a restricted zone around each spawn point. During the no-rush period (typically the first few minutes of a game, as set by the lobby), units cannot leave this zone. This mechanic:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Forces players to build up their base before engaging.</li>
+<li class="gs-md-li">Encourages longer, more strategic games.</li>
+<li class="gs-md-li">Prevents immediate rushes that would be punishing on large maps.</li>
+</ul>
+<p class="gs-md-p">Set this value according to the intended game pace and map size.</p>
+<hr class="gs-md-hr" />
+<h3 class="gs-md-h3">Shader Name</h3>
+<p class="gs-md-p">The <strong class="gs-md-strong">Shader Name</strong> determines the rendering pipeline used for the terrain. This is a deep topic with many options and visual implications. You can read all about shaders in this guide (guide:05 (placeholder))</p>
+<hr class="gs-md-hr" />
+<h3 class="gs-md-h3">Versioning</h3>
+<div class="gs-md-table-wrap"><table class="gs-md-table"><thead class="gs-md-thead"><tr class="gs-md-tr"><th class="gs-md-th">Option</th><th class="gs-md-th">Description</th></tr></thead><tbody><tr class="gs-md-tr"><td class="gs-md-td">Save as v56 (Vanilla)</td><td class="gs-md-td">Compatible with the base Supreme Commander client. Does not support procedural skyboxes.</td></tr><tr class="gs-md-tr"><td class="gs-md-td">Save as v60 (Forged Alliance)</td><td class="gs-md-td">Uses the more advanced Forged Alliance version. Supports all modern features including procedural skyboxes.</td></tr></tbody></table></div>
+<blockquote class="gs-md-blockquote"><strong class="gs-md-strong">Always use v60 (Forged Alliance).</strong> There is no downside to using v60 on FAF — it is fully backwards compatible for all standard gameplay. The most important reason to choose v60 is <strong class="gs-md-strong">procedural skybox support</strong>: only v60 maps can use dynamic, scripted skyboxes. If you save as v56, it will always fall back to a static default.</blockquote>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Armies</h2>
+<p class="gs-md-p"><img class="gs-md-img" src="https://raw.githubusercontent.com/SeraphimNoob01/ForgeMapToolkit-Assets/main/guides/assets/FAFMapEditor/MapTab/Armies.png" alt="" style="max-width:100%"></p>
+<p class="gs-md-p">The <strong class="gs-md-strong">Armies</strong> sub-tab is where you define the teams and army slots that exist on your map.</p>
+<h3 class="gs-md-h3">Adding Teams and Armies</h3>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Click <strong class="gs-md-strong">+ Team</strong> to add a new team entry.</li>
+<li class="gs-md-li">Click <strong class="gs-md-strong">+</strong> inside a team to add an army slot to that team.</li>
+</ul>
+<p class="gs-md-p">Each army slot (e.g. <code class="gs-md-code-inline">ARMY_1</code>, <code class="gs-md-code-inline">ARMY_2</code>) needs a corresponding <strong class="gs-md-strong">marker</strong> on the map to define where that army's units spawn. To create one:</p>
+<ol class="gs-md-ol">
+<li class="gs-md-li">Go to the <strong class="gs-md-strong">Markers</strong> tab.</li>
+<li class="gs-md-li">Add a blank marker.</li>
+<li class="gs-md-li">Rename the marker to match the army name exactly (e.g. <code class="gs-md-code-inline">ARMY_1</code>).</li>
+</ol>
+<p class="gs-md-p">The marker's position on the map will become the spawn point for that army.</p>
+<hr class="gs-md-hr" />
+<h3 class="gs-md-h3">Extra Armies</h3>
+<p class="gs-md-p">Below the regular team section you will find the Extra Armies group. By default this contains two entries: Army Purpose </p>
+<div class="gs-md-table-wrap"><table class="gs-md-table"><thead class="gs-md-thead"><tr class="gs-md-tr"><th class="gs-md-th">Army</th><th class="gs-md-th">Purpose</th></tr></thead><tbody><tr class="gs-md-tr"><td class="gs-md-td">ARMY_17</td><td class="gs-md-td">Reserved army slot, used for civilians that attack both sides simultaneously.</td></tr><tr class="gs-md-tr"><td class="gs-md-td">NEUTRAL_CIVILIAN</td><td class="gs-md-td">Represents civilian units and structures that belong to no player. They cannot attack any player.</td></tr></tbody></table></div>
+<blockquote class="gs-md-blockquote">You can add multiple different Extra Armies and then configure those with Lua-scripting within the script.lua</blockquote>
+<p class="gs-md-p">The Add button lets you define a third, fourth, or any number of additional non-playable armies beyond the two defaults. These extra armies have no special meaning to the engine on their own — their behavior is entirely defined by the map's script.lua. Use cases for additional Extra Armies:</p>
+<p class="gs-md-p">Survival maps or skirmish-coop hybrids that need more than two distinct non-player factions Any scripted scenario that wants separate army identities with different AI behaviors (e.g. one passive faction and one aggressive faction that aren't just &quot;hostile civilians&quot;) The map script can assign or swap AI metatables at any point after game load, which means an extra army can be initialized as one type and then reprogrammed mid-game</p>
+<blockquote class="gs-md-blockquote">Note: The ExtraArmies table in the scenario file stores all civilian and extra army entries. Civilian army initialization is handled by the game engine itself and is largely hardcoded — but post-load behavior can be overridden freely via script. In practice, the majority of maps never need more than the two defaults.</blockquote>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Areas</h2>
+<p class="gs-md-p"><img class="gs-md-img" src="https://raw.githubusercontent.com/SeraphimNoob01/ForgeMapToolkit-Assets/main/guides/assets/FAFMapEditor/MapTab/Areas.png" alt="" style="max-width:100%"></p>
+<p class="gs-md-p">The <strong class="gs-md-strong">Areas</strong> sub-tab controls the <strong class="gs-md-strong">playable area</strong> of your map — the region within which units can operate. This allows you to create a smaller effective play space on top of a larger map canvas. This is especially useful for campaign maps or any non-standard map size.</p>
+<h3 class="gs-md-h3">Supported Map Sizes</h3>
+<p class="gs-md-p">FAF supports the following standard map sizes:</p>
+<div class="gs-md-table-wrap"><table class="gs-md-table"><thead class="gs-md-thead"><tr class="gs-md-tr"><th class="gs-md-th">Size</th><th class="gs-md-th">Pixels</th></tr></thead><tbody><tr class="gs-md-tr"><td class="gs-md-td">5×5 km</td><td class="gs-md-td">256 × 256 px</td></tr><tr class="gs-md-tr"><td class="gs-md-td">10×10 km</td><td class="gs-md-td">512 × 512 px</td></tr><tr class="gs-md-tr"><td class="gs-md-td">20×20 km</td><td class="gs-md-td">1024 × 1024 px</td></tr><tr class="gs-md-tr"><td class="gs-md-td">40×40 km</td><td class="gs-md-td">2048 × 2048 px</td></tr><tr class="gs-md-tr"><td class="gs-md-td">80×80 km</td><td class="gs-md-td">4096 × 4096 px</td></tr></tbody></table></div>
+<h3 class="gs-md-h3">Restricting the Playable Area</h3>
+<p class="gs-md-p">Using the <strong class="gs-md-strong">Areas</strong> tool you can crop the effective play space without changing the underlying map canvas. For example, to turn a 20×20 map (1024 px) into an effective <strong class="gs-md-strong">15×15</strong> map, you cut 128 px from each side:</p>
+<pre class="gs-md-pre"><code class="gs-md-code">128, 128, 896, 896</code></pre>
+<p class="gs-md-p"><em class="gs-md-em">(left edge, top edge, right edge, bottom edge)</em></p>
+<p class="gs-md-p">This removes 128 px on every side: <code class="gs-md-code-inline">128 + (1024 − 896) = 128 + 128 = 256 px</code> total cropped per axis, leaving 768 px ≈ 15 km of playable space.</p>
+<hr class="gs-md-hr" />
+<h3 class="gs-md-h3">Border Relative</h3>
+<p class="gs-md-p">The <strong class="gs-md-strong">Border Relative</strong> checkbox changes how the area coordinates are interpreted:</p>
+<div class="gs-md-table-wrap"><table class="gs-md-table"><thead class="gs-md-thead"><tr class="gs-md-tr"><th class="gs-md-th">Mode</th><th class="gs-md-th">Interpretation</th></tr></thead><tbody><tr class="gs-md-tr"><td class="gs-md-td">Off (default)</td><td class="gs-md-td">Coordinates are absolute pixel values from the map origin (top-left corner).</td></tr><tr class="gs-md-tr"><td class="gs-md-td">On</td><td class="gs-md-td">Coordinates are offsets inward from each border. The engine calculates border − offset = playable edge for you.</td></tr></tbody></table></div>
+<p class="gs-md-p">Both modes achieve the same result — choose whichever is easier for you to use.</p>
+<hr class="gs-md-hr" />
+<h3 class="gs-md-h3">Playable Area Rounding</h3>
+<p class="gs-md-p">The <strong class="gs-md-strong">Playable Area Rounding (by 4 units)</strong> option snaps area boundaries to the nearest 4-unit grid. It is recommended to leave this enabled to avoid sub-pixel boundary artifacts during gameplay.</p>
+</body>
+</html>
