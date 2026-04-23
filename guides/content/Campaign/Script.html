@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="guide-format" content="forge-map-toolkit-v1">
+<title>guide</title>
+<link rel="icon" href="https://seraphimnoob01.github.io/ForgeMapToolkit-Assets/img/favicon.ico">
+<link rel="stylesheet" href="https://seraphimnoob01.github.io/ForgeMapToolkit-Assets/guides/assets/guide-standalone.css">
+<style>pre code.hljs {
+  display: block;
+  overflow-x: auto;
+  padding: 1em
+}
+code.hljs {
+  padding: 3px 5px
+}
+/*!
+  Theme: GitHub Dark
+  Description: Dark theme as seen on github.com
+  Author: github.com
+  Maintainer: @Hirse
+  Updated: 2021-05-15
+
+  Outdated base version: https://github.com/primer/github-syntax-dark
+  Current colors taken from GitHub's CSS
+*/
+.hljs {
+  color: #c9d1d9;
+  background: #0d1117
+}
+.hljs-doctag,
+.hljs-keyword,
+.hljs-meta .hljs-keyword,
+.hljs-template-tag,
+.hljs-template-variable,
+.hljs-type,
+.hljs-variable.language_ {
+  /* prettylights-syntax-keyword */
+  color: #ff7b72
+}
+.hljs-title,
+.hljs-title.class_,
+.hljs-title.class_.inherited__,
+.hljs-title.function_ {
+  /* prettylights-syntax-entity */
+  color: #d2a8ff
+}
+.hljs-attr,
+.hljs-attribute,
+.hljs-literal,
+.hljs-meta,
+.hljs-number,
+.hljs-operator,
+.hljs-variable,
+.hljs-selector-attr,
+.hljs-selector-class,
+.hljs-selector-id {
+  /* prettylights-syntax-constant */
+  color: #79c0ff
+}
+.hljs-regexp,
+.hljs-string,
+.hljs-meta .hljs-string {
+  /* prettylights-syntax-string */
+  color: #a5d6ff
+}
+.hljs-built_in,
+.hljs-symbol {
+  /* prettylights-syntax-variable */
+  color: #ffa657
+}
+.hljs-comment,
+.hljs-code,
+.hljs-formula {
+  /* prettylights-syntax-comment */
+  color: #8b949e
+}
+.hljs-name,
+.hljs-quote,
+.hljs-selector-tag,
+.hljs-selector-pseudo {
+  /* prettylights-syntax-entity-tag */
+  color: #7ee787
+}
+.hljs-subst {
+  /* prettylights-syntax-storage-modifier-import */
+  color: #c9d1d9
+}
+.hljs-section {
+  /* prettylights-syntax-markup-heading */
+  color: #1f6feb;
+  font-weight: bold
+}
+.hljs-bullet {
+  /* prettylights-syntax-markup-list */
+  color: #f2cc60
+}
+.hljs-emphasis {
+  /* prettylights-syntax-markup-italic */
+  color: #c9d1d9;
+  font-style: italic
+}
+.hljs-strong {
+  /* prettylights-syntax-markup-bold */
+  color: #c9d1d9;
+  font-weight: bold
+}
+.hljs-addition {
+  /* prettylights-syntax-markup-inserted */
+  color: #aff5b4;
+  background-color: #033a16
+}
+.hljs-deletion {
+  /* prettylights-syntax-markup-deleted */
+  color: #ffdcd7;
+  background-color: #67060c
+}
+.hljs-char.escape_,
+.hljs-link,
+.hljs-params,
+.hljs-property,
+.hljs-punctuation,
+.hljs-tag {
+  /* purposely ignored */
+  
+}</style>
+</head>
+<body class="gs-guide-body">
+<h2 class="gs-md-h2">Script</h2>
+<p class="gs-md-p">This part will take most of the time to create. Script file is in control of everything. Here we will import other files we will use, set how the mission will start, end and everything what will happen in between. As an example we will use <strong class="gs-md-strong">Prothyon16_script.lua</strong>. Open that file while reading this tutorial because there won't be every line in this tutorial. I'm going to highlight only the most important parts of it.</p>
+<p class="gs-md-p">First thing to do is import other files. That will be at the very beginning of <strong class="gs-md-strong">script</strong>. We can add these files as we're adding new functions to our script. Basic ones that we will surely use are:</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua"><span class="hljs-keyword">local</span> Objectives = import(<span class="hljs-string">&#x27;/lua/ScenarioFramework.lua&#x27;</span>).Objectives
+<span class="hljs-keyword">local</span> ScenarioFramework = import(<span class="hljs-string">&#x27;/lua/ScenarioFramework.lua&#x27;</span>)
+<span class="hljs-keyword">local</span> ScenarioPlatoonAI = import(<span class="hljs-string">&#x27;/lua/ScenarioPlatoonAI.lua&#x27;</span>)
+<span class="hljs-keyword">local</span> ScenarioUtils = import(<span class="hljs-string">&#x27;/lua/sim/ScenarioUtilities.lua&#x27;</span>)
+<span class="hljs-keyword">local</span> Utilities = import(<span class="hljs-string">&#x27;/lua/utilities.lua&#x27;</span>)</code></pre>
+<p class="gs-md-p">Other files to import are AI files, Voice overs and if we use more function, we add those files later.</p>
+<p class="gs-md-p">We can also set up variables that will be accessible anywhere in the script. For example for debugging cinematics.</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">local SkipNIS1 = false</strong> - if set to <strong class="gs-md-strong">true</strong> it will allow us to skip cinematics mission intro if we have one.</li>
+</ul>
+<ul class="gs-md-ul">
+<li class="gs-md-li">You can set one for all cinematics or one for each, which is recommended.</li>
+</ul>
+<p class="gs-md-p">Other variables that you can see in the vanilla mission sctips are usually for objectives and attack triggers. They can be set at the beginning of the script or right away when adding the objective or script. It's up to you what you what you prefer. I followed the format of FA missions where it's set directly.</p>
+<h3 class="gs-md-h3">Start up</h3>
+<p class="gs-md-p">Beginning of the mission is handled by two functions, they are called by the game engine. One will spawn all the initial units (<strong class="gs-md-strong">OnPopulate</strong>), second one will take care of everything else <strong class="gs-md-strong">OnStart</strong>).</p>
+<p class="gs-md-p">First one is caller <strong class="gs-md-strong">OnPopulate</strong>.</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua"><span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">OnPopulate</span><span class="hljs-params">(scenario)</span></span>
+    <span class="hljs-comment">-- body</span>
+<span class="hljs-keyword">end</span></code></pre>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">ScenarioUtils.InitializeScenarioArmies()</strong> - Calls for <strong class="gs-md-strong">InitializeScenarioArmies</strong> function from ScenarioUtils file that we imported at the beginning.</li>
+</ul>
+<ul class="gs-md-ul">
+<li class="gs-md-li">This functions initialize data for all armies that are in the game (UEF, Player1, etc..).</li>
+</ul>
+<p class="gs-md-p">There are two ways to set color. We can choose from preset colors that are defines in <strong class="gs-md-strong">ScenarioFramework</strong> or pick our own color by using <a class="gs-md-link" href="http://www.rapidtables.com/web/color/RGB_Color.htm" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','http://www.rapidtables.com/web/color/RGB_Color.htm')}else{window.open('http://www.rapidtables.com/web/color/RGB_Color.htm','_blank')}">RGB Color Code</a>. We need to choose army that we're setting color to as we defined them at the beginnig of script</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">ScenarioFramework.SetUEFAllyColor(UEF)
+SetArmyColor(<span class="hljs-string">&#x27;UEFAlly&#x27;</span>, <span class="hljs-number">71</span>, <span class="hljs-number">134</span>, <span class="hljs-number">226</span>)</code></pre>
+<p class="gs-md-p"><img class="gs-md-img" src="https://raw.githubusercontent.com/SeraphimNoob01/ForgeMapToolkit-Assets/main/guides/assets//images/mapping/capture.png" alt="capture.png" style="max-width:100%"></p>
+<p class="gs-md-p">Easy way of setting custom colors for all coop players:</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua"><span class="hljs-keyword">local</span> colors = {
+    [<span class="hljs-string">&#x27;Player2&#x27;</span>] = {<span class="hljs-number">255</span>, <span class="hljs-number">200</span>, <span class="hljs-number">0</span>}, 
+    [<span class="hljs-string">&#x27;Player3&#x27;</span>] = {<span class="hljs-number">189</span>, <span class="hljs-number">116</span>, <span class="hljs-number">16</span>}, 
+    [<span class="hljs-string">&#x27;Player4&#x27;</span>] = {<span class="hljs-number">89</span>, <span class="hljs-number">133</span>, <span class="hljs-number">39</span>}
+}
+<span class="hljs-keyword">local</span> tblArmy = ListArmies()
+<span class="hljs-keyword">for</span> army, color <span class="hljs-keyword">in</span> colors <span class="hljs-keyword">do</span>
+   <span class="hljs-keyword">if</span> tblArmy[ScenarioInfo[army]] <span class="hljs-keyword">then</span>
+       ScenarioFramework.SetArmyColor(ScenarioInfo[army], <span class="hljs-built_in">unpack</span>(color))
+   <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span></code></pre>
+<p class="gs-md-p">Army unit capacity can be changed using the <strong class="gs-md-strong">SetArmyUnitCap</strong> function, we need to specify the army and the value that we want it to be. Example:</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">SetArmyUnitCap(UEF, <span class="hljs-number">1000</span>)</code></pre>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Sets 1000 unit cap for UEF army, do so for all armies you want.</li>
+</ul>
+<ul class="gs-md-ul">
+<li class="gs-md-li">This can be adjusted during the mission, just set new value and it will override the previous one.</li>
+</ul>
+<p class="gs-md-p">The easy way to restrict unit capacity for players is to use the <strong class="gs-md-strong">SetSharedUnitCap</strong> function, it will divide the number among the current human players.</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">ScenarioFramework.SetSharedUnitCap(<span class="hljs-number">1000</span>)</code></pre>
+<ul class="gs-md-ul">
+<li class="gs-md-li">This will set the unit cap to 1000 if the player is playing alone, 500 for each if there are two players, etc...</li>
+</ul>
+<p class="gs-md-p">There are several functions to spawn units. We can either spawn only one unit specified in editor/save file or whole group. Depending on chosen function we can just spawn them, spawn as wreckage, add veterancy level, etc...</p>
+<p class="gs-md-p">This is an example of basic function to spawn unit group</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">ScenarioUtils.CreateArmyGroup(<span class="hljs-string">&#x27;Player1&#x27;</span>, <span class="hljs-string">&#x27;Starting Base&#x27;</span>)</code></pre>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Spawns unit group named in editor <strong class="gs-md-strong">Starting Base</strong> for <strong class="gs-md-strong">Player1</strong> army</li>
+</ul>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Use this function to spawn any group of units you prepared in editor.</li>
+</ul>
+<p class="gs-md-p">This code will create specific unit from editor and also allow us to work with it, in this case set it so it can't be reclaimed. If we would add parameter <strong class="gs-md-strong">true</strong> in the function, our group would get spawned as wreckage.</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">ScenarioInfo.Gate = ScenarioUtils.CreateArmyUnit(<span class="hljs-string">&#x27;Player1&#x27;</span>, <span class="hljs-string">&#x27;Gate&#x27;</span>)
+ScenarioInfo.Gate:SetReclaimable(<span class="hljs-literal">false</span>)</code></pre>
+<p class="gs-md-p">If we just want to spawn a unit(s) we call the function we want. If we need to give some orders or change atributes of the unit we need to set a variable, either local or global. Example of local variable can be seen few lines above when spawning a patrol. Local variable means that we can work with it only in current function (OnPopulate). Global variable can be used anywhere in the script and also in other lua files. Example of global variable is above when spawning the Gate.</p>
+<p class="gs-md-p">AI uses platoons to control units. When AI builds units from factories, it will form a platoon out of them and then give order to the platoon. This way it keeps track on what units already have orders and what units are free to be used. We need to keep this in mind when spawning units. With the 4 most common ways:</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">ScenarioUtils.CreateArmyUnit()
+ScenarioUtils.CreateArmyGroup()
+ScenarioUtils.CreateArmyGroupAsPlatoon()
+ScenarioUtils.CreateArmyGroupAsPlatoonVeteran()</code></pre>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">CreateArmyUnit</strong> - spawns a single unit</li>
+<li class="gs-md-li"><strong class="gs-md-strong">CreateArmyGroup</strong> - spawns a group</li>
+<li class="gs-md-li"><strong class="gs-md-strong">CreateArmyGroupAsPlatoon()</strong> - spawns a group, assigns all the units into a platoon</li>
+</ul>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Requires one more parametr than <strong class="gs-md-strong">CreateArmyGroup</strong> and it is a formation. Most common formation types are <strong class="gs-md-strong">'AttackFormation</strong>', <strong class="gs-md-strong">'GrowthFormation</strong>' and <strong class="gs-md-strong">'NoFormation</strong>'. 	- CreateArmyGroupAsPlatoon will make sure that AI base will not try to use the units we spawned when forming new platoons out of  built units. The AI looks at all units in radius of the base and it doesn't matter if it's a unit that just came out of factory or it's a unit we spawned at the edge of the base. As long as it's not in a platoon AI can use it. So if you're spawning units next to the AI bases, and the base is set to build same type of units, spawn the group of units as a platoon, or assign the single unit to the platoon. You can fing an example of how to assign a unit spawned via <strong class="gs-md-strong">CreateArmyUnit</strong> into a platoon in the <strong class="gs-md-strong">IntroMission2()</strong> function (spawning engineers for reclaiming).</li>
+</ul>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">CreateArmyGroupAsPlatoonVeteran()</strong> - works similar as above, it just needs one more parametr with veterancy level which should be set on the units. Number 1-5.</li>
+</ul>
+<p class="gs-md-p">For detailed description of spawn fucntions, look in <strong class="gs-md-strong">ScenarioUtilities</strong></p>
+<p class="gs-md-p"><code class="gs-md-code-inline">Supreme Commander - Forged Alliance\gamedata\mohodata.scd\lua\sim\ScenarioUtilities.lua</code></p>
+<p class="gs-md-p">You can add initial patrols that don't count into attack platoons you have ready in your AI file.</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua"><span class="hljs-keyword">local</span> units = ScenarioUtils.CreateArmyGroupAsPlatoon(<span class="hljs-string">&#x27;UEF&#x27;</span>, <span class="hljs-string">&#x27;EastBaseAirDef&#x27;</span>, <span class="hljs-string">&#x27;GrowthFormation&#x27;</span>)
+   <span class="hljs-keyword">for</span> k, v <span class="hljs-keyword">in</span> units:GetPlatoonUnits() <span class="hljs-keyword">do</span>
+       ScenarioFramework.GroupPatrolRoute({v}, ScenarioPlatoonAI.GetRandomPatrolRoute(ScenarioUtils.ChainToPositions(<span class="hljs-string">&#x27;M1_East_Base_Air_Defence_Chain&#x27;</span>)))
+   <span class="hljs-keyword">end</span></code></pre>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">local units</strong> - Sets the variable units</li>
+</ul>
+<ul class="gs-md-ul">
+<li class="gs-md-li">First group needs to be <strong class="gs-md-strong">local units =</strong>, other groups can only <strong class="gs-md-strong">units =</strong></li>
+</ul>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">CreateArmyGroupAsPlatoon</strong> - spawn this group.</li>
+</ul>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">'UEF</strong>' - army this group belongs to. 	- <strong class="gs-md-strong">'EastBaseAirDef</strong>' - Name of the group as it is in Map Editor/save.lua file 	- <strong class="gs-md-strong">'GrowthFormation</strong>' - formation this group will use. Other option is <strong class="gs-md-strong">AttackFormation</strong> and <strong class="gs-md-strong">NoFormation</strong></li>
+</ul>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Next part gives command to this group to patrol using *<em class="gs-md-em">'M1</em>East<em class="gs-md-em">Base</em>Air<em class="gs-md-em">Defence_Chain</em>*' specified in editor/save.lua file.</li>
+</ul>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">ScenarioFramework.GroupPatrolRoute</strong> and <strong class="gs-md-strong">ScenarioPlatoonAI.GetRandomPatrolRoute</strong> - for air units using random patrol route. 	- <strong class="gs-md-strong">ScenarioFramework.GroupPatrolChain</strong> - for land units  	- Pay attention to this, one is <strong class="gs-md-strong">Route</strong>, other one is <strong class="gs-md-strong">Chain</strong>, it's easy to do mistake while copy pasting this.</li>
+</ul>
+<p class="gs-md-p">These are the 3 most common ways of setting up a unit patrol. I will show it on the same example group.</p>
+<p class="gs-md-p">First one will put the platoon on the patrol in a formation. The platoon will follow the chain as it's set in the map editor.</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua"><span class="hljs-keyword">local</span> platoon = ScenarioUtils.CreateArmyGroupAsPlatoon(<span class="hljs-string">&#x27;UEF&#x27;</span>, <span class="hljs-string">&#x27;M1_Patrol_Group&#x27;</span>, <span class="hljs-string">&#x27;AttackFormation&#x27;</span>)
+ScenarioFramework.PlatoonPatrolChain(platoon, <span class="hljs-string">&#x27;M1_UEF_Base_Patrol_Chain&#x27;</span>)</code></pre>
+<p class="gs-md-p">Second example will put each unit of the platoon on the patrol. Each unit will recieve it's own order.</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Note that the formation won't have any effect here since each unit will recieve individual order so we could as well go with <strong class="gs-md-strong">'NoFormation</strong>' if we wanted. But we have to set some formation into the function since parametr with formation is mandatory.</li>
+</ul>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua"><span class="hljs-keyword">local</span> platoon = ScenarioUtils.CreateArmyGroupAsPlatoon(<span class="hljs-string">&#x27;UEF&#x27;</span>, <span class="hljs-string">&#x27;M1_LandPatrol&#x27;</span>, <span class="hljs-string">&#x27;AttackFormation&#x27;</span>)
+<span class="hljs-keyword">for</span> _, unit <span class="hljs-keyword">in</span> platoon:GetPlatoonUnits() <span class="hljs-keyword">do</span>
+    ScenarioFramework.GroupPatrolChain({unit}, <span class="hljs-string">&#x27;M1_UEF_Base_Patrol_Chain&#x27;</span>)
+<span class="hljs-keyword">end</span></code></pre>
+<p class="gs-md-p">Last one will put each unit of the platoon on it's own randomly generated patrol. It will use markers from the chain we specify. This one is mostly used for air patrols over bases. The same as in the example above applies to the formation.</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua"><span class="hljs-keyword">local</span> units = ScenarioUtils.CreateArmyGroupAsPlatoon(<span class="hljs-string">&#x27;UEF&#x27;</span>, <span class="hljs-string">&#x27;M1_Patrol_Group&#x27;</span>, <span class="hljs-string">&#x27;AttackFormation&#x27;</span>)
+   <span class="hljs-keyword">for</span> k, v <span class="hljs-keyword">in</span> units:GetPlatoonUnits() <span class="hljs-keyword">do</span>
+       ScenarioFramework.GroupPatrolRoute({v}, ScenarioPlatoonAI.GetRandomPatrolRoute(ScenarioUtils.ChainToPositions(<span class="hljs-string">&#x27;M1_UEF_Base_Patrol_Chain&#x27;</span>)))
+   <span class="hljs-keyword">end</span></code></pre>
+<p class="gs-md-p">Unit's don't need to just patrol, you can also set move, attack move commands. It can be combined as well. Typical example where you would want to give more than one type of a command is when you have bases on the islands and you want to send some experimental unit on attack. If you put it just on patrol you might end up with unit staying close to shore, still under water and trying to attack on it's maximum gun range. It can't shoot because it's still under water so it will stay there forever.</p>
+<p class="gs-md-p">To go around this you set up a chain that ends at the island and second chain that is on the island. First you put the unit on move using the first chain and then you set either patrol or attack move on the second chain.</p>
+<p class="gs-md-p">This doesn't need to be used just for experimentals but for any group of unit that you first want to arrive somewhere and not attak everyone on the way there.</p>
+<p class="gs-md-p">If we've already <a class="gs-md-link" href="/Development/Missions/Mission-Scripting#creating-ai" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','/Development/Missions/Mission-Scripting#creating-ai')}else{window.open('/Development/Missions/Mission-Scripting#creating-ai','_blank')}">created AI</a>, now is the time to activate it for the first mission. We need to import it's file at the beginning of the script,</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua"><span class="hljs-keyword">local</span> M1UEFAI = import(<span class="hljs-string">&#x27;/maps/Prothyon16_DEMO/Prothyon16_DEMO_m1uefai.lua&#x27;</span>)</code></pre>
+<p class="gs-md-p">so we can call for functions that will activate it, there are two main bases in Prothyon - 16 DEMO, therefore two functions:</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">M1UEFAI.UEFM1WestBaseAI()
+M1UEFAI.UEFM1EastBaseAI()</code></pre>
+<p class="gs-md-p">We can also add some starting recources to AI by using this code:</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">ArmyBrains[UEF]:GiveResource(<span class="hljs-string">&#x27;MASS&#x27;</span>, <span class="hljs-number">4000</span>)
+ArmyBrains[UEF]:GiveResource(<span class="hljs-string">&#x27;ENERGY&#x27;</span>, <span class="hljs-number">6000</span>)</code></pre>
+<p class="gs-md-p">AI that is used in missions has already set buff for build power. It was 2x more build power on factories and 3x more build power on engineers. This is causing AI to use much more resources. Good way how to add more resources to AI the code below that allow are to multiply mass and energy income as much as we want. It can be set for every AI differently and changed during mission. You can ask why should be AI allowed to have more economy than player? The answer is simple, AI can't use resources efficiently so it needs to have more than player to be able to give a challenge. As you will learn in <a class="gs-md-link" href="/Development/Missions/Mission-Scripting#creating-ai" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','/Development/Missions/Mission-Scripting#creating-ai')}else{window.open('/Development/Missions/Mission-Scripting#creating-ai','_blank')}">Creating AI</a> part, everything AI builds are just scripted, predefined attacks, using marker chains we defined. AI can react to certain situations we add, but it will never be as good as player.</p>
+<p class="gs-md-p">In order to use this buff we need to import file with buff definitions at the beginning of the script</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua"><span class="hljs-keyword">local</span> Buff = import(<span class="hljs-string">&#x27;/lua/sim/Buff.lua&#x27;</span>)</code></pre>
+<p class="gs-md-p">This code will allow us to change multipliers to economy income. We just need to set our values and specify army that will be affected.</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">buffDef = Buffs[<span class="hljs-string">&#x27;CheatIncome&#x27;</span>]
+   buffAffects = buffDef.Affects
+   buffAffects.EnergyProduction.Mult = <span class="hljs-number">1</span>
+   buffAffects.MassProduction.Mult = <span class="hljs-number">1.5</span>
+
+       <span class="hljs-keyword">for</span> _, u <span class="hljs-keyword">in</span> GetArmyBrain(UEF):GetPlatoonUniquelyNamed(<span class="hljs-string">&#x27;ArmyPool&#x27;</span>):GetPlatoonUnits() <span class="hljs-keyword">do</span>
+               Buff.ApplyBuff(u, <span class="hljs-string">&#x27;CheatIncome&#x27;</span>)
+       <span class="hljs-keyword">end</span></code></pre>
+<p class="gs-md-p">For changing values later in the mission or setting them for another army we need to use only this part:</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">buffAffects.EnergyProduction.Mult = <span class="hljs-number">1</span>
+buffAffects.MassProduction.Mult = <span class="hljs-number">1.8</span>
+
+<span class="hljs-keyword">for</span> _, u <span class="hljs-keyword">in</span> GetArmyBrain(UEF):GetPlatoonUniquelyNamed(<span class="hljs-string">&#x27;ArmyPool&#x27;</span>):GetPlatoonUnits() <span class="hljs-keyword">do</span>
+    Buff.ApplyBuff(u, <span class="hljs-string">&#x27;CheatIncome&#x27;</span>)
+<span class="hljs-keyword">end</span></code></pre>
+<ul class="gs-md-ul">
+<li class="gs-md-li">GPG used code that was giving resources to AI every few second, which was basically infinite eco and killing economy structures of AI didnt have too much of an effect. With the code above, this problem is removed.</li>
+</ul>
+<hr class="gs-md-hr" />
+<p class="gs-md-p">Second function we will use on start up is OnStart funciton</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua"><span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">OnStart</span><span class="hljs-params">(scenario)</span></span>
+    <span class="hljs-comment">-- body</span>
+<span class="hljs-keyword">end</span></code></pre>
+<p class="gs-md-p">The function for restricting units looks like this</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">ScenarioFramework.AddRestriction(army, categories.TECH2 + categories.TECH3 + categories.EXPERIMENTAL)</code></pre>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">army</strong> - Army that will be restricted.</li>
+<li class="gs-md-li"><strong class="gs-md-strong">categories.TECH2</strong> - Units we are restricting.</li>
+<li class="gs-md-li">Check the <a class="gs-md-link" href="/Development/Missions/Mission-Scripting#categories" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','/Development/Missions/Mission-Scripting#categories')}else{window.open('/Development/Missions/Mission-Scripting#categories','_blank')}">list of all categories</a>.</li>
+</ul>
+<ul class="gs-md-ul">
+<li class="gs-md-li">We can restrict whole unit groups that has something in common using one of these categories or specific units, using unit IDs</li>
+</ul>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Using this code you can restrict units for AI as well</li>
+</ul>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Usually you don't need to put restrictions to AI since it builds only units you specify, but it is usefull if you don't want AI to build lower tech engineers for example.</li>
+</ul>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Similar code is used for removing restrictions, only thing that will change is <strong class="gs-md-strong">AddRestriction</strong> to <strong class="gs-md-strong">RemoveRestriction</strong></li>
+</ul>
+<ul class="gs-md-ul">
+<li class="gs-md-li">This can be used anywhere duting the mission, usually as a result of some objective or when starting another objective.</li>
+</ul>
+<p class="gs-md-p">For restricting the same units for all players, you can use this function</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">ScenarioFramework.AddRestrictionForAllHumans(categories.TECH2)</code></pre>
+<ul class="gs-md-ul">
+<li class="gs-md-li">It doesn't need the parameter <strong class="gs-md-strong">army</strong> since it takes the armies from the <strong class="gs-md-strong">ScenarioInfo.HumanPlayers</strong> table.</li>
+<li class="gs-md-li">And for removing the restrictions</li>
+</ul>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">ScenarioFramework.RemoveRestrictionForAllHumans(categories.TECH2)</code></pre>
+<p class="gs-md-p">To restrict ACU upgrades there is this function:</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">ScenarioFramework.RestrictEnhancements({})</code></pre>
+<ul class="gs-md-ul">
+<li class="gs-md-li">It's a table with all upgrades we want to restrict. <a class="gs-md-link" href="/Development/Missions/Mission-Scripting#enhancements" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','/Development/Missions/Mission-Scripting#enhancements')}else{window.open('/Development/Missions/Mission-Scripting#enhancements','_blank')}">Full list here</a>.</li>
+<li class="gs-md-li">To unlock ACU upgrades, set new restriction without those upgrades that you want to allow.</li>
+</ul>
+<p class="gs-md-p">We can set here camera angle so it doesn't start all the way zoomed out, revealing how the whole map looks.</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">Cinematics.CameraMoveToMarker(<span class="hljs-string">&#x27;Cam_1_1&#x27;</span>, <span class="hljs-number">0</span>)</code></pre>
+<ul class="gs-md-ul">
+<li class="gs-md-li">For this to work we need to import Cinematics file, more info in <a class="gs-md-link" href="/Development/Missions/Mission-Scripting#cinematic-intro" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','/Development/Missions/Mission-Scripting#cinematic-intro')}else{window.open('/Development/Missions/Mission-Scripting#cinematic-intro','_blank')}">Cinematic Intro</a></li>
+</ul>
+<p class="gs-md-p">Last thing to do is to set which function will follow, if we didn't spawn ACU yet, we can do it during cinematics or after first objective is assigned. In our example next function is <strong class="gs-md-strong">IntroMission1NIS</strong>. But before we get there we need to set what will happen at the end of the game.</p>
+<h3 class="gs-md-h3">End Game</h3>
+<p class="gs-md-p">The classic case is that the mission can end in 3 ways. Either player wins, dies or loses (this means failing a primary objective). You can set different ending depending on what objectives were or were not finished or failed.</p>
+<p class="gs-md-p">We'll start with the simpliest one.</p>
+<p class="gs-md-p">There is simple function to handle this situation as we usually want to do the same thing. Zoom on the dying ACU, play some dialogue &quot;informing&quot; player about his death and end the mission. For all this to happen you will need a new function in your script. Usually it's named <strong class="gs-md-strong">PlayerDeath</strong></p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua"><span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">PlayerDeath</span><span class="hljs-params">(commander)</span></span>
+    ScenarioFramework.PlayerDeath(commander, OpStrings.PlayerDies1)
+<span class="hljs-keyword">end</span></code></pre>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">PlayerDeath</strong> - the name of our function in the script file.</li>
+<li class="gs-md-li">It calls a function from <strong class="gs-md-strong">ScenarioFramework</strong> with a same name using 2 parameters.</li>
+</ul>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">commander</strong> - the unit that is dying, it uses it's position to rotate the camera around it. 	- <strong class="gs-md-strong">OpStrings.PlayerDies1</strong> - the dialogue that will be played.</li>
+</ul>
+<ul class="gs-md-ul">
+<li class="gs-md-li">For this to work you also need to set this function to be called when the ACU dies, you can do that when <a class="gs-md-link" href="/Development/Missions/Mission-Scripting#spawning-acus" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','/Development/Missions/Mission-Scripting#spawning-acus')}else{window.open('/Development/Missions/Mission-Scripting#spawning-acus','_blank')}">spawning the ACU</a></li>
+</ul>
+<p class="gs-md-p">Everything else is handeled by the funcion and after the dialogues finished it will show the &quot;Operation Failed&quot; pop up to quit.</p>
+<p class="gs-md-p">This part can be as complicated as you want. You can include several camera movements, showing different part of the maps with different units or anything that comes to your mind to end the mission in a nice way.</p>
+<p class="gs-md-p">The minimum is two functions, <strong class="gs-md-strong">PlayerWin</strong> and <strong class="gs-md-strong">KillGame</strong></p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua"><span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">PlayerWin</span><span class="hljs-params">()</span></span>
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> ScenarioInfo.OpEnded <span class="hljs-keyword">then</span>
+        ScenarioFramework.EndOperationSafety()
+
+        ScenarioInfo.OpComplete = <span class="hljs-literal">true</span>
+
+        ScenarioFramework.Dialogue(OpStrings.PlayerWins, KillGame, <span class="hljs-literal">true</span>)
+    <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">KillGame</span><span class="hljs-params">()</span></span>
+    <span class="hljs-keyword">local</span> bonus = Objectives.IsComplete(ScenarioInfo.M1B1Objective) <span class="hljs-keyword">and</span> Objectives.IsComplete(ScenarioInfo.M1B2Objective) <span class="hljs-keyword">and</span> Objectives.IsComplete(ScenarioInfo.M2B2Objective)
+    <span class="hljs-keyword">local</span> secondary = Objectives.IsComplete(ScenarioInfo.M1S1Objective) <span class="hljs-keyword">and</span> Objectives.IsComplete(ScenarioInfo.M2S1Objective) <span class="hljs-keyword">and</span> Objectives.IsComplete(ScenarioInfo.M3S1Objective)
+    ScenarioFramework.EndOperation(ScenarioInfo.OpComplete, ScenarioInfo.OpComplete, secondary, bonus)
+<span class="hljs-keyword">end</span></code></pre>
+<p class="gs-md-p">What this does is that first it checks if the mission hasn't ended yet, for example finishing the final objective right after you get killed or any other unlikely but possible case. <strong class="gs-md-strong">ScenarioInfo.OpEnded</strong> is variable set inside <strong class="gs-md-strong">ScenarioFramework.EndOperationSafety</strong> function. Now what this fucntion does, it sets alliances between armies to neutral, so there is no more shooting, it also sets the player's ACU unkillable. Next thing is to set variable <strong class="gs-md-strong">ScenarioInfo.OpComplete</strong>, this is used in the <strong class="gs-md-strong">KillGame</strong> function. Last part is to play the winning dialogue which is set to call the <strong class="gs-md-strong">KillGame</strong> function after it's done.</p>
+<p class="gs-md-p">The final function that has to be called to end the mission and show the &quot;Operation Complete&quot; window is <strong class="gs-md-strong">ScenarioFramework.EndOperation</strong>. As you can see it can take up to 4 parameters, first 2 are minimum. All of them are true/false. First one is if the operation was succesful. Inside <strong class="gs-md-strong">ScenarioInfo.OpComplete</strong> variable we saved true in the previous function. You can see it's used as the second parameter as well since that is if all primary objective are completed. When player wins it means that they are so there is no need for other check. Third and fourth parameters are for secondary and bonus objectives. To find out if all objevtives of a type are completed we need to check them all.</p>
+<h3 class="gs-md-h3">Cinematic Intro</h3>
+<p class="gs-md-p">Cinematics are usually used as intro to main objectives, but it can be used anywhere. First thing to do is to import file with their functions we will use. As with every file importing, put it at the beginning of the script.</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua"><span class="hljs-keyword">local</span> Cinematics = import(<span class="hljs-string">&#x27;/lua/cinematics.lua&#x27;</span>)</code></pre>
+<p class="gs-md-p">If we haven't set playable area yet, now is the time to do so.</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">ScenarioFramework.SetPlayableArea(<span class="hljs-string">&#x27;M1_Area&#x27;</span>, <span class="hljs-literal">false</span>)</code></pre>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">'M1_Area</strong>' - Name of our area as it's set in Map Editor.</li>
+<li class="gs-md-li">Second value <strong class="gs-md-strong">false/true</strong> can play <strong class="gs-md-strong">'Operation Area Expanded</strong>' voice. Set to true if you want this.</li>
+</ul>
+<p class="gs-md-p">Setting camera angle is happening in <a class="gs-md-link" href="/Development/Mapping/GPG-Map-Editor" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','/Development/Mapping/GPG-Map-Editor')}else{window.open('/Development/Mapping/GPG-Map-Editor','_blank')}">map editor</a>.</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Select Markers layer and place <strong class="gs-md-strong">Camera Info Marker</strong> anywhere on the map.</li>
+<li class="gs-md-li">Rotate view by holding <strong class="gs-md-strong">ALT + Middle Mouse Button</strong></li>
+<li class="gs-md-li">Once you have angle ready, right click on the <strong class="gs-md-strong">Camera Info Marker</strong> in the markers list and select <strong class="gs-md-strong">Set Orientation</strong></li>
+<li class="gs-md-li">Rename your marker so it's easier to use in script.</li>
+<li class="gs-md-li">Place as many of those markers as you want. In script you will be setting how fast will the camera be moving through them.</li>
+</ul>
+<p class="gs-md-p">At the beginning we prepared variable to skip this upcoming cinematics. Now it's time to set it. Beacuse we will be spawning ACUs during cinematics, we need to set it twice, once with camera movent in first part, then just the ACU spawning in second part.</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua"><span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> SkipNIS1 <span class="hljs-keyword">then</span>
+    <span class="hljs-comment">-- First part, everything that will happen during cinematics</span>
+<span class="hljs-keyword">else</span>
+    <span class="hljs-comment">-- Second Part, everything that will happen if we&#x27;re skipping cinematics</span>
+<span class="hljs-keyword">end</span></code></pre>
+<p class="gs-md-p">First we need to enter Cinematic mode</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">Cinematics.EnterNISMode()</code></pre>
+<p class="gs-md-p">We can set several visual markers to get Vision on area we're looking. Any <strong class="gs-md-strong">Blank Marker</strong> can be used for this. But it's recommended to create a new one.</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua"><span class="hljs-keyword">local</span> VisMarker1_1 = ScenarioFramework.CreateVisibleAreaLocation(<span class="hljs-number">30</span>, <span class="hljs-string">&#x27;M1_Vis_1_1&#x27;</span>, <span class="hljs-number">0</span>, ArmyBrains[Player1])</code></pre>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">30</strong> - vision radius</li>
+<li class="gs-md-li">*<em class="gs-md-em">'M1</em>Vis<em class="gs-md-em">1_1</em>*' - name of out marker</li>
+<li class="gs-md-li"><strong class="gs-md-strong">0</strong> - how long to provide vision in seconds</li>
+</ul>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">0</strong> = infinite time</li>
+</ul>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">ArmyBrains\[Player1\]</strong> - army that will get vision over this marker</li>
+</ul>
+<p class="gs-md-p">After camera moves away from these markers, we can destroy them by using this code:</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">ForkThread(
+    <span class="hljs-function"><span class="hljs-keyword">function</span><span class="hljs-params">()</span></span>
+          WaitSeconds(<span class="hljs-number">2</span>)
+          VisMarker1_1:Destroy()
+          WaitSeconds(<span class="hljs-number">2</span>)
+          ScenarioFramework.ClearIntel(ScenarioUtils.MarkerToPosition(<span class="hljs-string">&#x27;M1_Vis_1_1&#x27;</span>), <span class="hljs-number">40</span>)
+     <span class="hljs-keyword">end</span>
+)</code></pre>
+<ul class="gs-md-ul">
+<li class="gs-md-li">You can additionslly clear intel that was given from these markers to force player to send scouts.</li>
+</ul>
+<ul class="gs-md-ul">
+<li class="gs-md-li">*<em class="gs-md-em">ScenarioUtils.MarkerToPosition('M1</em>Vis<em class="gs-md-em">1_1')<strong class="gs-md-strong"> - Marker to clear intel around. 	- </strong>40</em>* - radius, should be bigger by 10 than was the radius of vision marker to be sure no intel will left.</li>
+</ul>
+<p class="gs-md-p">If we have Camera Info Markers ready from Editor, we can use them now. It's handles by one function:</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">Cinematics.CameraMoveToMarker(ScenarioUtils.GetMarker(<span class="hljs-string">&#x27;Cam_1_2&#x27;</span>), <span class="hljs-number">15</span>)</code></pre>
+<ul class="gs-md-ul">
+<li class="gs-md-li">*<em class="gs-md-em">'Cam</em>1<em class="gs-md-em">2</em>*' - Marker to move camera to.</li>
+<li class="gs-md-li"><strong class="gs-md-strong">15</strong> - Travel time to this marker in seconds.</li>
+<li class="gs-md-li"><a class="gs-md-link" href="/Development/Missions/Mission-Scripting#voice-overs" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','/Development/Missions/Mission-Scripting#voice-overs')}else{window.open('/Development/Missions/Mission-Scripting#voice-overs','_blank')}">Voice Overs</a> can be placed here.</li>
+</ul>
+<p class="gs-md-p">After the last Camero Info marker we need to leave cinematics:</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">Cinematics.ExitNISMode()</code></pre>
+<p class="gs-md-p">There is a function in called <strong class="gs-md-strong">SpawnCommander</strong> in <strong class="gs-md-strong">ScenarioFramework.lua</strong> for easy ACU spawning. It's good to put the ACU into global variable <strong class="gs-md-strong">ScenarioInfo</strong> Depending on how he want to ACU to be spawned we will use the parametrs of this function. The function has 7 parametrs.</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">SpawnCommander(brain, unit, effect, name, PauseAtDeath, DeathTrigger, enhancements)</code></pre>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">brain</strong> - Army we want the ACU to spawn in (needs to be placed in Map Editor in that army)</li>
+<li class="gs-md-li"><strong class="gs-md-strong">unit</strong> - Name of the unit in Map Editor</li>
+<li class="gs-md-li"><strong class="gs-md-strong">effect</strong> - Type of effect we want to use for spawn</li>
+</ul>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">'Warp</strong>' - for spawning in the field 	- <strong class="gs-md-strong">'Gate</strong>' - for spawning from Quantuum Gate 	- <strong class="gs-md-strong">false</strong> - no effect</li>
+</ul>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">name</strong> - Sets the name of the ACU</li>
+</ul>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">'Fletcher</strong>' - string with the name, can be inside ' ' or &quot; &quot; symbols 	- <strong class="gs-md-strong">true</strong> - if we pass just true it will automatically pick a name of the army, use this for naming player's ACU</li>
+</ul>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">PauseAtDeath</strong> - if true if will pause ACU before explosion so camera can catch up</li>
+<li class="gs-md-li"><strong class="gs-md-strong">DeathTrigger</strong> - Name of the function we want called when ACU is killed</li>
+<li class="gs-md-li"><strong class="gs-md-strong">enhancements</strong> - table with names of upgrades we want to have ACU spawned with. Find all upgrades <a class="gs-md-link" href="/Mission-Scripting#enhancements" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','/Mission-Scripting#enhancements')}else{window.open('/Mission-Scripting#enhancements','_blank')}">here</a>.</li>
+</ul>
+<p class="gs-md-p">Example from Prothyon - 16:</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">ScenarioInfo.PlayerCDR = ScenarioFramework.SpawnCommander(<span class="hljs-string">&#x27;Player&#x27;</span>, <span class="hljs-string">&#x27;Commander&#x27;</span>, <span class="hljs-literal">false</span>, <span class="hljs-literal">true</span>)</code></pre>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Spawn a unit called <strong class="gs-md-strong">'Commander</strong>' from army <strong class="gs-md-strong">'Player</strong>' with no effect and name it (in my case name would be speed2)</li>
+</ul>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">ScenarioInfo.SeraACU = ScenarioFramework.SpawnCommander(<span class="hljs-string">&#x27;Seraphim&#x27;</span>, <span class="hljs-string">&#x27;M5_Sera_ACU&#x27;</span>, <span class="hljs-literal">false</span>, <span class="hljs-string">&#x27;Zottoo-Zithutin&#x27;</span>, <span class="hljs-literal">false</span>, <span class="hljs-literal">false</span>,
+    {<span class="hljs-string">&#x27;AdvancedEngineering&#x27;</span>, <span class="hljs-string">&#x27;DamageStabilization&#x27;</span>, <span class="hljs-string">&#x27;DamageStabilizationAdvanced&#x27;</span>, <span class="hljs-string">&#x27;RateOfFire})</span></code></pre>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Spawn a unit called *<em class="gs-md-em">'M5</em>Sera<em class="gs-md-em">ACU<strong class="gs-md-strong">' from army </strong>'Seraphim<strong class="gs-md-strong">' with no effect, name it </strong>'Zottoo-Zithutin</em>*', does not pause explosion, no trigger when destroyed, adds all the upgrades that are in the table.</li>
+</ul>
+<p class="gs-md-p">For spawning all coop ACUs at once we can use this for example. It's up to you if you want to set death trigger also on Coop ACU's.</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">ScenarioInfo.CoopCDR = {}
+<span class="hljs-keyword">local</span> tblArmy = ListArmies()
+coop = <span class="hljs-number">1</span>
+<span class="hljs-keyword">for</span> iArmy, strArmy <span class="hljs-keyword">in</span> <span class="hljs-built_in">pairs</span>(tblArmy) <span class="hljs-keyword">do</span>
+    <span class="hljs-keyword">if</span> iArmy &gt;= ScenarioInfo.Coop1 <span class="hljs-keyword">then</span>
+        ScenarioInfo.CoopCDR[coop] = ScenarioFramework.SpawnCommander(strArmy, <span class="hljs-string">&#x27;Commander&#x27;</span>, Warp<span class="hljs-string">&#x27;, true)
+        coop = coop + 1
+        WaitSeconds(0.5)
+    end
+end</span></code></pre>
+<p class="gs-md-p">Spawning Coop ACUs is slightly different in Prothyon since they get loaded onto transport and moved to the starting position. You can do different things with ACU spawning. All ACUs don't need to be spawned at the same time. You don't even need to give an ACU to the player, it can  be a sACU, an enginner or just few combat units. Keep in mind that missions run in 'Sandbox' so it's just up to you how you design your mission.</p>
+<p class="gs-md-p">Now let's get back to the Prothyon - 16. We are inside IntroMissionNIS() function and now we have to specify what will happen next, at the last line we call this function:</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">IntroMission1()</code></pre>
+<h3 class="gs-md-h3">Mission Objective</h3>
+<p class="gs-md-p">Before we get to first objective there is one more function in which we'll set mission number.</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua"><span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">IntroMission1</span><span class="hljs-params">()</span></span>
+    ScenarioInfo.MissionNumber = <span class="hljs-number">1</span>
+
+    StartMission1()
+<span class="hljs-keyword">end</span></code></pre>
+<p class="gs-md-p">There are several objective types, each require different target data to work.</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Kill</li>
+<li class="gs-md-li">Capture</li>
+<li class="gs-md-li">KillOrCapture</li>
+<li class="gs-md-li">Reclaim</li>
+<li class="gs-md-li">Locate</li>
+<li class="gs-md-li">SpecificUnitsInArea</li>
+<li class="gs-md-li">CategoriesInArea</li>
+<li class="gs-md-li">Protect</li>
+<li class="gs-md-li">Timer</li>
+<li class="gs-md-li">Camera</li>
+</ul>
+<p class="gs-md-p">Basic data every objective needs:</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua"><span class="hljs-comment">-- Name of our objective for script. M1P1 for Mission 1 Primary 1 etc...</span>
+ScenarioInfo.Name = Objectives.Type( <span class="hljs-comment">-- Now we choose type of the objective</span>
+    <span class="hljs-string">&#x27;primary&#x27;</span>, <span class="hljs-comment">--Objective priority. Others are secondary, bonus.</span>
+    <span class="hljs-string">&#x27;incomplete&#x27;</span>, <span class="hljs-comment">--  Objective isn&#x27;t completed yet. Other is **complete**.</span>
+    <span class="hljs-string">&#x27;Title&#x27;</span>, <span class="hljs-comment">-- Will be shown with objective on UI.</span>
+    <span class="hljs-string">&#x27;Description&#x27;</span>, <span class="hljs-comment">-- Will be shown with objective on UI.</span>
+    <span class="hljs-string">&#x27;Action&#x27;</span>, <span class="hljs-comment">-- This is required by only some objective types. Others can&#x27;t have it.</span>
+    {
+    	target <span class="hljs-comment">-- Last one is table with target. There are several data that can be here depending on objective type</span>
+    }
+)</code></pre>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">FlashVisible = <span class="hljs-literal">true</span>, <span class="hljs-comment">-- Intel flash over a target to show it on the map.</span>
+AlwaysVisible = <span class="hljs-literal">true</span>, <span class="hljs-comment">-- Constant vision on the target.</span>
+MarkUnits = <span class="hljs-literal">true</span>, <span class="hljs-comment">-- Highlights target units on the map.</span>
+MarkArea = <span class="hljs-literal">true</span>, <span class="hljs-comment">-- Highlighs target area on the map.</span>
+ShowProgress = <span class="hljs-literal">true</span>, <span class="hljs-comment">-- Shows progress of the objective. (2/8, etc...)</span>
+PercentProgress = <span class="hljs-literal">true</span>, <span class="hljs-comment">-- Shows progress of the objective in percents.</span>
+ShowFaction = <span class="hljs-string">&#x27;Faction&#x27;</span>, <span class="hljs-comment">-- Icon of objective is defined by units that are targeted, this over rides it and whows faction icon instead.</span>
+NumRequired = <span class="hljs-string">&#x27;Number&#x27;</span>, <span class="hljs-comment">--  How many units are required to complete objective, usually used with capture</span>
+Units = {}, <span class="hljs-comment">-- Table with target units</span>
+Area = <span class="hljs-string">&#x27;Area&#x27;</span>, <span class="hljs-comment">-- Name of the area as we named it in Map Editor/save.lua file.</span>
+Requirements = { <span class="hljs-comment">-- Used for CategoriesInArea objective type.</span>
+    {Area = <span class="hljs-string">&#x27;Area&#x27;</span>, <span class="hljs-comment">-- Name of the area as we named it in Map Editor/save.lua file.</span>
+     Category = categories.<span class="hljs-built_in">type</span>, <span class="hljs-comment">-- Unit categories, it can be one of [these](/Mission-Scripting#categories) or unit IDs.</span>
+     CompareOp = <span class="hljs-string">&#x27;&#x27;</span>, <span class="hljs-comment">-- Options are: &lt;=, &gt;=, &lt;, &gt;, ==</span>
+     Value = Number, <span class="hljs-comment">-- Number we require.</span>
+     ArmyIndex = Army <span class="hljs-comment">-- Army we defined at the beginning of script.</span>
+    },
+},
+Category = categories.UnitID, <span class="hljs-comment">-- Forces icon of this unit.</span>
+
+Timer = Number, <span class="hljs-comment">-- if nil, requires a manual update for completion ( Number in seconds.)</span>
+ExpireResult = <span class="hljs-string">&#x27;complete&#x27;</span>, <span class="hljs-comment">-- What happens when time runs up. Options are: complete, failed</span></code></pre>
+<p class="gs-md-p">Detailed description is in SimObjectives file</p>
+<p class="gs-md-p"><code class="gs-md-code-inline">Supreme Commander - Forged Alliance\gamedata\lua.scd\lua\SimObjectives.lua</code></p>
+<p class="gs-md-p">Now we will set up our first objective:</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">ScenarioInfo.M1P1 = Objectives.CategoriesInArea(
+    <span class="hljs-string">&#x27;primary&#x27;</span>,                      <span class="hljs-comment">-- type</span>
+    <span class="hljs-string">&#x27;incomplete&#x27;</span>,                   <span class="hljs-comment">-- complete</span>
+    <span class="hljs-string">&#x27;Destroy UEF Forward Bases&#x27;</span>,    <span class="hljs-comment">-- title</span>
+    <span class="hljs-string">&#x27;Eliminate the marked UEF structures to establish a foothold on the main island.&#x27;</span>,  <span class="hljs-comment">-- description</span>
+    <span class="hljs-string">&#x27;kill&#x27;</span>,                         <span class="hljs-comment">-- action</span>
+    {                               <span class="hljs-comment">-- target</span>
+        MarkUnits = <span class="hljs-literal">true</span>,
+        Requirements = {
+            {   
+                Area = <span class="hljs-string">&#x27;M1_UEF_WestBase_Area&#x27;</span>,
+                Category = categories.FACTORY,
+                CompareOp = <span class="hljs-string">&#x27;&lt;=&#x27;</span>,
+                Value = <span class="hljs-number">0</span>,
+                ArmyIndex = UEF,
+            },
+        },
+    }
+)</code></pre>
+<p class="gs-md-p">Then we set what will happen when objective is complete. In our example we will move to another mission.</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">ScenarioInfo.M1P1:AddResultCallback(
+    <span class="hljs-function"><span class="hljs-keyword">function</span><span class="hljs-params">(result)</span></span>
+        <span class="hljs-keyword">if</span>(result) <span class="hljs-keyword">then</span>
+            ScenarioFramework.Dialogue(OpStrings.BeachBaseDestroyed, IntroMission2, <span class="hljs-literal">true</span>)
+        <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">end</span>
+)</code></pre>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><a class="gs-md-link" href="/Development/Missions/Mission-Scripting#voice-overs" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','/Development/Missions/Mission-Scripting#voice-overs')}else{window.open('/Development/Missions/Mission-Scripting#voice-overs','_blank')}">Voice over</a> that will tell us we finished objective and move us to another mission.</li>
+</ul>
+<h3 class="gs-md-h3">Player's Choice</h3>
+<p class="gs-md-p">This part is very important when you're designing your mission. It brings on option of non-linear story where player can decide what will happen. It can even lead to different endings, if you want to.</p>
+<p class="gs-md-p">You can make a pop up dialogue and offers choices to the player. It looks similar to the pop-up you get when you want to exis and it asks you if you are sure. To get this into you mission you need just few simple lines. Random example of use:</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua"><span class="hljs-keyword">local</span> dialogue = CreateDialogue(<span class="hljs-string">&#x27;Who do you want to help?&#x27;</span>, {<span class="hljs-string">&#x27;Rhiza&#x27;</span>, <span class="hljs-string">&#x27;Fletcher&#x27;</span>})
+dialogue.OnButtonPressed = <span class="hljs-function"><span class="hljs-keyword">function</span><span class="hljs-params">(self, info)</span></span>
+    dialogue:Destroy()
+    <span class="hljs-keyword">if</span> info.buttonID == <span class="hljs-number">1</span> <span class="hljs-keyword">then</span>
+        AllyWithRhiza()
+    <span class="hljs-keyword">elseif</span> info.buttonID == <span class="hljs-number">2</span> <span class="hljs-keyword">then</span>
+        AllyWithFletcher()
+    <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span></code></pre>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">local dialogue</strong> - in local variable <strong class="gs-md-strong">dialogue</strong> we store the table that is returned by <strong class="gs-md-strong">CreateDialogue</strong> function</li>
+<li class="gs-md-li"><strong class="gs-md-strong">CreateDialogue</strong> function works with 3 parametrs</li>
+</ul>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">title</strong> - Text to be displayed 	- <strong class="gs-md-strong">tblButtons</strong> - table of strings, one for each button 	- <strong class="gs-md-strong">position</strong> - string, it is either <strong class="gs-md-strong">'left</strong>', <strong class="gs-md-strong">'right</strong>' or by default it's in the center of the screen</li>
+</ul>
+<p class="gs-md-p">Pressing any of the buttons calls <strong class="gs-md-strong">OnButtonPressed</strong> funtion of the dialogue, but we need to adjust this function for our needs. That is what the rest of the code does. For each button we need to create <strong class="gs-md-strong">if</strong>/<strong class="gs-md-strong">elseif</strong>' statement with <strong class="gs-md-strong">info.buttonID == number</strong> as a condition where <strong class="gs-md-strong">number</strong> is an ID of the button. As you can expect it's in the order as you put the options into the table.</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">dialogue:Destroy()</strong> makes the window with a dialogue disappear from the screen when we press any button.</li>
+</ul>
+</body>
+</html>

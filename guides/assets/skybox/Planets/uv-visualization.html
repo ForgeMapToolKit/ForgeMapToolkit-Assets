@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>UV Visualization</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fira+Code&display=swap" rel="stylesheet"/>
+<style>
+  /* ── Design tokens ── */
+  .uv-embed {
+    --stars-color:       #C86FFF;
+    --stars-glow:        rgba(200,111,255,0.30);
+    --stars-glow-strong: rgba(200,111,255,0.55);
+    --bg-card:           #272727;
+    --text-primary:      rgba(255,255,255,0.88);
+    --text-secondary:    rgba(255,255,255,0.50);
+    --text-muted:        rgba(255,255,255,0.28);
+    --border:            rgba(255,255,255,0.08);
+    box-sizing: border-box;
+    color: rgba(255,255,255,0.88);
+    font-family: 'Poppins', sans-serif;
+  }
+  .uv-embed *, .uv-embed *::before, .uv-embed *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* ── Card ── */
+  .uv-embed .card {
+    padding: 0;
+    width:   100%;
+  }
+
+  /* ── Card header ── */
+  .uv-embed .card-header {
+    display:         flex;
+    justify-content: space-between;
+    align-items:     flex-start;
+    margin-bottom:   20px;
+    gap:             12px;
+  }
+
+  .uv-embed .section-title {
+    font-size:      0.72rem;
+    font-weight:    700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color:          var(--stars-color);
+    opacity:        0.85;
+  }
+
+  /* ── Buttons ── */
+  .uv-embed .btn-ghost {
+    padding:        7px 14px;
+    font-size:      0.72rem;
+    font-weight:    600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family:    inherit;
+    background:     transparent;
+    color:          var(--text-secondary);
+    border:         1px solid rgba(255,255,255,0.12);
+    cursor:         pointer;
+    transition:     all 0.25s ease;
+    white-space:    nowrap;
+  }
+  .uv-embed .btn-ghost:hover {
+    border-color: var(--stars-color);
+    color:        var(--stars-color);
+    box-shadow:   0 0 14px var(--stars-glow);
+  }
+
+  .uv-embed .btn-danger {
+    padding:        7px 14px;
+    font-size:      0.72rem;
+    font-weight:    600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family:    inherit;
+    background:     transparent;
+    color:          rgba(255,80,80,0.8);
+    border:         1px solid rgba(255,60,60,0.3);
+    cursor:         pointer;
+    transition:     all 0.25s ease;
+  }
+  .uv-embed .btn-danger:hover {
+    background:   rgba(255,30,30,0.1);
+    border-color: rgba(255,80,80,0.7);
+    color:        #ff5050;
+    box-shadow:   0 0 12px rgba(255,30,30,0.25);
+  }
+
+  /* ── Field group ── */
+  .uv-embed .field { margin-bottom: 12px; }
+  .uv-embed .field-label {
+    display:        block;
+    font-size:      0.68rem;
+    font-weight:    600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color:          var(--text-secondary);
+    margin-bottom:  6px;
+  }
+
+  /* ── Range slider ── */
+  .uv-embed .range-slider {
+    width:              100%;
+    -webkit-appearance: none;
+    height:             5px;
+    background:         rgba(255,255,255,0.1);
+    border-radius:      3px;
+    outline:            none;
+    cursor:             pointer;
+  }
+  .uv-embed .range-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width:       16px;
+    height:      16px;
+    background:  var(--stars-color);
+    border-radius: 50%;
+    cursor:      pointer;
+    box-shadow:  0 0 10px var(--stars-glow);
+    transition:  transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .uv-embed .range-slider::-webkit-slider-thumb:hover {
+    transform:  scale(1.2);
+    box-shadow: 0 0 18px var(--stars-glow-strong);
+  }
+  .uv-embed .range-slider::-moz-range-thumb {
+    width:        16px;
+    height:       16px;
+    background:   var(--stars-color);
+    border-radius: 50%;
+    border:       none;
+    box-shadow:   0 0 10px var(--stars-glow);
+  }
+
+  /* ── Number input ── */
+  .uv-embed .num-input {
+    padding:        8px 10px;
+    background:     rgba(255,255,255,0.04);
+    border:         1px solid rgba(255,255,255,0.1);
+    color:          var(--text-primary);
+    font-family:    'Fira Code', monospace;
+    font-size:      0.82rem;
+    width:          100%;
+    outline:        none;
+    transition:     border-color 0.2s ease, box-shadow 0.2s ease;
+    -moz-appearance: textfield;
+    text-align:     right;
+  }
+  .uv-embed .num-input::-webkit-outer-spin-button,
+  .uv-embed .num-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .uv-embed .num-input:focus {
+    border-color: var(--stars-color);
+    box-shadow:   0 0 0 1px var(--stars-color), 0 0 14px var(--stars-glow);
+  }
+
+  /* ── Divider ── */
+  .uv-embed .divider {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    margin: 20px 0;
+  }
+
+  /* ── UV Table ── */
+  .uv-embed .uv-table-header,
+  .uv-embed .uv-table-row {
+    display:     grid;
+    grid-template-columns: 14px 1fr 1fr 1fr 1fr 26px;
+    gap:         6px;
+    align-items: center;
+  }
+  .uv-embed .uv-table-header {
+    margin-bottom: 7px;
+    padding:       0 2px;
+  }
+  .uv-embed .uv-table-header > div {
+    font-size:      0.62rem;
+    font-weight:    600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color:          var(--text-muted);
+    text-align:     center;
+  }
+  .uv-embed .uv-table-row { margin-bottom: 6px; }
+
+  .uv-embed .uv-color-dot {
+    width:         10px;
+    height:        10px;
+    border-radius: 50%;
+    border:        1.5px solid rgba(255,255,255,0.22);
+    flex-shrink:   0;
+  }
+
+  .uv-embed .uv-cell {
+    padding:    6px 5px;
+    background: rgba(255,255,255,0.04);
+    border:     1px solid rgba(255,255,255,0.09);
+    color:      var(--text-primary);
+    font-family: 'Fira Code', monospace;
+    font-size:  0.76rem;
+    width:      100%;
+    outline:    none;
+    text-align: center;
+    -moz-appearance: textfield;
+    transition: border-color 0.18s ease;
+  }
+  .uv-embed .uv-cell::-webkit-outer-spin-button,
+  .uv-embed .uv-cell::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .uv-embed .uv-cell:focus {
+    border-color: var(--stars-color);
+    box-shadow:   0 0 0 1px var(--stars-color);
+  }
+
+  .uv-embed .uv-del-btn {
+    display:      flex;
+    align-items:  center;
+    justify-content: center;
+    padding:      5px;
+    background:   transparent;
+    color:        rgba(255,80,80,0.55);
+    border:       1px solid rgba(255,60,60,0.2);
+    cursor:       pointer;
+    font-size:    1rem;
+    line-height:  1;
+    transition:   all 0.18s ease;
+    font-family:  inherit;
+  }
+  .uv-embed .uv-del-btn:hover { color: #ff5050; border-color: rgba(255,80,80,0.7); }
+
+  /* ── UV Canvas ── */
+  .uv-embed .uv-canvas {
+    width:      100%;
+    display:    block;
+    border:     1px solid rgba(255,255,255,0.08);
+    background: #272727;
+    margin-top: 6px;
+  }
+
+  /* ── Legend below canvas — horizontal ── */
+  .uv-embed .uv-legend {
+    display:        flex;
+    flex-direction: row;
+    flex-wrap:      wrap;
+    gap:            8px 18px;
+    margin-top:     12px;
+  }
+  .uv-embed .uv-legend-item {
+    display:     flex;
+    align-items: center;
+    gap:         6px;
+    font-size:   0.72rem;
+    color:       var(--text-secondary);
+  }
+  .uv-embed .uv-legend-swatch {
+    width:         10px;
+    height:        10px;
+    border-radius: 2px;
+    flex-shrink:   0;
+    border:        1.5px solid rgba(255,255,255,0.18);
+  }
+</style>
+</head>
+<body>
+
+<div class="uv-embed">
+<div class="card">
+
+  <!-- UV Table -->
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+    <span class="section-title" style="font-size:0.66rem;">UV Entries</span>
+    <div style="display:flex;gap:8px;">
+      <button class="btn-ghost" id="btnReset">Reset</button>
+      <button class="btn-ghost" id="btnAdd">+ Add</button>
+    </div>
+  </div>
+
+  <div class="uv-table-header">
+    <div></div>
+    <div>X</div><div>Y</div><div>Z</div><div>W</div>
+    <div></div>
+  </div>
+  <div id="uvTableBody"></div>
+
+  <hr class="divider"/>
+
+  <!-- Canvas -->
+  <canvas id="uvCanvas" width="400" height="400" class="uv-canvas"></canvas>
+
+  <!-- Legend -->
+  <div class="uv-legend" id="uvLegend"></div>
+
+</div><!-- /.card -->
+</div><!-- /.uv-embed -->
+
+<script>
+// ── Constants ──────────────────────────────────────────────────────────────
+const UV_COLORS = [
+  '#a855f7','#22d3ee','#34d399','#f59e0b',
+  '#f43f5e','#60a5fa','#fb923c','#84cc16',
+];
+
+const DEFAULT_UV_ROWS = [
+  { x:'0.0', y:'0.0', z:'0.5', w:'0.5', weight:'0.25' },
+  { x:'0.5', y:'0.0', z:'0.5', w:'0.5', weight:'0.25' },
+  { x:'0.0', y:'0.5', z:'0.5', w:'0.5', weight:'0.25' },
+  { x:'0.5', y:'0.5', z:'0.5', w:'0.5', weight:'0.25' },
+];
+
+// ── State ──────────────────────────────────────────────────────────────────
+let uvRows      = JSON.parse(JSON.stringify(DEFAULT_UV_ROWS));
+const uvOpacity = 0.25;
+
+// ── UV Table ───────────────────────────────────────────────────────────────
+function addUvRow() {
+  uvRows.push({ x:'0.0', y:'0.0', z:'0.5', w:'0.5', weight:'0.25' });
+  renderUvTable();
+  drawUvCanvas();
+}
+
+function resetUvRows() {
+  uvRows = JSON.parse(JSON.stringify(DEFAULT_UV_ROWS));
+  renderUvTable();
+  drawUvCanvas();
+}
+
+function deleteUvRow(idx) {
+  if (uvRows.length <= 1) return;
+  uvRows.splice(idx, 1);
+  renderUvTable();
+  drawUvCanvas();
+}
+
+function onUvRowChange(idx, field, value) {
+  uvRows[idx][field] = value;
+  drawUvCanvas();
+}
+
+function renderUvTable() {
+  const body = document.getElementById('uvTableBody');
+  body.innerHTML = '';
+
+  uvRows.forEach((row, i) => {
+    const color = UV_COLORS[i % UV_COLORS.length];
+    const div   = document.createElement('div');
+    div.className = 'uv-table-row';
+
+    // Color dot
+    const dot = document.createElement('div');
+    dot.style.cssText = `width:10px;height:10px;border-radius:50%;background:${color};border:1.5px solid rgba(255,255,255,0.22);flex-shrink:0;margin:auto;`;
+
+    div.appendChild(dot);
+
+    // XYZW cells only (weight is fixed at 0.25)
+    ['x','y','z','w'].forEach(field => {
+      const inp = document.createElement('input');
+      inp.type      = 'number';
+      inp.step      = '0.01';
+      inp.className = 'uv-cell';
+      inp.value     = row[field];
+      inp.addEventListener('input', () => onUvRowChange(i, field, inp.value));
+      div.appendChild(inp);
+    });
+
+    // Delete button
+    const del = document.createElement('button');
+    del.className   = 'uv-del-btn';
+    del.textContent = '×';
+    del.title       = 'Remove row';
+    del.addEventListener('click', () => deleteUvRow(i));
+    div.appendChild(del);
+
+    body.appendChild(div);
+  });
+
+  renderLegend();
+}
+
+function renderLegend() {
+  const leg = document.getElementById('uvLegend');
+  leg.innerHTML = '';
+  uvRows.forEach((row, i) => {
+    const color = UV_COLORS[i % UV_COLORS.length];
+    const item  = document.createElement('div');
+    item.className = 'uv-legend-item';
+    item.innerHTML = `<div class="uv-legend-swatch" style="background:${color}40;border-color:${color};"></div>UV ${i+1}`;
+    leg.appendChild(item);
+  });
+}
+
+// ── UV Canvas draw ─────────────────────────────────────────────────────────
+function drawUvCanvas() {
+  const canvas = document.getElementById('uvCanvas');
+  const ctx    = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+
+  ctx.clearRect(0, 0, W, H);
+
+  // Background
+  ctx.fillStyle = '#272727';
+  ctx.fillRect(0, 0, W, H);
+
+  // Grid
+  ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+  ctx.lineWidth   = 1;
+  for (let i = 1; i < 4; i++) {
+    const p = (i / 4) * W;
+    ctx.beginPath(); ctx.moveTo(p, 0); ctx.lineTo(p, H); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, p); ctx.lineTo(W, p); ctx.stroke();
+  }
+
+  // Corner labels
+  ctx.font      = '9px monospace';
+  ctx.fillStyle = 'rgba(255,255,255,0.2)';
+  ctx.textAlign = 'left';  ctx.textBaseline = 'bottom'; ctx.fillText('(0,0)', 4, H - 3);
+  ctx.textAlign = 'right'; ctx.textBaseline = 'bottom'; ctx.fillText('(1,0)', W - 3, H - 3);
+  ctx.textAlign = 'left';  ctx.textBaseline = 'top';    ctx.fillText('(0,1)', 4, 3);
+  ctx.textAlign = 'right'; ctx.textBaseline = 'top';    ctx.fillText('(1,1)', W - 3, 3);
+
+  // UV rects
+  uvRows.forEach((row, idx) => {
+    const x   = parseFloat(row.x)      || 0;
+    const y   = parseFloat(row.y)      || 0;
+    const z   = parseFloat(row.z)      || 0.5;
+    const w   = parseFloat(row.w)      || 0.5;
+    const color = UV_COLORS[idx % UV_COLORS.length];
+    const cx1 = x * W;
+    const cy1 = (1 - y - w) * H;
+    const cw  = z * W;
+    const ch  = w * H;
+
+    // Fill
+    if (uvOpacity > 0) {
+      const alpha = Math.round(Math.min(uvOpacity, 1) * 255).toString(16).padStart(2, '0');
+      ctx.fillStyle = color + alpha;
+      ctx.fillRect(cx1, cy1, cw, ch);
+    }
+
+    // Stroke
+    ctx.strokeStyle = color;
+    ctx.lineWidth   = 2;
+    ctx.strokeRect(cx1, cy1, cw, ch);
+
+    // Center badge
+    const cx = cx1 + cw / 2, cy = cy1 + ch / 2;
+    ctx.fillStyle   = '#2e2e2e';
+    ctx.strokeStyle = color;
+    ctx.lineWidth   = 2;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 13, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle    = color;
+    ctx.font         = 'bold 12px monospace';
+    ctx.textAlign    = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(String(idx + 1), cx, cy);
+  });
+}
+
+// ── Init ───────────────────────────────────────────────────────────────────
+document.getElementById('btnReset').addEventListener('click', resetUvRows);
+document.getElementById('btnAdd').addEventListener('click', addUvRow);
+renderUvTable();
+drawUvCanvas();
+</script>
+</body>
+</html>

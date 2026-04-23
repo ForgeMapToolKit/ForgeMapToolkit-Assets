@@ -4,13 +4,14 @@
 <meta charset="UTF-8">
 <meta name="guide-format" content="forge-map-toolkit-v1">
 <title>Architecture</title>
-  <link rel="stylesheet" href="https://seraphimnoob01.github.io/ForgeMapToolkit-Assets/guides/assets/guide-standalone.css">
+<link rel="icon" href="https://seraphimnoob01.github.io/ForgeMapToolkit-Assets/img/favicon.ico">
+<link rel="stylesheet" href="https://seraphimnoob01.github.io/ForgeMapToolkit-Assets/guides/assets/guide-standalone.css">
 </head>
 <body class="gs-guide-body">
 <h1 class="gs-md-h1">Architecture</h1>
 <h2 class="gs-md-h2">1. What the Dome Is</h2>
 <p class="gs-md-p">The sky dome is a hemisphere placed over the entire map built from a grid of latitude rings and meridian spokes. Think of an inverted bowl. You stand inside it and look up at its inner surface. Its shape is controlled entirely by the parameters described in this guide.</p>
-<div class="gs-html-embed-wrap"><div class="gs-html-embed"><style>
+<p class="gs-md-p"><div class="gs-html-embed-wrap" data-src="skybox/Architecture/architecture_dome.html"><div class="gs-html-embed"><style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 .wrap {
@@ -231,11 +232,9 @@ canvas {
 </div>
 
 <script>
-console.log(`[Widget] script executing — guard=${window.__guard_architecture_dome}`);
 if (!window.__guard_architecture_dome) { window.__guard_architecture_dome = true;
 
 const canvas = document.getElementById('c');
-console.log(`[Widget] getElementById('c') =`, canvas, `— isConnected=${canvas?.isConnected}`);
 const ctx    = canvas.getContext('2d');
 const MAP_SIZES = [256, 512, 1024, 2048, 4096];
 
@@ -252,11 +251,6 @@ function draw() {
   const dpr = window.devicePixelRatio || 1;
   const W   = canvas.clientWidth;
   const H   = 430;
-  console.log(`[Widget:draw] called — canvas.clientWidth=${W} canvas.offsetWidth=${canvas.offsetWidth} canvas.isConnected=${canvas.isConnected}`);
-  if (W === 0) {
-    if (canvas.isConnected) requestAnimationFrame(draw);
-    return;
-  }
   canvas.width  = W * dpr;
   canvas.height = H * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -273,6 +267,7 @@ function draw() {
   const sphereLerp = Math.max(0, Math.min(1, 1 - (subS * 2) / Math.PI));
 
   document.getElementById('d-lerp').textContent = sphereLerp.toFixed(3);
+
   const rings = [];
   for (let h = 0; h < subH; h++) {
     const lerp  = h / (subH - 1);
@@ -496,73 +491,83 @@ mapSizeIn.addEventListener('keydown', e => {
   if (e.key === 'Escape') { mapSizeIn.style.display = 'none'; mapSizeOut.style.display = 'inline-block'; }
 });
 
-console.log(`[Widget] calling initial draw()`);
 draw();
-console.log(`[Widget] adding resize listener`);
 window.addEventListener('resize', draw);
 
 }
 </script>
-</div></div>
+</div></div></p>
 <hr class="gs-md-hr" />
 <h2 class="gs-md-h2">2. Position</h2>
-<p class="gs-md-p">The dome is always centered horizontally on the map. Its center point sits at the midpoint of the playable area at world height Y=0.</p>
-<p class="gs-md-p">For a map of size S (in FA world units), the center is at <code class="gs-md-code-inline">(MapSize/2, 0, MapSize/2)</code>. Setting it manually is never required. The FAF Map Editor as well as the Skybox Generator will set this automatically and override everything you might type in.</p>
+<p class="gs-md-p">The dome is always centered on the map. For a map of size S, the center is at <code class="gs-md-code-inline">(MapSize/2, 0, MapSize/2)</code>. Setting it manually is never required. The FAF Map Editor as well as the Skybox Generator will set this automatically and override everything you might type in.</p>
 <hr class="gs-md-hr" />
-<h2 class="gs-md-h2">3. Scale and Radius</h2>
-<p class="gs-md-p">The dome's <strong class="gs-md-strong">radius</strong> — how wide it stretches — is derived from the map size using a fixed multiplier:</p>
+<h2 class="gs-md-h2">3. Scale</h2>
+<p class="gs-md-p">The dome's scale, meaning the domes diameter is derived from the map size using a fixed multiplier:</p>
 <pre class="gs-md-pre"><code class="gs-md-code">Scale = MapSize × 2.288</code></pre>
-<p class="gs-md-p">This multiplier ensures the dome always extends well beyond the playable area edges. The sky always fills the view correctly without visible seams at the horizon sides.</p>
 <hr class="gs-md-hr" />
 <h2 class="gs-md-h2">4. HorizonHeight</h2>
-<p class="gs-md-p">This value should almost always be <code class="gs-md-code-inline">≤ 0</code>. The camera always sits above terrain and looks slightly downward rather than horizontally. With HorizonHeight <code class="gs-md-code-inline">&gt; 0</code>, the dome's rim sits above terrain level. The difference between the HorizonHeight and <code class="gs-md-code-inline">Y = 0</code> visible as a hard black band. The higher above zero, the more pronounced the artifact becomes.</p>
-<p class="gs-md-p">Note that <code class="gs-md-code-inline">HorizonHeight = 0</code> itself is generally fine in practice even if you see the artifact in the Map Editor. The Game places a map border beyond the Map that acts as a buffer. The problem reliably appears once <code class="gs-md-code-inline">HorizonHeight</code> goes above zero.</p>
-<p class="gs-md-p">Personally i mostly use <code class="gs-md-code-inline">HorizonHeight &lt; 0</code>. With that it looks correct in the Editor and you can create a smoother color gradient. But this will be discussed in the Atmosphere Guide. For a 20×20 km map (size 1024), a value between <code class="gs-md-code-inline">-40</code> and <code class="gs-md-code-inline">-60</code> works well. To scale this to other map sizes calculate:</p>
-<pre class="gs-md-pre"><code class="gs-md-code">Scaling Factor = New Mapsize / 1024</code></pre>
-<pre class="gs-md-pre"><code class="gs-md-code">New HorizonHeight = [-40 .. -60] × Scaling Factor</code></pre>
+<p class="gs-md-p">This value should almost always be <code class="gs-md-code-inline">≤ 0</code>. With HorizonHeight <code class="gs-md-code-inline">&gt; 0</code>, the dome's rim sits above terrain level. The difference between the HorizonHeight and <code class="gs-md-code-inline">Y = 0</code> will be visible as a hard black band. The higher above zero, the more pronounced the artifact becomes.</p>
+<p class="gs-md-p">Note that <code class="gs-md-code-inline">HorizonHeight = 0</code> itself is generally fine in practice even if you see the artifact in the Map Editor. The Game places a map border at <code class="gs-md-code-inline">Y&gt;0</code>, because the mapbordersize is horizontally bigger than the  Skybox Dome its fine as long as HorizonHeight is  <code class="gs-md-code-inline">≤ Mapborder Height</code>. (Here you can find how to determine the MapBorder Height (not finished)). The problem reliably appears once <code class="gs-md-code-inline">HorizonHeight</code> goes above MapBorder Height.</p>
 <hr class="gs-md-hr" />
 <h2 class="gs-md-h2">5. SubtractHeight</h2>
-<p class="gs-md-p">We already know that the Dome is a Hemisphere. Now a perfect Hemisphere looks very unnatural. We introduce another value, a curvature factor called <code class="gs-md-code-inline">SubtractHeight</code>. That value lowers the apex, flattening the dome into a shape that reads as a real sky rather than a geometric object.</p>
+<h3 class="gs-md-h3">The Problem with a Perfect Hemisphere</h3>
+<p class="gs-md-p">A mathematically correct hemisphere places its apex at exactly <code class="gs-md-code-inline">HorizonHeight + Scale</code>. The tip sits precisely perpendicular above the center of the base ring. That sounds right, but it creates an immediate visual problem: the sky reads like a bowl. The transition from horizon to zenith is too steep, the upper half of the screen feels compressed, and the human eye instantly recognizes the silhouette as a geometric object rather than a real sky. You want to simulate a real Atmosphere and since skyobjects which can hold an  atmosphere tend to be huge you will need to simulate the same widespreaded/flat sphere.</p>
+<p class="gs-md-p">To fix this issue weve got a <strong class="gs-md-strong">curvature factor</strong>. This Factor is called <code class="gs-md-code-inline">SubtractHeight</code>. It pushes the apex downward, flattening the dome from a perfect hemisphere into a shallower, more natural-looking cap — the shape the sky actually appears to have when you look up at it.</p>
+<p class="gs-md-p">SubtractHeight determines the value called <code class="gs-md-code-inline">SphereLerp</code>. This value is used directly to calculate the Apex. We've already learned that the diameter stay always <code class="gs-md-code-inline">Mapsize x 2.288</code>. So if we lower the Apex buthe diameter stay the same we achieve the widespreaded flat sphere. You can think of it as &quot;how much flatness are you adding?&quot;</p>
 <hr class="gs-md-hr" />
-<p class="gs-md-p">Ask yourself what feeling the sky should create. A denser, more oppressive atmosphere — where cirrus clouds sit close to the ground and the sky feels heavy? Choose a higher value within the sweet spot. A bright, open, realistic sky looks better when you choose a lower value between <code class="gs-md-code-inline">1.2</code> and <code class="gs-md-code-inline">1.3</code>. In my experience, nearly every skybox lands somewhere between 1.2 and 1.4 — and the rare exceptions stay within 0.05 of that range.</p>
+<h3 class="gs-md-h3">How does SubtractHeight determine SphereLerp</h3>
+<p class="gs-md-p">The formula is:</p>
+<pre class="gs-md-pre"><code class="gs-md-code">SphereLerp = clamp(1 - (SubtractHeight × 2) / π, 0, 1)</code></pre>
+<p class="gs-md-p"><strong class="gs-md-strong">Subtract Height Multiplied by 2</strong></p>
+<p class="gs-md-p">SubtractHeight is treated internally as an angle. To understand the valid range of that angle, picture a straight vertical line drawn from the apex down to the ground. That line is your reference. From there you can only rotate 90° outward before the dome surface would dip below the terrain — at which point the value becomes geometrically meaningless. 90° in radians is π/2, which is approximately 1.571. That is the maximum valid SubtractHeight.</p>
+<blockquote class="gs-md-blockquote">Practically speaking, values above 1.4 become very difficult to work with, and anything above 1.5 is impossible to use due to the way the camera behaves in Supreme Commander.</blockquote>
+<p class="gs-md-p">Multiplying by 2 times this range from π/2 up to π, so that the next step — dividing by π — produces a clean result between 0 and 1.</p>
+<p class="gs-md-p"><strong class="gs-md-strong">Divide by π</strong> Dividing by π converts the value into a number between 0 and 1. Because the highest possible value of Step 1 is π we will never exceed 1.</p>
+<p class="gs-md-p"><strong class="gs-md-strong">Subtract from 1</strong> At this point, a higher SubtractHeight produces a higher number — but that's the wrong direction. A higher SubtractHeight should mean a flatter dome, not a rounder one. Subtracting from 1 flips the direction so the result behaves correctly: the more you subtract, the lower SphereLerp gets, and the flatter the dome becomes.</p>
+<p class="gs-md-p"><strong class="gs-md-strong">Clamp</strong> Finally, the result is clamped between 0 and 1. This is purely a safety measure — if an out-of-range value is entered, the clamp prevents anything from breaking by forcing the result back into valid territory.</p>
+<h3 class="gs-md-h3">Example</h3>
+<p class="gs-md-p"><code class="gs-md-code-inline">SubtractHeight = 1.25</code></p>
+<p class="gs-md-p">SphereLerp = clamp(1 - (SubtractHeight x 2) / π, 0, 1) ⇔SphereLerp = clamp(1 - 2.5 / π, 0, 1) ⇔SphereLerp = clamp(1 - 0.7957, 0, 1) ⇔SphereLerp = clamp(0.2043, 0, 1)</p>
+<p class="gs-md-p">⇒SphereLerp = 0.2043</p>
+<h3 class="gs-md-h3">How to find the right value?</h3>
+<p class="gs-md-p">You might ask yourself after all those calculations what do i have tochoose for a vlaue for my map? And you have to ask yourself: what is my map trying to convey? What should the amtosphere be like? Should it be a pressing, dense, low, claustrophobic atmosphere/skybox or should it be open friendly welcoming? Am i trying to create a dark, dangerous, misty/foggy atmosphere? Or do i want to create a bright summer afternoon on the earth?</p>
+<p class="gs-md-p">If you read the overall atmosphere of your map itself you can answer this question.</p>
+<div class="gs-md-table-wrap"><table class="gs-md-table"><thead class="gs-md-thead"><tr class="gs-md-tr"><th class="gs-md-th">VALUE</th><th class="gs-md-th">EFFECT</th></tr></thead><tbody><tr class="gs-md-tr"><td class="gs-md-td">&lt;1</td><td class="gs-md-td">The Dome is too spherical. It looks very artifical and unrealistic</td></tr><tr class="gs-md-tr"><td class="gs-md-td">&lt;1.2</td><td class="gs-md-td">The Dome gets slowly into the right shape, but in most cases its still too spherical. But this area isnt a No-Go Area but its really hard to make it look good</td></tr><tr class="gs-md-tr"><td class="gs-md-td">1.2 - 1.4</td><td class="gs-md-td">That is the sweet spot and GoldiLock-zone of the SubtractHeight. In this range you will find 90+% of all my skyboxes. It allows a big enough range to create either friendly or dark, dangerous skyboxes while never looking artifical or spherical</td></tr><tr class="gs-md-tr"><td class="gs-md-td">&gt;1.4</td><td class="gs-md-td">Those values are too flat. In free camera mode you will often go &quot;through&quot; the atmosphere, you will get artifacts and it doesnt add anything to your atmosphere, evben if you want to have it claustrophobic its more negative than anything positive you can achieve with going higher than 1.4</td></tr></tbody></table></div>
 <h2 class="gs-md-h2">6. The Apex Calculation</h2>
-<p class="gs-md-p">The engine computes an intermediate value called <strong class="gs-md-strong">SphereLerp</strong> and uses it to interpolate the apex position within the dome's scale.</p>
-<h3 class="gs-md-h3">Formula Overview</h3>
+<p class="gs-md-p">So now, how does this SpherLerp actually changes the spherical mesh of the dome? SphereLerp is a vlaue in the calculation of the Apex</p>
 <pre class="gs-md-pre"><code class="gs-md-code">Apex       = HorizonHeight + ( SphereLerp × Scale )
 
 SphereLerp = clamp( 1 − SubtractHeight × 2/π,  0, 1 )
 Scale      = MapSize × 2.288</code></pre>
-<h3 class="gs-md-h3">Step 1 — Compute Scale</h3>
+<p class="gs-md-p">To find out what the actual size of the Apex is you calculate the SphereLerp first. This is covered in the Chapter above extensively, which is the reason that Ill skip this part here.</p>
+<p class="gs-md-p">The enxt step is to calculate the Scale of the dome.</p>
 <pre class="gs-md-pre"><code class="gs-md-code">Scale = MapSize × 2.288</code></pre>
-<h3 class="gs-md-h3">Step 2 — Compute SphereLerp</h3>
-<pre class="gs-md-pre"><code class="gs-md-code">SphereLerp = clamp( 1 − SubtractHeight × 2/π,  0, 1 )</code></pre>
-<p class="gs-md-p">The result, SphereLerp, is always between <strong class="gs-md-strong">0 and 1</strong> and controls how high the apex sits within the dome:</p>
-<ul class="gs-md-ul">
-<li class="gs-md-li">A <strong class="gs-md-strong">lower</strong> <code class="gs-md-code-inline">SubtractHeight</code> → SphereLerp closer to <strong class="gs-md-strong">1</strong> → apex sits <strong class="gs-md-strong">higher</strong></li>
-<li class="gs-md-li">A <strong class="gs-md-strong">higher</strong> <code class="gs-md-code-inline">SubtractHeight</code> → SphereLerp closer to <strong class="gs-md-strong">0</strong> → apex sits <strong class="gs-md-strong">lower</strong>, until the dome becomes flat</li>
-</ul>
-<blockquote class="gs-md-blockquote">Once <code class="gs-md-code-inline">SubtractHeight ≥ π/2 ≈ 1.5708</code>, SphereLerp clamps to <strong class="gs-md-strong">0</strong> and</blockquote>
-<p class="gs-md-p">the apex collapses down to <code class="gs-md-code-inline">HorizonHeight</code>. That's why the problems mentioned earlier occurred at <code class="gs-md-code-inline">~1.5</code></p>
-<h3 class="gs-md-h3">Step 3 — Compute Apex</h3>
+<p class="gs-md-p">Always use the mapsize in px</p>
+<div class="gs-md-table-wrap"><table class="gs-md-table"><thead class="gs-md-thead"><tr class="gs-md-tr"><th class="gs-md-th">Mapsize in px</th></tr></thead><tbody><tr class="gs-md-tr"><td class="gs-md-td">256</td></tr><tr class="gs-md-tr"><td class="gs-md-td">512</td></tr><tr class="gs-md-tr"><td class="gs-md-td">1024</td></tr><tr class="gs-md-tr"><td class="gs-md-td">2048</td></tr><tr class="gs-md-tr"><td class="gs-md-td">4096</td></tr></tbody></table></div>
+<p class="gs-md-p">Now we can finally calculate the exact position of the Apex</p>
 <h3 class="gs-md-h3">Example</h3>
 <div class="gs-md-table-wrap"><table class="gs-md-table"><thead class="gs-md-thead"><tr class="gs-md-tr"><th class="gs-md-th">Variable</th><th class="gs-md-th">Value</th></tr></thead><tbody><tr class="gs-md-tr"><td class="gs-md-td">MapSize</td><td class="gs-md-td">512</td></tr><tr class="gs-md-tr"><td class="gs-md-td">SubtractHeight</td><td class="gs-md-td">1.3</td></tr><tr class="gs-md-tr"><td class="gs-md-td">HorizonHeight</td><td class="gs-md-td">-30</td></tr></tbody></table></div>
-<pre class="gs-md-pre"><code class="gs-md-code">Scale      = 512 × 2.288              = 1171.456
-
-SphereLerp = clamp(1 − 1.3 × 0.6366, 0, 1)
+<pre class="gs-md-pre"><code class="gs-md-code">SphereLerp = clamp(1 − 1.3 × 0.6366, 0, 1)
            = clamp(1 − 0.8276, 0, 1)
            ≈ 0.1724
+
+Scale      = 512 × 2.288              = 1171.456
 
 ApexY      = −30 + (0.1724 × 1171.456)
            ≈ −30 + 201.9
            ≈ 171.9</code></pre>
-<p class="gs-md-p">The apex sits at approximately <strong class="gs-md-strong">Y = 171.9</strong> in world space — well above the terrain, giving the sky dome its height.</p>
+<p class="gs-md-p">The apex sits at <strong class="gs-md-strong">Y = 171.9</strong> in the world space.</p>
 <hr class="gs-md-hr" />
 <h2 class="gs-md-h2">7. SubdivisionsAxis</h2>
-<p class="gs-md-p">A dome with <code class="gs-md-code-inline">subDivAx = 8</code> has 8 triangular &quot;wedges&quot;. A dome with <code class="gs-md-code-inline">subDivAx = 16</code> has 16, and so on.</p>
+<p class="gs-md-p">The dome is not a mathematically perfect smooth surface — it is built out of flat triangles, like any 3D mesh. SubdivisionsAxis and SubdivisionsHeight control how many of those triangles exist, and therefore how smooth the dome appears.</p>
+<p class="gs-md-p">SubdivisionsAxis determines how many vertical slices the dome is cut into, looking at it from above. Imagine cutting an orange from top to bottom — each cut adds another slice. More slices means the circular base of  the dome has more segments, making it appear rounder rather than angular.</p>
 <hr class="gs-md-hr" />
 <h2 class="gs-md-h2">8. SubdivisionsHeight</h2>
-<p class="gs-md-p">SubdivisionsHeight is the number of horizontal rings the dome is divided into — parallel circles running from the rim up to the apex, stacking on top of each other like latitude lines on a globe.</p>
-<p class="gs-md-p">A dome with subDivHeight = 4 has 4 horizontal bands between the rim and the apex. A dome with subDivHeight = 8 has 8.</p>
-<blockquote class="gs-md-blockquote">The same rule applies to SubdivisionsHeight as described in the SubdivisionsAxis section.</blockquote>
+<p class="gs-md-p">SubdivisionsHeight determines how many horizontal rings the dome is divided into between the base and the apex. With only 2 rings the dome is essentially a cone — just a base and a tip connected by a single slope.  Each additional ring adds another layer of geometry between them, allowing the curvature to be represented more accurately.</p>
+<blockquote class="gs-md-blockquote">Higher values produce a smoother result but increase the triangle count of the mesh. For a skybox, the visual difference above a moderate value is minimal since the dome is never viewed up close.</blockquote>
+<p class="gs-md-p">Usually I just use </p>
+<pre class="gs-md-pre"><code class="gs-md-code">        &quot;SubdivisionsAxis&quot;: 64,
+        &quot;SubdivisionsHeight&quot;: 64,</code></pre>
+<p class="gs-md-p">Increasing the value has basically non negative effect on the performance, increasing it past 64/64 is possible but doesnt really change the outcome practically.</p>
 </body>
 </html>

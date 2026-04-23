@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="guide-format" content="forge-map-toolkit-v1">
+<title>Map Size &amp; Player Count</title>
+<link rel="icon" href="https://seraphimnoob01.github.io/ForgeMapToolkit-Assets/img/favicon.ico">
+<link rel="stylesheet" href="https://seraphimnoob01.github.io/ForgeMapToolkit-Assets/guides/assets/guide-standalone.css">
+<style>pre code.hljs {
+  display: block;
+  overflow-x: auto;
+  padding: 1em
+}
+code.hljs {
+  padding: 3px 5px
+}
+/*!
+  Theme: GitHub Dark
+  Description: Dark theme as seen on github.com
+  Author: github.com
+  Maintainer: @Hirse
+  Updated: 2021-05-15
+
+  Outdated base version: https://github.com/primer/github-syntax-dark
+  Current colors taken from GitHub's CSS
+*/
+.hljs {
+  color: #c9d1d9;
+  background: #0d1117
+}
+.hljs-doctag,
+.hljs-keyword,
+.hljs-meta .hljs-keyword,
+.hljs-template-tag,
+.hljs-template-variable,
+.hljs-type,
+.hljs-variable.language_ {
+  /* prettylights-syntax-keyword */
+  color: #ff7b72
+}
+.hljs-title,
+.hljs-title.class_,
+.hljs-title.class_.inherited__,
+.hljs-title.function_ {
+  /* prettylights-syntax-entity */
+  color: #d2a8ff
+}
+.hljs-attr,
+.hljs-attribute,
+.hljs-literal,
+.hljs-meta,
+.hljs-number,
+.hljs-operator,
+.hljs-variable,
+.hljs-selector-attr,
+.hljs-selector-class,
+.hljs-selector-id {
+  /* prettylights-syntax-constant */
+  color: #79c0ff
+}
+.hljs-regexp,
+.hljs-string,
+.hljs-meta .hljs-string {
+  /* prettylights-syntax-string */
+  color: #a5d6ff
+}
+.hljs-built_in,
+.hljs-symbol {
+  /* prettylights-syntax-variable */
+  color: #ffa657
+}
+.hljs-comment,
+.hljs-code,
+.hljs-formula {
+  /* prettylights-syntax-comment */
+  color: #8b949e
+}
+.hljs-name,
+.hljs-quote,
+.hljs-selector-tag,
+.hljs-selector-pseudo {
+  /* prettylights-syntax-entity-tag */
+  color: #7ee787
+}
+.hljs-subst {
+  /* prettylights-syntax-storage-modifier-import */
+  color: #c9d1d9
+}
+.hljs-section {
+  /* prettylights-syntax-markup-heading */
+  color: #1f6feb;
+  font-weight: bold
+}
+.hljs-bullet {
+  /* prettylights-syntax-markup-list */
+  color: #f2cc60
+}
+.hljs-emphasis {
+  /* prettylights-syntax-markup-italic */
+  color: #c9d1d9;
+  font-style: italic
+}
+.hljs-strong {
+  /* prettylights-syntax-markup-bold */
+  color: #c9d1d9;
+  font-weight: bold
+}
+.hljs-addition {
+  /* prettylights-syntax-markup-inserted */
+  color: #aff5b4;
+  background-color: #033a16
+}
+.hljs-deletion {
+  /* prettylights-syntax-markup-deleted */
+  color: #ffdcd7;
+  background-color: #67060c
+}
+.hljs-char.escape_,
+.hljs-link,
+.hljs-params,
+.hljs-property,
+.hljs-punctuation,
+.hljs-tag {
+  /* purposely ignored */
+  
+}</style>
+</head>
+<body class="gs-guide-body">
+<h1 class="gs-md-h1">Map Size &amp; Player Count</h1>
+<p class="gs-md-p">The first decision you make as a mapper — before placing a single mex, before shaping any terrain — is how big your map should be. Everything else is built on top of this choice. Get it wrong and no amount of clever design will fix the gameplay.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">The Decision</h2>
+<p class="gs-md-p">Before opening the editor, answer two questions:</p>
+<p class="gs-md-p"><strong class="gs-md-strong">How many players will play on this map?</strong> <strong class="gs-md-strong">Will it be a land map, a naval map, or a hybrid?</strong></p>
+<h3 class="gs-md-h3">Player Count</h3>
+<p class="gs-md-p">There is no hard rule that says a map must be a specific size for a specific player count. 1v1s on 20×20 km maps exist and are played regularly. The problem is not &quot;too big&quot; — it is &quot;too small.&quot; When too many players are packed into too little space, bases overlap, there is no room to expand, and the game collapses into a chaotic brawl with no strategic depth.</p>
+<p class="gs-md-p">The standard sizes in FAF are:</p>
+<div class="gs-md-table-wrap"><table class="gs-md-table"><thead class="gs-md-thead"><tr class="gs-md-tr"><th class="gs-md-th">Size</th><th class="gs-md-th">Typical Use</th></tr></thead><tbody><tr class="gs-md-tr"><td class="gs-md-td">5×5 km</td><td class="gs-md-td">1v1</td></tr><tr class="gs-md-tr"><td class="gs-md-td">10×10 km</td><td class="gs-md-td">1v1 (large), 2v2, 3v3</td></tr><tr class="gs-md-tr"><td class="gs-md-td">20×20 km</td><td class="gs-md-td">3v3, 4v4</td></tr><tr class="gs-md-tr"><td class="gs-md-td">40×80 km</td><td class="gs-md-td">Not used in standard competitive play</td></tr></tbody></table></div>
+<p class="gs-md-p">\ \ A useful starting point is <strong class="gs-md-strong">5×5 km per team slot</strong> — a 1v1 on 5×5, a 2v2 on 10×10, a 4v4 on 20×20. This gives each player enough room to build a base, expand to several mexes, and make meaningful decisions before the first major fight.</p>
+<h3 class="gs-md-h3">Naval or Land?</h3>
+<p class="gs-md-p">Naval maps need more space than land maps of the same player count. Naval units take longer to produce and deploy, and players need time to establish a fleet before the enemy reaches them. A naval map that is too small collapses into a race for the first frigate — which is not interesting gameplay.</p>
+<p class="gs-md-p">Naval and hybrid maps therefore tend to run one size larger than a pure land map for the same player count. The full implications of this are covered in the Naval &amp; Air Balance guide. For now, the key point is: <strong class="gs-md-strong">decide both questions before you pick your size.</strong></p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">The Consequences</h2>
+<p class="gs-md-p">Map size is not just a number. It changes how every unit behaves, which strategies are viable, and how the entire match plays out.</p>
+<h3 class="gs-md-h3">Air Scales With Map Size</h3>
+<p class="gs-md-p">A T1 bomber on a 5×5 map is a limited threat. Mobile Anti-Air covers a large percentage of the playable area, and there is little room to maneuver. On a 20×20 map, the same bomber can hit early engineers, flee when Anti-Air arrives, and immediately find another target. The replacement engineer also takes longer to arrive. Anti-Air covers a smaller fraction of the total map, making the bomber significantly harder to counter.</p>
+<p class="gs-md-p">Air in general becomes stronger as maps grow — its speed advantage only matters if there is ground to cover.</p>
+<h3 class="gs-md-h3">The ACU Becomes Less Dominant</h3>
+<p class="gs-md-p">The ACU is the strongest early-game unit but one of the slowest. On a small map it can block choke points and protect mexes simply by being present. On a large map, tanks can go around it entirely, raid mexes across the map, and return before the ACU can respond. The larger the map, the less the ACU controls the early game — and the more vulnerable every exposed mex becomes.</p>
+<h3 class="gs-md-h3">Faction Balance Shifts</h3>
+<p class="gs-md-p">Map size can shift entire factions from balanced to dominant. A concrete example:</p>
+<p class="gs-md-p"><strong class="gs-md-strong">Lake Arokh</strong> is a 5×5 km map with a large pond in the center.</p>
+<p class="gs-md-p"><img class="gs-md-img" src="https://raw.githubusercontent.com/SeraphimNoob01/ForgeMapToolkit-Assets/main/guides/assets/gameplay/mapsize/lake_arokh.png" alt="::20" style="max-width:100%"></p>
+<p class="gs-md-p">On this map, Aeon is effectively an auto-win. Their T1 Aurora hover tank can cross the water and deny any naval presence from the opponent. Countering with air is difficult because Aeon's hover scout gives them early vision of incoming attacks, and their hover flak and shields make air aggression expensive. Countering with T2 hover requires the opponent to out-eco Aeon first — which is hard when Aeon is already leveraging the mass reclaim inside the water.</p>
+<p class="gs-md-p">Now imagine the same map at 15×20 km with islands added to fill the space. The picture changes completely. The hover rush no longer reaches the enemy base in seconds. The Aeon frigate — which lacks anti-air, is expensive, and requires active micro — becomes a liability in a 1v1 where the player already has a lot to manage. The faction's strengths are still present, but they no longer overwhelm everything else.</p>
+<p class="gs-md-p"><strong class="gs-md-strong">Your job as a mapper is not to make all factions equal on every map.</strong> It is acceptable — even interesting — if one faction is stronger in naval and weaker in air on a given map. What matters is that the map does not hand one faction a win condition that cannot be addressed. Players should be able to read the map, understand what their faction's strengths and weaknesses are in that context, and make decisions accordingly.</p>
+<h3 class="gs-md-h3">Team Coordination Changes With Scale</h3>
+<p class="gs-md-p">On a 10×10 2v2, teammates are close enough to reinforce each other quickly — even the ACU can cross to support a struggling lane. On a 20×20 4v4, players develop separate fronts and rarely interact until late game. Each lane effectively plays out independently.</p>
+<p class="gs-md-p">If you want a map that rewards coordination and combined pushes, lean smaller. If you want a map where each player fights their own lane, lean larger.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">The Mistakes</h2>
+<p class="gs-md-p"><strong class="gs-md-strong">Underestimating how fast units move.</strong> A 5×5 map sounds large until you realize a T1 scout crosses it in seconds. Always verify your size assumptions with a quick playtest before committing to the full layout.</p>
+<p class="gs-md-p"><strong class="gs-md-strong">Too many players for the space.</strong> When players are packed too tightly, bases overlap and there is no room to expand. The game becomes a brawl with no strategic depth. This is the most common sizing mistake on team maps.</p>
+<p class="gs-md-p"><strong class="gs-md-strong">Choosing size after designing the layout.</strong> Some mappers sketch terrain first and pick a size later. This almost always causes problems — the terrain ends up either too cramped or too sparse for the player count. Size comes first. Everything else follows.</p>
+<p class="gs-md-p"><strong class="gs-md-strong">Ignoring faction implications.</strong> Picking a size without thinking about what that size does to faction balance — especially on water maps — is a design oversight that can make an otherwise well-made map frustrating to play. Think about it early, not as an afterthought.</p>
+<hr class="gs-md-hr" />
+<h3 class="gs-md-h3">Summary</h3>
+<p class="gs-md-p">Map size is a gameplay decision, not a technical one. Two questions determine it: how many players, and land or naval? From there, the size is largely set. What changes between maps of the same size is everything that comes after — mex layout, terrain, reclaim, spawn placement. Those are the topics of the guides that follow.</p>
+</body>
+</html>

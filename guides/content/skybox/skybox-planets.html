@@ -4,71 +4,546 @@
 <meta charset="UTF-8">
 <meta name="guide-format" content="forge-map-toolkit-v1">
 <title>Planets &amp; Stars</title>
-  <link rel="stylesheet" href="https://seraphimnoob01.github.io/ForgeMapToolkit-Assets/guides/assets/guide-standalone.css">
+<link rel="icon" href="https://seraphimnoob01.github.io/ForgeMapToolkit-Assets/img/favicon.ico">
+<link rel="stylesheet" href="https://seraphimnoob01.github.io/ForgeMapToolkit-Assets/guides/assets/guide-standalone.css">
 </head>
 <body class="gs-guide-body">
 <h1 class="gs-md-h1">Planets &amp; Stars</h1>
-<p class="gs-md-p">Planets and stars are the 2D objects you place directly inside the sky dome. A sun, a distant moon, a gas giant on the horizon, a scattered field of stars — all of these are the same type of object: a flat rectangular sprite, positioned somewhere on the inside surface of the dome, showing a portion of a texture.</p>
-<h2 class="gs-md-h2">What a planet actually is</h2>
-<p class="gs-md-p">Every planet or star is a <strong class="gs-md-strong">billboard</strong> — a flat rectangle that always faces the camera. No matter where the player looks or moves, the planet always presents its flat face toward the viewer. Because it lives on the dome which moves with the camera, it appears fixed in the sky at all times.</p>
-<p class="gs-md-p">The rectangle has:</p>
+<p class="gs-md-p">Planets and stars are a central tool for creating a convincing atmosphere. They can convey subtle messages or define the visual identity of a map as a primary element.</p>
+<h2 class="gs-md-h2">What a Planet Is Technically</h2>
+<p class="gs-md-p">Each entry in <code class="gs-md-code-inline">Planets[]</code> is a <strong class="gs-md-strong">billboard</strong> — a flat rectangle that always fully faces the camera (yaw + pitch). No matter where the camera is positioned or where it looks, the sprite always shows its flat side to the viewer.</p>
+<p class="gs-md-p">Billboards are <strong class="gs-md-strong">not dome objects</strong>. They exist in real world space — the same coordinates as buildings, units, and terrain objects on the map. There is no separate sky sphere onto which they are projected.</p>
+<p class="gs-md-p">Planets and stars share the same entry type: <code class="gs-md-code-inline">Planets[]</code>. There is no separate <code class="gs-md-code-inline">Stars[]</code> type. Stars are simply many small planet entries with small scale values.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">The Shared Texture</h2>
+<p class="gs-md-p">All planets and stars on a map share <strong class="gs-md-strong">a single albedo texture</strong> and <strong class="gs-md-strong">a single glow texture</strong>. These are defined globally in the <code class="gs-md-code-inline">.scmskybox</code> file:</p>
+<pre class="gs-md-pre"><code class="gs-md-code">&quot;Albedo&quot;: &quot;/textures/environment/Decal_test_Albedo003.dds&quot;,
+&quot;Glow&quot;:   &quot;/textures/environment/Decal_test_Glow003.dds&quot;</code></pre>
+<p class="gs-md-p">Individual planets do not reference their own texture paths — instead, they sample a specific region of this shared texture via UV coordinates. This allows many different objects (planets, moons, star types) to be sourced from a single texture file. This texture file can be at most <code class="gs-md-code-inline">8096x8096px</code> big, 16182x16182 crashes the game.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">The Four Fields of a Planet Entry</h2>
+<pre class="gs-md-pre"><code class="gs-md-code">{
+  &quot;Position&quot;: { &quot;x&quot;: -8200, &quot;y&quot;: 900, &quot;z&quot;: 5100 },
+  &quot;Rotation&quot;: 0.0,
+  &quot;Scale&quot;:    { &quot;x&quot;: 28, &quot;y&quot;: 28 },
+  &quot;Uv&quot;:       { &quot;x&quot;: 0.5, &quot;y&quot;: 0.0, &quot;z&quot;: 0.5, &quot;w&quot;: 0.5 }
+}</code></pre>
+<h3 class="gs-md-h3">Position</h3>
+<p class="gs-md-p">The position is a real world-space coordinate in meters/world units — identical to the coordinate system of all other objects on the map.</p>
 <ul class="gs-md-ul">
-<li class="gs-md-li">A <strong class="gs-md-strong">position</strong> in 3D space (where on the dome it sits)</li>
-<li class="gs-md-li">A <strong class="gs-md-strong">size</strong> (how large it appears)</li>
-<li class="gs-md-li">A <strong class="gs-md-strong">rotation</strong> (tilted in-plane — for adding axial tilt or varied star orientations)</li>
-<li class="gs-md-li">A <strong class="gs-md-strong">UV region</strong> (which part of the texture sheet to show)</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Y</strong> controls height. Positive Y values are above the horizon (toward the zenith), negative values are below. Objects with very negative Y disappear below the horizon and become invisible.</li>
+<li class="gs-md-li"><strong class="gs-md-strong">X and Z</strong> determine the horizontal direction (compass direction). A large positive X with Z ≈ 0 places the object east of the map center.</li>
 </ul>
-<p class="gs-md-p">!<a class="gs-md-link" href="skybox/planets-billboard.svg" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','skybox/planets-billboard.svg')}else{window.open('skybox/planets-billboard.svg','_blank')}">Planet billboard on dome diagram</a></p>
-<h2 class="gs-md-h2">Position: placing objects in the sky</h2>
-<p class="gs-md-p">A planet's position is a 3D coordinate — X, Y, Z. The numbers look large (thousands of units) because they refer to world-space positions on the dome's surface, which has a radius of over a thousand units.</p>
-<p class="gs-md-p">The three axes determine where in the sky the object appears:</p>
+<p class="gs-md-p">Since the billboard always faces the camera, distance to the camera does not affect its appearance — only the <strong class="gs-md-strong">direction</strong> (angle) from the viewer to the object determines where it appears in the sky. The magnitude of the position only determines whether the object is within render distance.</p>
+<blockquote class="gs-md-blockquote"><strong class="gs-md-strong">Visibility limit:</strong> The engine renders only up to a distance of <strong class="gs-md-strong">15,000 world units</strong>. Objects farther away will not be displayed. Keep planet positions within a sphere of radius ≤ 14,000 around the map center so all players can see all objects irrelevant of the camera placement (on 20x20 (1024px)).</blockquote>
+<h3 class="gs-md-h3">Scale</h3>
+<p class="gs-md-p">Scale defines the size of the billboard in <strong class="gs-md-strong">world units</strong> — the same unit as position.</p>
+<pre class="gs-md-pre"><code class="gs-md-code">&quot;Scale&quot;: { &quot;x&quot;: 28, &quot;y&quot;: 28 }</code></pre>
+<p class="gs-md-p">X and Y can be set independently to stretch the sprite. For round objects (planets, stars), keep both values equal. The ingame sclae isn tonly determined by the scale value but also of the size of the texture itself.</p>
+<p class="gs-md-p">Because billboards always face the camera and have no depth perspective, a scale of 28 for an object 8,000 units away appears much smaller than the same scale at 2,000 units. The perceived size therefore depends on the ratio <code class="gs-md-code-inline">Scale / Distance</code>.</p>
+<h3 class="gs-md-h3">Rotation</h3>
+<p class="gs-md-p">Rotation is a single float value in <strong class="gs-md-strong">radians</strong> (0 to 6.28 ≈ 2π). It rotates the sprite around its own axis (2D in-plane spin) — meaning how the image appears rotated within the billboard.</p>
+<pre class="gs-md-pre"><code class="gs-md-code">&quot;Rotation&quot;: 0.0   // no spin
+&quot;Rotation&quot;: 1.57  // 90° clockwise
+&quot;Rotation&quot;: 3.14  // 180° (upside down)</code></pre>
+<h3 class="gs-md-h3">Uv</h3>
+<p class="gs-md-p">The <code class="gs-md-code-inline">Uv</code> field defines which portion of the shared texture is used for this object.</p>
+<pre class="gs-md-pre"><code class="gs-md-code">&quot;Uv&quot;: { &quot;x&quot;: 0.5, &quot;y&quot;: 0.0, &quot;z&quot;: 0.5, &quot;w&quot;: 0.5 }</code></pre>
+<p class="gs-md-p">The format is: <strong class="gs-md-strong">bottom-left corner</strong> <code class="gs-md-code-inline">(x, y)</code> + <strong class="gs-md-strong">size</strong> <code class="gs-md-code-inline">(z, w)</code> — all in normalized texture coordinates (0.0 to 1.0). The origin <code class="gs-md-code-inline">(0, 0)</code> is at the bottom left.</p>
+<p class="gs-md-p">The rectangle spans from <code class="gs-md-code-inline">(x, y)</code> (bottom left) to <code class="gs-md-code-inline">(x+z, y+w)</code> (top right).</p>
+<p class="gs-md-p"><strong class="gs-md-strong">Example</strong> — a texture with a 2×2 grid (four equal quadrants of 0.5 × 0.5):</p>
+<div class="gs-md-table-wrap"><table class="gs-md-table"><thead class="gs-md-thead"><tr class="gs-md-tr"><th class="gs-md-th">Quadrant</th><th class="gs-md-th">Uv</th></tr></thead><tbody><tr class="gs-md-tr"><td class="gs-md-td">Bottom left</td><td class="gs-md-td">(0.0, 0.0, 0.5, 0.5)</td></tr><tr class="gs-md-tr"><td class="gs-md-td">Bottom right</td><td class="gs-md-td">(0.5, 0.0, 0.5, 0.5)</td></tr><tr class="gs-md-tr"><td class="gs-md-td">Top left</td><td class="gs-md-td">(0.0, 0.5, 0.5, 0.5)</td></tr><tr class="gs-md-tr"><td class="gs-md-td">Top right</td><td class="gs-md-td">(0.5, 0.5, 0.5, 0.5)</td></tr></tbody></table></div>
+<p class="gs-md-p">If the texture is not a uniform grid, sprites can reference arbitrarily sized and positioned regions — as long as <code class="gs-md-code-inline">x + z ≤ 1.0</code> and <code class="gs-md-code-inline">y + w ≤ 1.0</code>.</p>
+<p class="gs-md-p"><div class="gs-html-embed-wrap" data-src="skybox/Planets/uv-visualization.html"><div class="gs-html-embed"><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>UV Visualization</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fira+Code&display=swap" rel="stylesheet"/>
+<style>
+  /* ── Design tokens ── */
+  .uv-embed {
+    --stars-color:       #C86FFF;
+    --stars-glow:        rgba(200,111,255,0.30);
+    --stars-glow-strong: rgba(200,111,255,0.55);
+    --bg-card:           #272727;
+    --text-primary:      rgba(255,255,255,0.88);
+    --text-secondary:    rgba(255,255,255,0.50);
+    --text-muted:        rgba(255,255,255,0.28);
+    --border:            rgba(255,255,255,0.08);
+    box-sizing: border-box;
+    color: rgba(255,255,255,0.88);
+    font-family: 'Poppins', sans-serif;
+  }
+  .uv-embed *, .uv-embed *::before, .uv-embed *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* ── Card ── */
+  .uv-embed .card {
+    padding: 0;
+    width:   100%;
+  }
+
+  /* ── Card header ── */
+  .uv-embed .card-header {
+    display:         flex;
+    justify-content: space-between;
+    align-items:     flex-start;
+    margin-bottom:   20px;
+    gap:             12px;
+  }
+
+  .uv-embed .section-title {
+    font-size:      0.72rem;
+    font-weight:    700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color:          var(--stars-color);
+    opacity:        0.85;
+  }
+
+  /* ── Buttons ── */
+  .uv-embed .btn-ghost {
+    padding:        7px 14px;
+    font-size:      0.72rem;
+    font-weight:    600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family:    inherit;
+    background:     transparent;
+    color:          var(--text-secondary);
+    border:         1px solid rgba(255,255,255,0.12);
+    cursor:         pointer;
+    transition:     all 0.25s ease;
+    white-space:    nowrap;
+  }
+  .uv-embed .btn-ghost:hover {
+    border-color: var(--stars-color);
+    color:        var(--stars-color);
+    box-shadow:   0 0 14px var(--stars-glow);
+  }
+
+  .uv-embed .btn-danger {
+    padding:        7px 14px;
+    font-size:      0.72rem;
+    font-weight:    600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family:    inherit;
+    background:     transparent;
+    color:          rgba(255,80,80,0.8);
+    border:         1px solid rgba(255,60,60,0.3);
+    cursor:         pointer;
+    transition:     all 0.25s ease;
+  }
+  .uv-embed .btn-danger:hover {
+    background:   rgba(255,30,30,0.1);
+    border-color: rgba(255,80,80,0.7);
+    color:        #ff5050;
+    box-shadow:   0 0 12px rgba(255,30,30,0.25);
+  }
+
+  /* ── Field group ── */
+  .uv-embed .field { margin-bottom: 12px; }
+  .uv-embed .field-label {
+    display:        block;
+    font-size:      0.68rem;
+    font-weight:    600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color:          var(--text-secondary);
+    margin-bottom:  6px;
+  }
+
+  /* ── Range slider ── */
+  .uv-embed .range-slider {
+    width:              100%;
+    -webkit-appearance: none;
+    height:             5px;
+    background:         rgba(255,255,255,0.1);
+    border-radius:      3px;
+    outline:            none;
+    cursor:             pointer;
+  }
+  .uv-embed .range-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width:       16px;
+    height:      16px;
+    background:  var(--stars-color);
+    border-radius: 50%;
+    cursor:      pointer;
+    box-shadow:  0 0 10px var(--stars-glow);
+    transition:  transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .uv-embed .range-slider::-webkit-slider-thumb:hover {
+    transform:  scale(1.2);
+    box-shadow: 0 0 18px var(--stars-glow-strong);
+  }
+  .uv-embed .range-slider::-moz-range-thumb {
+    width:        16px;
+    height:       16px;
+    background:   var(--stars-color);
+    border-radius: 50%;
+    border:       none;
+    box-shadow:   0 0 10px var(--stars-glow);
+  }
+
+  /* ── Number input ── */
+  .uv-embed .num-input {
+    padding:        8px 10px;
+    background:     rgba(255,255,255,0.04);
+    border:         1px solid rgba(255,255,255,0.1);
+    color:          var(--text-primary);
+    font-family:    'Fira Code', monospace;
+    font-size:      0.82rem;
+    width:          100%;
+    outline:        none;
+    transition:     border-color 0.2s ease, box-shadow 0.2s ease;
+    -moz-appearance: textfield;
+    text-align:     right;
+  }
+  .uv-embed .num-input::-webkit-outer-spin-button,
+  .uv-embed .num-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .uv-embed .num-input:focus {
+    border-color: var(--stars-color);
+    box-shadow:   0 0 0 1px var(--stars-color), 0 0 14px var(--stars-glow);
+  }
+
+  /* ── Divider ── */
+  .uv-embed .divider {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    margin: 20px 0;
+  }
+
+  /* ── UV Table ── */
+  .uv-embed .uv-table-header,
+  .uv-embed .uv-table-row {
+    display:     grid;
+    grid-template-columns: 14px 1fr 1fr 1fr 1fr 26px;
+    gap:         6px;
+    align-items: center;
+  }
+  .uv-embed .uv-table-header {
+    margin-bottom: 7px;
+    padding:       0 2px;
+  }
+  .uv-embed .uv-table-header > div {
+    font-size:      0.62rem;
+    font-weight:    600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color:          var(--text-muted);
+    text-align:     center;
+  }
+  .uv-embed .uv-table-row { margin-bottom: 6px; }
+
+  .uv-embed .uv-color-dot {
+    width:         10px;
+    height:        10px;
+    border-radius: 50%;
+    border:        1.5px solid rgba(255,255,255,0.22);
+    flex-shrink:   0;
+  }
+
+  .uv-embed .uv-cell {
+    padding:    6px 5px;
+    background: rgba(255,255,255,0.04);
+    border:     1px solid rgba(255,255,255,0.09);
+    color:      var(--text-primary);
+    font-family: 'Fira Code', monospace;
+    font-size:  0.76rem;
+    width:      100%;
+    outline:    none;
+    text-align: center;
+    -moz-appearance: textfield;
+    transition: border-color 0.18s ease;
+  }
+  .uv-embed .uv-cell::-webkit-outer-spin-button,
+  .uv-embed .uv-cell::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .uv-embed .uv-cell:focus {
+    border-color: var(--stars-color);
+    box-shadow:   0 0 0 1px var(--stars-color);
+  }
+
+  .uv-embed .uv-del-btn {
+    display:      flex;
+    align-items:  center;
+    justify-content: center;
+    padding:      5px;
+    background:   transparent;
+    color:        rgba(255,80,80,0.55);
+    border:       1px solid rgba(255,60,60,0.2);
+    cursor:       pointer;
+    font-size:    1rem;
+    line-height:  1;
+    transition:   all 0.18s ease;
+    font-family:  inherit;
+  }
+  .uv-embed .uv-del-btn:hover { color: #ff5050; border-color: rgba(255,80,80,0.7); }
+
+  /* ── UV Canvas ── */
+  .uv-embed .uv-canvas {
+    width:      100%;
+    display:    block;
+    border:     1px solid rgba(255,255,255,0.08);
+    background: #272727;
+    margin-top: 6px;
+  }
+
+  /* ── Legend below canvas — horizontal ── */
+  .uv-embed .uv-legend {
+    display:        flex;
+    flex-direction: row;
+    flex-wrap:      wrap;
+    gap:            8px 18px;
+    margin-top:     12px;
+  }
+  .uv-embed .uv-legend-item {
+    display:     flex;
+    align-items: center;
+    gap:         6px;
+    font-size:   0.72rem;
+    color:       var(--text-secondary);
+  }
+  .uv-embed .uv-legend-swatch {
+    width:         10px;
+    height:        10px;
+    border-radius: 2px;
+    flex-shrink:   0;
+    border:        1.5px solid rgba(255,255,255,0.18);
+  }
+</style>
+</head>
+<body>
+
+<div class="uv-embed">
+<div class="card">
+
+  <!-- UV Table -->
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+    <span class="section-title" style="font-size:0.66rem;">UV Entries</span>
+    <div style="display:flex;gap:8px;">
+      <button class="btn-ghost" id="btnReset">Reset</button>
+      <button class="btn-ghost" id="btnAdd">+ Add</button>
+    </div>
+  </div>
+
+  <div class="uv-table-header">
+    <div></div>
+    <div>X</div><div>Y</div><div>Z</div><div>W</div>
+    <div></div>
+  </div>
+  <div id="uvTableBody"></div>
+
+  <hr class="divider"/>
+
+  <!-- Canvas -->
+  <canvas id="uvCanvas" width="400" height="400" class="uv-canvas"></canvas>
+
+  <!-- Legend -->
+  <div class="uv-legend" id="uvLegend"></div>
+
+</div><!-- /.card -->
+</div><!-- /.uv-embed -->
+
+<script>
+// ── Constants ──────────────────────────────────────────────────────────────
+const UV_COLORS = [
+  '#a855f7','#22d3ee','#34d399','#f59e0b',
+  '#f43f5e','#60a5fa','#fb923c','#84cc16',
+];
+
+const DEFAULT_UV_ROWS = [
+  { x:'0.0', y:'0.0', z:'0.5', w:'0.5', weight:'0.25' },
+  { x:'0.5', y:'0.0', z:'0.5', w:'0.5', weight:'0.25' },
+  { x:'0.0', y:'0.5', z:'0.5', w:'0.5', weight:'0.25' },
+  { x:'0.5', y:'0.5', z:'0.5', w:'0.5', weight:'0.25' },
+];
+
+// ── State ──────────────────────────────────────────────────────────────────
+let uvRows      = JSON.parse(JSON.stringify(DEFAULT_UV_ROWS));
+const uvOpacity = 0.25;
+
+// ── UV Table ───────────────────────────────────────────────────────────────
+function addUvRow() {
+  uvRows.push({ x:'0.0', y:'0.0', z:'0.5', w:'0.5', weight:'0.25' });
+  renderUvTable();
+  drawUvCanvas();
+}
+
+function resetUvRows() {
+  uvRows = JSON.parse(JSON.stringify(DEFAULT_UV_ROWS));
+  renderUvTable();
+  drawUvCanvas();
+}
+
+function deleteUvRow(idx) {
+  if (uvRows.length <= 1) return;
+  uvRows.splice(idx, 1);
+  renderUvTable();
+  drawUvCanvas();
+}
+
+function onUvRowChange(idx, field, value) {
+  uvRows[idx][field] = value;
+  drawUvCanvas();
+}
+
+function renderUvTable() {
+  const body = document.getElementById('uvTableBody');
+  body.innerHTML = '';
+
+  uvRows.forEach((row, i) => {
+    const color = UV_COLORS[i % UV_COLORS.length];
+    const div   = document.createElement('div');
+    div.className = 'uv-table-row';
+
+    // Color dot
+    const dot = document.createElement('div');
+    dot.style.cssText = `width:10px;height:10px;border-radius:50%;background:${color};border:1.5px solid rgba(255,255,255,0.22);flex-shrink:0;margin:auto;`;
+
+    div.appendChild(dot);
+
+    // XYZW cells only (weight is fixed at 0.25)
+    ['x','y','z','w'].forEach(field => {
+      const inp = document.createElement('input');
+      inp.type      = 'number';
+      inp.step      = '0.01';
+      inp.className = 'uv-cell';
+      inp.value     = row[field];
+      inp.addEventListener('input', () => onUvRowChange(i, field, inp.value));
+      div.appendChild(inp);
+    });
+
+    // Delete button
+    const del = document.createElement('button');
+    del.className   = 'uv-del-btn';
+    del.textContent = '×';
+    del.title       = 'Remove row';
+    del.addEventListener('click', () => deleteUvRow(i));
+    div.appendChild(del);
+
+    body.appendChild(div);
+  });
+
+  renderLegend();
+}
+
+function renderLegend() {
+  const leg = document.getElementById('uvLegend');
+  leg.innerHTML = '';
+  uvRows.forEach((row, i) => {
+    const color = UV_COLORS[i % UV_COLORS.length];
+    const item  = document.createElement('div');
+    item.className = 'uv-legend-item';
+    item.innerHTML = `<div class="uv-legend-swatch" style="background:${color}40;border-color:${color};"></div>UV ${i+1}`;
+    leg.appendChild(item);
+  });
+}
+
+// ── UV Canvas draw ─────────────────────────────────────────────────────────
+function drawUvCanvas() {
+  const canvas = document.getElementById('uvCanvas');
+  const ctx    = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+
+  ctx.clearRect(0, 0, W, H);
+
+  // Background
+  ctx.fillStyle = '#272727';
+  ctx.fillRect(0, 0, W, H);
+
+  // Grid
+  ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+  ctx.lineWidth   = 1;
+  for (let i = 1; i < 4; i++) {
+    const p = (i / 4) * W;
+    ctx.beginPath(); ctx.moveTo(p, 0); ctx.lineTo(p, H); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, p); ctx.lineTo(W, p); ctx.stroke();
+  }
+
+  // Corner labels
+  ctx.font      = '9px monospace';
+  ctx.fillStyle = 'rgba(255,255,255,0.2)';
+  ctx.textAlign = 'left';  ctx.textBaseline = 'bottom'; ctx.fillText('(0,0)', 4, H - 3);
+  ctx.textAlign = 'right'; ctx.textBaseline = 'bottom'; ctx.fillText('(1,0)', W - 3, H - 3);
+  ctx.textAlign = 'left';  ctx.textBaseline = 'top';    ctx.fillText('(0,1)', 4, 3);
+  ctx.textAlign = 'right'; ctx.textBaseline = 'top';    ctx.fillText('(1,1)', W - 3, 3);
+
+  // UV rects
+  uvRows.forEach((row, idx) => {
+    const x   = parseFloat(row.x)      || 0;
+    const y   = parseFloat(row.y)      || 0;
+    const z   = parseFloat(row.z)      || 0.5;
+    const w   = parseFloat(row.w)      || 0.5;
+    const color = UV_COLORS[idx % UV_COLORS.length];
+    const cx1 = x * W;
+    const cy1 = (1 - y - w) * H;
+    const cw  = z * W;
+    const ch  = w * H;
+
+    // Fill
+    if (uvOpacity > 0) {
+      const alpha = Math.round(Math.min(uvOpacity, 1) * 255).toString(16).padStart(2, '0');
+      ctx.fillStyle = color + alpha;
+      ctx.fillRect(cx1, cy1, cw, ch);
+    }
+
+    // Stroke
+    ctx.strokeStyle = color;
+    ctx.lineWidth   = 2;
+    ctx.strokeRect(cx1, cy1, cw, ch);
+
+    // Center badge
+    const cx = cx1 + cw / 2, cy = cy1 + ch / 2;
+    ctx.fillStyle   = '#2e2e2e';
+    ctx.strokeStyle = color;
+    ctx.lineWidth   = 2;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 13, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle    = color;
+    ctx.font         = 'bold 12px monospace';
+    ctx.textAlign    = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(String(idx + 1), cx, cy);
+  });
+}
+
+// ── Init ───────────────────────────────────────────────────────────────────
+document.getElementById('btnReset').addEventListener('click', resetUvRows);
+document.getElementById('btnAdd').addEventListener('click', addUvRow);
+renderUvTable();
+drawUvCanvas();
+</script>
+</body>
+</html>
+</div></div></p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Albedo and Glow</h2>
+<p class="gs-md-p">Each billboard is rendered using two textures sampled at identical UV coordinates:</p>
+<p class="gs-md-p"><strong class="gs-md-strong">Albedo</strong> provides the color and shape of the sprite. The <strong class="gs-md-strong">alpha channel</strong> of the albedo texture controls transparency — fully transparent pixels disappear, partially transparent pixels blend into the sky. This is important to avoid visible rectangular edges.</p>
+<p class="gs-md-p"><strong class="gs-md-strong">Glow</strong> controls the emissive effect. The texture is <strong class="gs-md-strong">inverted</strong>: black pixels produce strong glow, white pixels produce no glow. Both textures use the same UV coordinates automatically.</p>
+<blockquote class="gs-md-blockquote"><strong class="gs-md-strong">Note:</strong> To prevent visible rectangular edges in the glow, the alpha channel of the albedo texture must be carefully authored. Hard alpha edges result in hard glow edges.</blockquote>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">DecalGlowMultiplier</h2>
+<pre class="gs-md-pre"><code class="gs-md-code">&quot;DecalGlowMultiplier&quot;: 0.9</code></pre>
+<p class="gs-md-p">A map-wide multiplier that scales the glow intensity of all planets and stars simultaneously. Recommended range: <strong class="gs-md-strong">0.0 to 1.1</strong>. Values above ~1.2 may produce artifacts and reveal the rectangular sprite boundaries.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Stars: Many Small Planets</h2>
+<p class="gs-md-p">Stars are not a separate category — they are simply many <code class="gs-md-code-inline">Planets[]</code> entries with small scale values (approx. 20–55), slightly varied rotations, and a star sprite in the UV coordinates.</p>
+<p class="gs-md-p">Important: Slightly vary scale values for stars. Identical sizes across dozens of entries quickly look artificial.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Practical Tips</h2>
 <ul class="gs-md-ul">
-<li class="gs-md-li"><strong class="gs-md-strong">Y</strong> controls elevation — how high in the sky. Positive Y moves it upward (toward zenith), negative Y pushes it toward or below the horizon. A Y value of <code class="gs-md-code-inline">1800</code> is near the top of the dome; <code class="gs-md-code-inline">-100</code> is near or below the horizon.</li>
-<li class="gs-md-li"><strong class="gs-md-strong">X and Z</strong> together control the horizontal position — compass direction. Think of them as how far east/west (X) and north/south (Z) the object is placed.</li>
+<li class="gs-md-li">Place the dominant object (main planet, sun) first and build everything else around it.</li>
+<li class="gs-md-li">Slightly vary Y positions of stars — overly uniform height distribution looks like wallpaper.</li>
+<li class="gs-md-li">A very large planet (scale 500–800) at a high Y position creates dramatic sci-fi atmosphere.</li>
+<li class="gs-md-li">Objects placed too close to the map center (distance &lt; 500 units) can behave oddly depending on camera angle — better place them farther out.</li>
+<li class="gs-md-li">Planet positions farther than ~14,000 units from the map center risk disappearing for players at the edges of large maps.</li>
 </ul>
-<p class="gs-md-p">The magnitude of X and Z relative to each other determines the azimuth angle. To place a planet exactly east, use a large positive X and Z near zero.</p>
-<blockquote class="gs-md-blockquote"><strong class="gs-md-strong">Tip:</strong> You don't need to calculate exact positions by hand. In the Skybox Generator, click anywhere on the dome preview to place a planet at that location. The coordinates are computed automatically.</blockquote>
-<p class="gs-md-p">!<a class="gs-md-link" href="skybox/planets-position.svg" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','skybox/planets-position.svg')}else{window.open('skybox/planets-position.svg','_blank')}">Position coordinate system on dome</a></p>
-<h2 class="gs-md-h2">Scale: how large the object is</h2>
-<p class="gs-md-p">For the Fungal Spore World:</p>
-<ul class="gs-md-ul">
-<li class="gs-md-li">The large central planet: <code class="gs-md-code-inline">Scale = (580, 580)</code> — enormous, dominates the sky</li>
-<li class="gs-md-li">Small stars: <code class="gs-md-code-inline">Scale = (22–55, 22–55)</code> — varied sizes for depth</li>
-</ul>
-<p class="gs-md-p">Large planets placed high in Y will appear dramatic. Small objects near Y = 0 read as background stars.</p>
-<h2 class="gs-md-h2">Rotation: tilting the sprite</h2>
-<h2 class="gs-md-h2">UV: which part of the texture to show</h2>
-<p class="gs-md-p">This is the key to using one texture for many different objects. The <code class="gs-md-code-inline">Uv</code> field defines a <strong class="gs-md-strong">rectangular window</strong> into the albedo/glow textures:</p>
-<pre class="gs-md-pre"><code class="gs-md-code">Uv = { x, y, z, w }</code></pre>
-<p class="gs-md-p">Where x, y is the top-left corner of the window and z, w is the size of the window — all in 0–1 texture coordinates.</p>
-<p class="gs-md-p">Think of the texture as a grid of sprites:</p>
-<p class="gs-md-p">!<a class="gs-md-link" href="skybox/planets-uv-grid.svg" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','skybox/planets-uv-grid.svg')}else{window.open('skybox/planets-uv-grid.svg','_blank')}">UV grid showing 4 quadrants with example sprites</a></p>
-<p class="gs-md-p">The default texture has four quadrants (2×2 grid). Each quadrant is 0.5 × 0.5 in UV space:</p>
-<ul class="gs-md-ul">
-<li class="gs-md-li">Top-left: <code class="gs-md-code-inline">(0.0, 0.0, 0.5, 0.5)</code> — typically a large planet</li>
-<li class="gs-md-li">Top-right: <code class="gs-md-code-inline">(0.5, 0.0, 0.5, 0.5)</code> — another planet variant</li>
-<li class="gs-md-li">Bottom-left: <code class="gs-md-code-inline">(0.0, 0.5, 0.5, 0.5)</code> — star cluster or nebula</li>
-<li class="gs-md-li">Bottom-right: <code class="gs-md-code-inline">(0.5, 0.5, 0.5, 0.5)</code> — small stars or moon</li>
-</ul>
-<p class="gs-md-p">In the Fungal Spore World, the large planet uses <code class="gs-md-code-inline">Uv = (0.0, 0.0, 0.5, 0.5)</code> — the top-left quadrant. The many small stars mostly use <code class="gs-md-code-inline">(0.5, 0.0, 0.5, 0.5)</code> — the top-right quadrant, which contains a simple star sprite.</p>
-<h2 class="gs-md-h2">Two texture slots: Albedo and Glow</h2>
-<p class="gs-md-p">Planets draw from two separate textures:</p>
-<p class="gs-md-p">Both textures are map-wide — all planets on your map share the same albedo and glow texture. The UV region selects which part of the sheet each planet shows.</p>
-<h2 class="gs-md-h2">Stars: many planets at once</h2>
-<p class="gs-md-p">Stars are just many small planet objects with tiny scales, spread across the dome. The Skybox Generator can place dozens or hundreds of stars automatically using a cluster distribution — this is what all those entries with Y values near -100 to 3000 are in the Fungal Spore World example.</p>
-<p class="gs-md-p">Each star gets a random position, a random rotation, and a random scale within a defined range, all sampling the same star UV region from the texture.</p>
-<h2 class="gs-md-h2">Practical tips</h2>
-<ul class="gs-md-ul">
-<li class="gs-md-li">Place your dominant object (sun, primary planet) first and build the rest around it.</li>
-<li class="gs-md-li">Vary star scales even slightly — identical sizes look artificial.</li>
-<li class="gs-md-li">A very large planet (scale 400–800) placed with a high Y value (near zenith) creates dramatic sci-fi skies.</li>
-<li class="gs-md-li">Objects with Y below approximately <code class="gs-md-code-inline">-200</code> will clip below the horizon and become invisible.</li>
-<li class="gs-md-li">The albedo texture's alpha channel determines transparency — fully opaque sprites look painted-on; partially transparent ones blend more naturally with the sky gradient.</li>
-</ul>
-<h2 class="gs-md-h2">The albedo and glow textures</h2>
-<p class="gs-md-p">(add more infos once ive figured the issues with the custom skybox rendering) (it needs like specifi alpha channel stuff so the border of the texture doesnt appear behind the atmosphere)</p>
-<blockquote class="gs-md-blockquote">Dont use X/Y Values which are bigger than 14000. The view distance is limited to 15000 which means that you'll lose some stars when youre further away. the biggest map commonly played are 20x20 (1024) so if the player is at the very end of the map he can just see every star still rendered.</blockquote>
-<h3 class="gs-md-h3">DecalGlowMultiplier</h3>
-<p class="gs-md-p">This controls how brightly planet and star objects glow. It's a map-wide multiplier that affects all planets/decals in the sky. Keep the values moderate. High values ( usually &gt; 1.2) create ugly artefacts and show the borders of &quot;where it was cut-out&quot;.Id recommend keeping it between 0 and 1.1.</p>
 </body>
 </html>

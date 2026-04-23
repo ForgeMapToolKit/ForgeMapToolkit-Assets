@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="guide-format" content="forge-map-toolkit-v1">
+<title>Introduction</title>
+<link rel="icon" href="https://seraphimnoob01.github.io/ForgeMapToolkit-Assets/img/favicon.ico">
+<link rel="stylesheet" href="https://seraphimnoob01.github.io/ForgeMapToolkit-Assets/guides/assets/guide-standalone.css">
+<style>pre code.hljs {
+  display: block;
+  overflow-x: auto;
+  padding: 1em
+}
+code.hljs {
+  padding: 3px 5px
+}
+/*!
+  Theme: GitHub Dark
+  Description: Dark theme as seen on github.com
+  Author: github.com
+  Maintainer: @Hirse
+  Updated: 2021-05-15
+
+  Outdated base version: https://github.com/primer/github-syntax-dark
+  Current colors taken from GitHub's CSS
+*/
+.hljs {
+  color: #c9d1d9;
+  background: #0d1117
+}
+.hljs-doctag,
+.hljs-keyword,
+.hljs-meta .hljs-keyword,
+.hljs-template-tag,
+.hljs-template-variable,
+.hljs-type,
+.hljs-variable.language_ {
+  /* prettylights-syntax-keyword */
+  color: #ff7b72
+}
+.hljs-title,
+.hljs-title.class_,
+.hljs-title.class_.inherited__,
+.hljs-title.function_ {
+  /* prettylights-syntax-entity */
+  color: #d2a8ff
+}
+.hljs-attr,
+.hljs-attribute,
+.hljs-literal,
+.hljs-meta,
+.hljs-number,
+.hljs-operator,
+.hljs-variable,
+.hljs-selector-attr,
+.hljs-selector-class,
+.hljs-selector-id {
+  /* prettylights-syntax-constant */
+  color: #79c0ff
+}
+.hljs-regexp,
+.hljs-string,
+.hljs-meta .hljs-string {
+  /* prettylights-syntax-string */
+  color: #a5d6ff
+}
+.hljs-built_in,
+.hljs-symbol {
+  /* prettylights-syntax-variable */
+  color: #ffa657
+}
+.hljs-comment,
+.hljs-code,
+.hljs-formula {
+  /* prettylights-syntax-comment */
+  color: #8b949e
+}
+.hljs-name,
+.hljs-quote,
+.hljs-selector-tag,
+.hljs-selector-pseudo {
+  /* prettylights-syntax-entity-tag */
+  color: #7ee787
+}
+.hljs-subst {
+  /* prettylights-syntax-storage-modifier-import */
+  color: #c9d1d9
+}
+.hljs-section {
+  /* prettylights-syntax-markup-heading */
+  color: #1f6feb;
+  font-weight: bold
+}
+.hljs-bullet {
+  /* prettylights-syntax-markup-list */
+  color: #f2cc60
+}
+.hljs-emphasis {
+  /* prettylights-syntax-markup-italic */
+  color: #c9d1d9;
+  font-style: italic
+}
+.hljs-strong {
+  /* prettylights-syntax-markup-bold */
+  color: #c9d1d9;
+  font-weight: bold
+}
+.hljs-addition {
+  /* prettylights-syntax-markup-inserted */
+  color: #aff5b4;
+  background-color: #033a16
+}
+.hljs-deletion {
+  /* prettylights-syntax-markup-deleted */
+  color: #ffdcd7;
+  background-color: #67060c
+}
+.hljs-char.escape_,
+.hljs-link,
+.hljs-params,
+.hljs-property,
+.hljs-punctuation,
+.hljs-tag {
+  /* purposely ignored */
+  
+}</style>
+</head>
+<body class="gs-guide-body">
+<h1 class="gs-md-h1">Introduction</h1>
+<p class="gs-md-p">There is currently no dedicated campaign editor for Supreme Commander, but every mission is written in Lua and straightforward to edit. You do not need extensive coding experience — most of the logic you will need already exists in the official campaign missions and can be adapted for your own use.</p>
+<p class="gs-md-p">This guide walks through the full process of creating a mission, using <a class="gs-md-link" href="https://mega.co.nz/#!RpZ3GZZa!zBAJfoJ-29PDA3lewcJYMBVbyLLDoK609ueeMe80N00" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','https://mega.co.nz/#!RpZ3GZZa!zBAJfoJ-29PDA3lewcJYMBVbyLLDoK609ueeMe80N00')}else{window.open('https://mega.co.nz/#!RpZ3GZZa!zBAJfoJ-29PDA3lewcJYMBVbyLLDoK609ueeMe80N00','_blank')}">Prothyon - 16</a> as a reference example throughout.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Required Tools</h2>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><a class="gs-md-link" href="/Development/Mapping/GPG-Map-Editor" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','/Development/Mapping/GPG-Map-Editor')}else{window.open('/Development/Mapping/GPG-Map-Editor','_blank')}">GPG Map Editor</a> — for creating the map, placing units, and setting markers</li>
+<li class="gs-md-li">A syntax-highlighting text editor, such as <a class="gs-md-link" href="https://code.visualstudio.com/" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','https://code.visualstudio.com/')}else{window.open('https://code.visualstudio.com/','_blank')}">Visual Studio Code</a></li>
+</ul>
+<blockquote class="gs-md-blockquote"><strong class="gs-md-strong">Note:</strong> There is the Ozonex Map Editor. This Editor is suprior fpr skirmish maps. For campaign missions however the GPG Editor is superior. The Ozonex Editor lacks a lot of functionalities and is simply not made for it. Issues you will have when using not the GPG Editor:</blockquote>
+<p class="gs-md-p">— Units and groups are split into separate tabs, making navigation confusing with no clear overview of which group is being edited, where it is located, and which units belong to it</p>
+<p class="gs-md-p">— When copy-pasting units, the unit is placed at the position of the copied unit instead of at the cursor position</p>
+<p class="gs-md-p">— Buildings do not show their footprint on the build grid unless selected, making proper placement difficult</p>
+<p class="gs-md-p">— No way to move units from one group to another</p>
+<p class="gs-md-p">— Markers and chains have the same navigation issues as units/groups, are split across views, and cannot be easily renamed</p>
+<p class="gs-md-p">— To identify which chain is which, you have to click into each one individually, step out, and then select the next one</p>
+<p class="gs-md-p">— Overall UI and UX is not suited for mission making in its current state; the GPG editor should remain the recommended tool in the mission scripting guide</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Reference Material</h2>
+<p class="gs-md-p">When you need to find the right function or understand how something works, the best approach is to look directly at an existing campaign mission. Forged Alliance missions are recommended over the base game — the code is cleaner, easier to read, and the AI is significantly improved.</p>
+<p class="gs-md-p">You can open original maps in the Map Editor using <a class="gs-md-link" href="https://mega.nz/#!V4BmhZzB!BT61LjJsjkcW_vIiwjykfUK5bOSGYuTGAVc7DsdJ1As" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','https://mega.nz/#!V4BmhZzB!BT61LjJsjkcW_vIiwjykfUK5bOSGYuTGAVc7DsdJ1As')}else{window.open('https://mega.nz/#!V4BmhZzB!BT61LjJsjkcW_vIiwjykfUK5bOSGYuTGAVc7DsdJ1As','_blank')}">this download</a>. Custom map scripts are also worth looking at, as they sometimes contain useful code not present in the originals.</p>
+<p class="gs-md-p">All mission functions are defined in Lua files inside your FA installation. The <code class="gs-md-code-inline">.scd</code> files are simply renamed zip archives and can be opened accordingly:</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-p">Supreme Commander - Forged Alliance<span class="hljs-string">\gamedata\lua.scd</span>
+Supreme Commander - Forged Alliance<span class="hljs-string">\gamedata\mohodata.scd</span></code></pre>
+<h3 class="gs-md-h3">Original FA Campaign Missions</h3>
+<div class="gs-md-table-wrap"><table class="gs-md-table"><thead class="gs-md-thead"><tr class="gs-md-tr"><th class="gs-md-th">Campaign</th><th class="gs-md-th">Folder</th><th class="gs-md-th">Mission name</th></tr></thead><tbody><tr class="gs-md-tr"><td class="gs-md-td">FA</td><td class="gs-md-td">X1CA_001</td><td class="gs-md-td">Black Day</td></tr><tr class="gs-md-tr"><td class="gs-md-td">FA</td><td class="gs-md-td">X1CA_002</td><td class="gs-md-td">Dawn</td></tr><tr class="gs-md-tr"><td class="gs-md-td">FA</td><td class="gs-md-td">X1CA_003</td><td class="gs-md-td">Red Flag</td></tr><tr class="gs-md-tr"><td class="gs-md-td">FA</td><td class="gs-md-td">X1CA_004</td><td class="gs-md-td">Meltdown</td></tr><tr class="gs-md-tr"><td class="gs-md-td">FA</td><td class="gs-md-td">X1CA_005</td><td class="gs-md-td">Mind Games</td></tr><tr class="gs-md-tr"><td class="gs-md-td">FA</td><td class="gs-md-td">X1CA_006</td><td class="gs-md-td">Overlord</td></tr><tr class="gs-md-tr"><td class="gs-md-td">Aeon</td><td class="gs-md-td">SCCA_A01</td><td class="gs-md-td">Jous</td></tr><tr class="gs-md-tr"><td class="gs-md-td">Aeon</td><td class="gs-md-td">SCCA_A02</td><td class="gs-md-td">Machine Purge</td></tr><tr class="gs-md-tr"><td class="gs-md-td">Aeon</td><td class="gs-md-td">SCCA_A03</td><td class="gs-md-td">High Tide</td></tr><tr class="gs-md-tr"><td class="gs-md-td">Aeon</td><td class="gs-md-td">SCCA_A04</td><td class="gs-md-td">Operation Entity</td></tr><tr class="gs-md-tr"><td class="gs-md-td">Aeon</td><td class="gs-md-td">SCCA_A05</td><td class="gs-md-td">Shining Star</td></tr><tr class="gs-md-tr"><td class="gs-md-td">Aeon</td><td class="gs-md-td">SCCA_A06</td><td class="gs-md-td">Beginnings</td></tr><tr class="gs-md-tr"><td class="gs-md-td">UEF</td><td class="gs-md-td">SCCA_E01</td><td class="gs-md-td">Black Earth</td></tr><tr class="gs-md-tr"><td class="gs-md-td">UEF</td><td class="gs-md-td">SCCA_E02</td><td class="gs-md-td">Snow Blind</td></tr><tr class="gs-md-tr"><td class="gs-md-td">UEF</td><td class="gs-md-td">SCCA_E03</td><td class="gs-md-td">Metal Shark</td></tr><tr class="gs-md-tr"><td class="gs-md-td">UEF</td><td class="gs-md-td">SCCA_E04</td><td class="gs-md-td">Vacinne</td></tr><tr class="gs-md-tr"><td class="gs-md-td">UEF</td><td class="gs-md-td">SCCA_E05</td><td class="gs-md-td">Forge</td></tr><tr class="gs-md-tr"><td class="gs-md-td">UEF</td><td class="gs-md-td">SCCA_E06</td><td class="gs-md-td">Stone Wall</td></tr><tr class="gs-md-tr"><td class="gs-md-td">Cybran</td><td class="gs-md-td">SCCA_R01</td><td class="gs-md-td">Liberation</td></tr><tr class="gs-md-tr"><td class="gs-md-td">Cybran</td><td class="gs-md-td">SCCA_R02</td><td class="gs-md-td">Artifact</td></tr><tr class="gs-md-tr"><td class="gs-md-td">Cybran</td><td class="gs-md-td">SCCA_R03</td><td class="gs-md-td">Defrag</td></tr><tr class="gs-md-tr"><td class="gs-md-td">Cybran</td><td class="gs-md-td">SCCA_R04</td><td class="gs-md-td">Mainframe Tango</td></tr><tr class="gs-md-tr"><td class="gs-md-td">Cybran</td><td class="gs-md-td">SCCA_R05</td><td class="gs-md-td">Unlock</td></tr><tr class="gs-md-tr"><td class="gs-md-td">Cybran</td><td class="gs-md-td">SCCA_R06</td><td class="gs-md-td">Freedom</td></tr></tbody></table></div>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">File Structure</h2>
+<p class="gs-md-p">Each mission is a map with additional Lua files for AI and scripting. All files must be named identically to the folder they are in. The folder name follows the pattern <code class="gs-md-code-inline">MissionName.vXXXX</code> — versioning is handled automatically by the server, so you do not need to manage it manually.</p>
+<p class="gs-md-p">Using Prothyon - 16 as an example, the folder <code class="gs-md-code-inline">Prothyon16</code> contains:</p>
+<div class="gs-md-table-wrap"><table class="gs-md-table"><thead class="gs-md-thead"><tr class="gs-md-tr"><th class="gs-md-th">File</th><th class="gs-md-th">Purpose</th></tr></thead><tbody><tr class="gs-md-tr"><td class="gs-md-td">Prothyon16.scmap</td><td class="gs-md-td">The map file (missing here — the map Shards was used instead)</td></tr><tr class="gs-md-tr"><td class="gs-md-td">Prothyon16_m1uefai.lua</td><td class="gs-md-td">UEF AI behaviour for the first objective</td></tr><tr class="gs-md-tr"><td class="gs-md-td">Prothyon16_m2uefai.lua</td><td class="gs-md-td">UEF AI behaviour for the second objective</td></tr><tr class="gs-md-tr"><td class="gs-md-td">Prothyon16_CustomFunctions.lua</td><td class="gs-md-td">Custom functions not yet part of the coop mod or FAF patch</td></tr><tr class="gs-md-tr"><td class="gs-md-td">Prothyon16_save.lua</td><td class="gs-md-td">Army and marker data exported from the Map Editor</td></tr><tr class="gs-md-tr"><td class="gs-md-td">Prothyon16_scenario.lua</td><td class="gs-md-td">Basic metadata: file paths, mission name, army list</td></tr><tr class="gs-md-tr"><td class="gs-md-td">Prothyon16_script.lua</td><td class="gs-md-td">Main script — controls everything that happens in the mission</td></tr><tr class="gs-md-tr"><td class="gs-md-td">Prothyon16_strings.lua</td><td class="gs-md-td">Voice overs and taunts</td></tr></tbody></table></div>
+<p class="gs-md-p">Map Editor sees only maps located in <strong class="gs-md-strong">maps</strong> folder where Supreme Commander is installed. Usually:</p>
+<p class="gs-md-p"><code class="gs-md-code-inline">C:\Users\{UserName}\Documents\My Games\Gas Powered Games\Supreme Commander Forged Alliance\mapss</code></p>
+<p class="gs-md-p">All functions used in missions are defined in lua files that are in your FA installation. You can study then to find out more option you can use in your missions. They are commented and usually easy to understand. &quot;.scd&quot; files are just renamed zip.</p>
+<p class="gs-md-p"><code class="gs-md-code-inline">Supreme Commander - Forged Alliance\gamedata\lua.scd</code> <code class="gs-md-code-inline">Supreme Commander - Forged Alliance\gamedata\mohodata.scd</code></p>
+<h3 class="gs-md-h3">How it works</h3>
+<p class="gs-md-p">Each mission is basically a map with extra files for AI and extended script file. In our example we can see several files. Always name these files same as the name of the folder they're in.</p>
+<p class="gs-md-p">Folder is called <strong class="gs-md-strong">Prothyon16</strong> (followed by version, for example Prothyon16.v0004. Versioning is done automatically on the server so you don't need to care about it) and these are the files in it:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">Prothyon16.scmap</strong> - This file is missing since map Shards was used instead.</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Prothyon16_m1uefai.lua</strong> - File controling UEF AI from first objective.</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Prothyon16_m2uefai.lua</strong> - File controling UEF AI from second objective.</li>
+</ul>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Other AI files...</li>
+</ul>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">Prothyon16_CustomFunctions.lua</strong> - You won't find this file in other missions since it contains functions I wrote, that are not part of coop mod or FAF patch. Usually things for AI that are under testing or not fully finished. Once done they are added into either FAF patch or coop mod so everyone can use them easily.</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Prothyon16_save.lua</strong> - Armies and markers are saved here.</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Prothyon16_scenario.lua</strong> - Basic information are stored here. Path to other files, mission name, armies, etc...</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Prothyon16_script.lua</strong> - Main file that is in control of everything.</li>
+<li class="gs-md-li"><strong class="gs-md-strong">Prothyon16_strings.lua</strong> - Voice overs and taunts.</li>
+</ul>
+<h3 class="gs-md-h3">How to test missions</h3>
+<p class="gs-md-p">You can test your mission offline, which allows restarting and even saving, so its usually faster. In order to test your mission start the FAF version of FA from</p>
+<p class="gs-md-p"><code class="gs-md-code-inline">C:\ProgramData\FAForever\bin\</code></p>
+<p class="gs-md-p">You can create a shortcut on your desktop of that executable, go into its properties (right click) and change the target to include a <a class="gs-md-link" href="/Development/Game-Development/Command-Line-Switches" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','/Development/Game-Development/Command-Line-Switches')}else{window.open('/Development/Game-Development/Command-Line-Switches','_blank')}">command line switch</a>: <code class="gs-md-code-inline">ForgedAlliance.exe /init init_coop.lua</code></p>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Make sure you have the Coop patch downloaded if it's different from FAF patch - to do this simply host a coop game.</li>
+<li class="gs-md-li">You don't need to restart FA each time you modify a script. You can just restart the map inside FA.</li>
+<li class="gs-md-li">Run FA in windowed mode and use the game log for debug. The default hotkey for showing the log window is: &lt;kbd&gt;F9&lt;/kbd&gt; (in some cases, just &lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;F9&lt;/kbd&gt;). It can be opened during the map loading screen. If you make a mistake in any of the files, the log will show you what you did wrong, giving the file and line where the error is.</li>
+</ul>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Scenario</h2>
+<p class="gs-md-p">Game uses this file to get basic information about the map. Name, path to other files, armies, etc. It is created with map, once you save your map. You can edit these information.</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">name</strong> - Name of your map that will be displayed in game lobby.</li>
+<li class="gs-md-li"><strong class="gs-md-strong">description</strong> - Description of your map that will be displayed in game lobby.</li>
+<li class="gs-md-li"><strong class="gs-md-strong">type</strong> - Change this value to <strong class="gs-md-strong">campaign_coop</strong>.</li>
+<li class="gs-md-li"><strong class="gs-md-strong">preview</strong> - Keep this empty to have working map preview in FAF lobby.</li>
+<li class="gs-md-li"><strong class="gs-md-strong">size</strong> - Size of the map, do not change it.</li>
+<li class="gs-md-li"><strong class="gs-md-strong">map</strong> - Path to map file.</li>
+<li class="gs-md-li"><strong class="gs-md-strong">save</strong> - Path to save file.</li>
+<li class="gs-md-li"><strong class="gs-md-strong">script</strong> - Path to script file.</li>
+<li class="gs-md-li"><strong class="gs-md-strong">map_version</strong> - Version of the mission, set this to 1, it is used by the server when updating the missions in coop tab.</li>
+<li class="gs-md-li"><strong class="gs-md-strong">norushradius</strong> - Set this to 0, it is used for skirmish maps, but the Map Editor needs this value else it will crash during loading</li>
+</ul>
+<p class="gs-md-p">All armies have to be listed here. This part is created once <a class="gs-md-link" href="/Development/Mapping/GPG-Map-Editor#create-armies" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','/Development/Mapping/GPG-Map-Editor#create-armies')}else{window.open('/Development/Mapping/GPG-Map-Editor#create-armies','_blank')}">Games configuration</a> is set in Map Editor. Example:</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">Configurations = {`
+       [<span class="hljs-string">&#x27;standard&#x27;</span>] = {`
+           teams = {`
+               { name = <span class="hljs-string">&#x27;FFA&#x27;</span>, armies = {<span class="hljs-string">&#x27;Player1&#x27;</span>,<span class="hljs-string">&#x27;UEF&#x27;</span>,<span class="hljs-string">&#x27;UEFAlly&#x27;</span>,<span class="hljs-string">&#x27;Objective&#x27;</span>,<span class="hljs-string">&#x27;Seraphim&#x27;</span>,<span class="hljs-string">&#x27;Player2&#x27;</span>,<span class="hljs-string">&#x27;Player3&#x27;</span>,<span class="hljs-string">&#x27;Player4&#x27;</span>,} },`
+           },`
+           customprops = {`
+           },`
+           factions = { {<span class="hljs-string">&#x27;uef&#x27;</span>}, {<span class="hljs-string">&#x27;uef&#x27;</span>}, {<span class="hljs-string">&#x27;uef&#x27;</span>}, {<span class="hljs-string">&#x27;uef&#x27;</span>} },`
+       },`
+   }}`</code></pre>
+<p class="gs-md-p">One coop addition that you find here is the table with available factions per spot, this restricts the lobby and offers the player to pick only from the factions you specify here. There are 4 tables with <strong class="gs-md-strong">'uef</strong>' as Prothyon mission is for 4 players and it's UEF only.</p>
+<h2 class="gs-md-h2">Save</h2>
+<p class="gs-md-p">This file contains all data about armies and markers that was created in the <a class="gs-md-link" href="/Development/Mapping/GPG-Map-Editor" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','/Development/Mapping/GPG-Map-Editor')}else{window.open('/Development/Mapping/GPG-Map-Editor','_blank')}">Map Editor</a>. <img class="gs-md-img" src="https://raw.githubusercontent.com/SeraphimNoob01/ForgeMapToolkit-Assets/main/guides/assets//images/mapping/armies.png" alt="armies.png" style="max-width:100%">{.align-right}</p>
+<h3 class="gs-md-h3">Alliances</h3>
+<p class="gs-md-p">Alliances among armies can be changed in Armies tab by clicking on the army you want to edit. They need to be set for every army. By default all alliances are set to <strong class="gs-md-strong">Neutral</strong>.</p>
+<h3 class="gs-md-h3">AI Faction</h3>
+<p class="gs-md-p">You also need to set AI faction here else AI won't do anything in it's base. Since <a class="gs-md-link" href="/Development/Mapping/GPG-Map-Editor" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','/Development/Mapping/GPG-Map-Editor')}else{window.open('/Development/Mapping/GPG-Map-Editor','_blank')}">Map Editor</a> is from vanilla times it supports only original factions. If your AI is Seraphim, you will have to edit <strong class="gs-md-strong">save.lua</strong> file, open it and find Seraphim army and change the value.</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">faction = <span class="hljs-number">3</span>,</code></pre>
+<p class="gs-md-p"><strong class="gs-md-strong">If the faction isn't set correctly, the AI won't build any units!!</strong></p>
+<h3 class="gs-md-h3">AI Plan</h3>
+<p class="gs-md-p">The last thing that needs to be changed is the AI Plan. Since we script our AI using functions from Forged Alliance we need to set it to no plan. We can't do this directly in <a class="gs-md-link" href="/GPG-Map-Editor" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','/GPG-Map-Editor')}else{window.open('/GPG-Map-Editor','_blank')}">Map Editor</a> so we need to edit our <strong class="gs-md-strong">save.lua</strong> file again. Do this for every army you have.</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">plans = <span class="hljs-string">&#x27;/lua/ai/opai/defaultblankplanlist.lua&#x27;</span>,</code></pre>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="guide-format" content="forge-map-toolkit-v1">
+<title>Terrain Masks — Beginner's Guide</title>
+  <link rel="stylesheet" href="https://seraphimnoob01.github.io/ForgeMapToolkit-Assets/guides/assets/guide-standalone.css">
+</head>
+<body class="gs-guide-body">
+<h1 class="gs-md-h1">Terrain Masks — Beginner's Guide</h1>
+<p class="gs-md-p">This page explains what terrain masks are and why you need them, before you work through the full technical tutorial.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">What is a mask?</h2>
+<p class="gs-md-p">A mask is a greyscale image. In FAF, masks tell the engine <strong class="gs-md-strong">where to show each texture</strong>. White pixels = show texture here, black pixels = don't show it. Values in between = partially show it.</p>
+<p class="gs-md-p">You can have up to <strong class="gs-md-strong">eight masks</strong> per map, one per stratum layer.</p>
+<p class="gs-md-p">Without masks, textures cover the entire map uniformly. With masks, you can put rocky textures on cliffs, sandy textures in low areas, and so on — automatically, based on the actual shape of your terrain.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Why generate masks in Gaea instead of painting them by hand?</h2>
+<p class="gs-md-p">You can hand-paint masks in the FAF editor. For small maps or simple layouts this is fine. But:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Hand-painted masks become tedious on large maps</li>
+<li class="gs-md-li">They don't automatically respond to terrain shape</li>
+<li class="gs-md-li">Getting smooth gradients on cliffs and slopes is difficult by hand</li>
+</ul>
+<p class="gs-md-p">Gaea generates masks <strong class="gs-md-strong">procedurally</strong> — using algorithms that look at the terrain shape and automatically identify slopes, heights, valleys, ridges, and more. The result is masks that perfectly follow the terrain with far less manual work.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Key concepts</h2>
+<h3 class="gs-md-h3">The greyscale rule</h3>
+<p class="gs-md-p">FAF only uses greyscale values <strong class="gs-md-strong">128–255</strong> when placing albedo textures. Anything below 128 is ignored entirely — a pixel at value 64 shows no texture, even though it looks grey. This means your mask output from Gaea (which uses the full 0–255 range) must be remapped before import. The full tutorial explains exactly how to do this.</p>
+<h3 class="gs-md-h3">File format</h3>
+<p class="gs-md-p">Masks must be saved as <strong class="gs-md-strong">8-bit, 1-channel, non-interleaved <code class="gs-md-code-inline">.raw</code> files</strong> at IBM-PC byte order. These are exact requirements — 16-bit depth or interleaved storage produces a distinctive grid artefact pattern when imported. Your image editor handles the conversion; the full tutorial walks through exactly which settings to use.</p>
+<h3 class="gs-md-h3">Mask resolution</h3>
+<p class="gs-md-p">Mask resolution is slightly different from heightmap resolution. A 10 km map uses a 513×513 px heightmap but <strong class="gs-md-strong">512×512 px</strong> masks. Getting this wrong is the most common source of import problems.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">What does the workflow look like?</h2>
+<p class="gs-md-p">In short:</p>
+<ol class="gs-md-ol">
+<li class="gs-md-li">Load your heightmap into Gaea</li>
+<li class="gs-md-li">Use data nodes (<code class="gs-md-code-inline">Slope</code>, <code class="gs-md-code-inline">Height</code>, etc.) to select terrain features</li>
+<li class="gs-md-li">Export the selections as <code class="gs-md-code-inline">.png8</code> files</li>
+<li class="gs-md-li">Remap the greyscale values in an image editor</li>
+<li class="gs-md-li">Save as <code class="gs-md-code-inline">.raw</code></li>
+<li class="gs-md-li">Import into the FAF editor</li>
+</ol>
+<p class="gs-md-p">It takes some practice, but once set up it is much faster than hand-painting — and produces far more detailed, terrain-aware results.</p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">What's next?</h2>
+<p class="gs-md-p">Once you understand what masks are and why they work this way, work through the full tutorial:</p>
+<p class="gs-md-p">→ <strong class="gs-md-strong"><a class="gs-md-link" href="gaea-masks.md" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','gaea-masks.md')}else{window.open('gaea-masks.md','_blank')}">Full masks tutorial</a></strong></p>
+<p class="gs-md-p">If you haven't yet read the basics tutorial, it may help to start there first:</p>
+<p class="gs-md-p">→ <strong class="gs-md-strong"><a class="gs-md-link" href="gaea-basics.md" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','gaea-basics.md')}else{window.open('gaea-basics.md','_blank')}">Gaea Basics</a></strong></p>
+<hr class="gs-md-hr" />
+<h2 class="gs-md-h2">Getting help</h2>
+<p class="gs-md-p">Ask in <strong class="gs-md-strong">#mapping-general</strong> on the <a class="gs-md-link" href="https://discord.gg/6F54xXrEkb" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','https://discord.gg/6F54xXrEkb')}else{window.open('https://discord.gg/6F54xXrEkb','_blank')}">FAF Discord</a>.</p>
+</body>
+</html>

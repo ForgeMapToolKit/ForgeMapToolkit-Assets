@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="guide-format" content="forge-map-toolkit-v1">
+<title>Voice Overs</title>
+<link rel="icon" href="https://seraphimnoob01.github.io/ForgeMapToolkit-Assets/img/favicon.ico">
+<link rel="stylesheet" href="https://seraphimnoob01.github.io/ForgeMapToolkit-Assets/guides/assets/guide-standalone.css">
+<style>pre code.hljs {
+  display: block;
+  overflow-x: auto;
+  padding: 1em
+}
+code.hljs {
+  padding: 3px 5px
+}
+/*!
+  Theme: GitHub Dark
+  Description: Dark theme as seen on github.com
+  Author: github.com
+  Maintainer: @Hirse
+  Updated: 2021-05-15
+
+  Outdated base version: https://github.com/primer/github-syntax-dark
+  Current colors taken from GitHub's CSS
+*/
+.hljs {
+  color: #c9d1d9;
+  background: #0d1117
+}
+.hljs-doctag,
+.hljs-keyword,
+.hljs-meta .hljs-keyword,
+.hljs-template-tag,
+.hljs-template-variable,
+.hljs-type,
+.hljs-variable.language_ {
+  /* prettylights-syntax-keyword */
+  color: #ff7b72
+}
+.hljs-title,
+.hljs-title.class_,
+.hljs-title.class_.inherited__,
+.hljs-title.function_ {
+  /* prettylights-syntax-entity */
+  color: #d2a8ff
+}
+.hljs-attr,
+.hljs-attribute,
+.hljs-literal,
+.hljs-meta,
+.hljs-number,
+.hljs-operator,
+.hljs-variable,
+.hljs-selector-attr,
+.hljs-selector-class,
+.hljs-selector-id {
+  /* prettylights-syntax-constant */
+  color: #79c0ff
+}
+.hljs-regexp,
+.hljs-string,
+.hljs-meta .hljs-string {
+  /* prettylights-syntax-string */
+  color: #a5d6ff
+}
+.hljs-built_in,
+.hljs-symbol {
+  /* prettylights-syntax-variable */
+  color: #ffa657
+}
+.hljs-comment,
+.hljs-code,
+.hljs-formula {
+  /* prettylights-syntax-comment */
+  color: #8b949e
+}
+.hljs-name,
+.hljs-quote,
+.hljs-selector-tag,
+.hljs-selector-pseudo {
+  /* prettylights-syntax-entity-tag */
+  color: #7ee787
+}
+.hljs-subst {
+  /* prettylights-syntax-storage-modifier-import */
+  color: #c9d1d9
+}
+.hljs-section {
+  /* prettylights-syntax-markup-heading */
+  color: #1f6feb;
+  font-weight: bold
+}
+.hljs-bullet {
+  /* prettylights-syntax-markup-list */
+  color: #f2cc60
+}
+.hljs-emphasis {
+  /* prettylights-syntax-markup-italic */
+  color: #c9d1d9;
+  font-style: italic
+}
+.hljs-strong {
+  /* prettylights-syntax-markup-bold */
+  color: #c9d1d9;
+  font-weight: bold
+}
+.hljs-addition {
+  /* prettylights-syntax-markup-inserted */
+  color: #aff5b4;
+  background-color: #033a16
+}
+.hljs-deletion {
+  /* prettylights-syntax-markup-deleted */
+  color: #ffdcd7;
+  background-color: #67060c
+}
+.hljs-char.escape_,
+.hljs-link,
+.hljs-params,
+.hljs-property,
+.hljs-punctuation,
+.hljs-tag {
+  /* purposely ignored */
+  
+}</style>
+</head>
+<body class="gs-guide-body">
+<h1 class="gs-md-h1">Voice Overs</h1>
+<p class="gs-md-p"><img class="gs-md-img" src="https://raw.githubusercontent.com/SeraphimNoob01/ForgeMapToolkit-Assets/main/guides/assets/campaign/voice_overs/vo_example.png" alt="||right" style="max-width:100%"></p>
+<p class="gs-md-p">Voice overs are a table of several variables. They could be defined it script file but to keep better track on them, they have their own file called <strong class="gs-md-strong">_string.lua</strong> and are imported into script. In our example it is.</p>
+<p class="gs-md-p"><code class="gs-md-code-inline">Prothyon16_DEMO_strings.lua</code></p>
+<p class="gs-md-p">Right now there in no other way where to have videos and sound files than in Forged Alliance installation folder:</p>
+<p class="gs-md-p"><code class="gs-md-code-inline">Supreme Commander - Forged Alliance\movies</code></p>
+<p class="gs-md-p"><code class="gs-md-code-inline">Supreme Commander - Forged Alliance\sounds\Voice\us</code></p>
+<h2 class="gs-md-h2">Format</h2>
+<p class="gs-md-p">One VO can contain more than one videos, they will be played one after another. The format is:</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">VOname = {
+  {text = `*`,`` ``vid`` ``=`*`, bank = `*`,`` ``cue`` ``=`*`, faction = <span class="hljs-string">&#x27;&#x27;</span>},
+  {text = `*`,`` ``vid`` ``=`*`, bank = `*`,`` ``cue`` ``=`*`, faction = <span class="hljs-string">&#x27;&#x27;</span>},
+  {text = `*`,`` ``vid`` ``=`*`, bank = `*`,`` ``cue`` ``=`*`, faction = <span class="hljs-string">&#x27;&#x27;</span>},
+}</code></pre>
+<p class="gs-md-p">And in our example:</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua"><span class="hljs-comment">-- Third objective intro 1 / Actor: Gyle / Update 22/05/2015 / VO Ready</span>
+airbase1 = {
+  {text = <span class="hljs-string">&#x27;[Gyle]: The island is now secure.&#x27;</span>, vid = <span class="hljs-string">&#x27;Pro_16_airbase1.sfd&#x27;</span>, bank = <span class="hljs-string">&#x27;G_VO1&#x27;</span>, cue = <span class="hljs-string">&#x27;21airbase1&#x27;</span>, faction = <span class="hljs-string">&#x27;UEF&#x27;</span>},
+}</code></pre>
+<p class="gs-md-p">– First line is description of our VO.</p>
+<p class="gs-md-p"><strong class="gs-md-strong">airbase1</strong> - is unique name for this VO that will be called in</p>
+<p class="gs-md-p"><strong class="gs-md-strong">script</strong></p>
+<p class="gs-md-p"><strong class="gs-md-strong">text = '\[Gyle\]: The island is now secure.</strong>' - This will be displayed in VO box in game.</p>
+<p class="gs-md-p"><strong class="gs-md-strong">vid = 'Pro<em class="gs-md-em">16</em>airbase1.sfd</strong>' - Name of VO's video file.</p>
+<p class="gs-md-p"><strong class="gs-md-strong">bank = 'G_VO1</strong>' - Name of VO's sound file.</p>
+<p class="gs-md-p"><strong class="gs-md-strong">cue = '21airbase1</strong>' - Specific track inside of the sound file.</p>
+<p class="gs-md-p"><strong class="gs-md-strong">faction = 'UEF</strong>' - Faction displayed with VO. Options are: <strong class="gs-md-strong">UEF, Aeon, Cybran, Seraphim, NONE</strong>.</p>
+<h2 class="gs-md-h2">Usage</h2>
+<p class="gs-md-p">In order to use VO's we created in <strong class="gs-md-strong">string</strong> file, we need to import this file at the beginning of the <strong class="gs-md-strong">script</strong></p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua"><span class="hljs-keyword">local</span> OpStrings = import(<span class="hljs-string">&#x27;/maps/Prothyon16_DEMO/Prothyon16_DEMO_strings.lua&#x27;</span>)</code></pre>
+<p class="gs-md-p">Function with VO is called <strong class="gs-md-strong">Dialogue</strong> and it's defined in <strong class="gs-md-strong">ScenarioFramework.lua</strong> so we need to import this file as well.</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua"><span class="hljs-keyword">local</span> ScenarioFramework = import(<span class="hljs-string">&#x27;/lua/ScenarioFramework.lua&#x27;</span>)</code></pre>
+<ul class="gs-md-ul">
+<li class="gs-md-li">If you want to get more detailed information what excatly this function do, look inside ScenarioFramework</li>
+</ul>
+<p class="gs-md-p">Now we have everything ready to use VOs in our code. The format for is following:</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">ScenarioFramework.Dialogue(OpStrings.VOname, callback, critical)</code></pre>
+<ul class="gs-md-ul">
+<li class="gs-md-li"><strong class="gs-md-strong">ScenarioFramework.Dialogue</strong> - Calls for Dialogue function in ScenarioFramework that we imported at the beginning</li>
+<li class="gs-md-li"><strong class="gs-md-strong">OpStrings.VOname</strong> - calls for our specific VO we created in <strong class="gs-md-strong">string.lua</strong> file.</li>
+<li class="gs-md-li"><strong class="gs-md-strong">callback</strong> - Callback function that this VO will start. If there is no, then type <strong class="gs-md-strong">nil</strong></li>
+<li class="gs-md-li"><strong class="gs-md-strong">critical</strong> - <strong class="gs-md-strong">true</strong> or <strong class="gs-md-strong">false</strong> / nothing. If set to true, this will make sure this VO will be always played. WIll not be blocked by some other VO.</li>
+</ul>
+<p class="gs-md-p">	- Story VO's are usually set to true, while taunts are not that important.</p>
+<p class="gs-md-p">Example without and with callback fucntion:</p>
+<pre class="gs-md-pre"><code class="gs-md-code hljs language-lua">ScenarioFramework.Dialogue(OpStrings.intro1, <span class="hljs-literal">nil</span>, <span class="hljs-literal">true</span>)
+ScenarioFramework.Dialogue(OpStrings.airbase1, IntroMission3)</code></pre>
+<h2 class="gs-md-h2">Video</h2>
+<p class="gs-md-p">Adding videos to supcom can be very troublesome if you don't know how, and don't have the right tools. Luckily, this wiki explains it all for you!</p>
+<p class="gs-md-p">Required Tools:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li">SFDmux - this is a hard to find software which you need to create .sfd files from m1v files.</li>
+<li class="gs-md-li">TMPGEnc - you can use this to convert .wav files to .m1v files, for SFDmux to use.</li>
+<li class="gs-md-li">(Optional) Video editing software - so you can create and convert the videos to the right format.</li>
+</ul>
+<p class="gs-md-p">The required tools are very difficult to find, so both of them are available for download <a class="gs-md-link" href="https://mega.nz/#!9kAFSbyQ!Sz6Q8ZB5Ekg-jxLXQLlfFnusrp_24eoNiF6inr4B54g" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','https://mega.nz/#!9kAFSbyQ!Sz6Q8ZB5Ekg-jxLXQLlfFnusrp_24eoNiF6inr4B54g')}else{window.open('https://mega.nz/#!9kAFSbyQ!Sz6Q8ZB5Ekg-jxLXQLlfFnusrp_24eoNiF6inr4B54g','_blank')}">here</a>.</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li">First open TMPGEnc and select the path to your video file.</li>
+<li class="gs-md-li">You can mess around with the settings, or you can load settings included in the download; for this example, <strong class="gs-md-strong">Example_VOs.mcf</strong> was used.</li>
+<li class="gs-md-li">Once you are happy with how it looks, select the checkbox <em class="gs-md-em">Video only</em> under <em class="gs-md-em">Stream Type</em> and press <strong class="gs-md-strong">Start</strong>.</li>
+<li class="gs-md-li">Next put your newly-created .m1v file into the <strong class="gs-md-strong">SFDmux</strong> folder, and rename the file to <strong class="gs-md-strong">video.m1v</strong>.</li>
+<li class="gs-md-li">Run <strong class="gs-md-strong">convert video without audio.bat</strong> to convert the file.</li>
+<li class="gs-md-li">You can edit the .bat file with notepad to convert a file under a different name, or do many at once; see <strong class="gs-md-strong">Example batch file.bat</strong> for the settings that were used for the mission.</li>
+<li class="gs-md-li">Rename your .sfd file so it matches what you have specified in your mission script and then place it into your game directory:</li>
+</ul>
+<p class="gs-md-p"><code class="gs-md-code-inline">Supreme Commander - Forged Alliance\movies</code></p>
+<h2 class="gs-md-h2">Audio</h2>
+<p class="gs-md-p"><img class="gs-md-img" src="https://raw.githubusercontent.com/SeraphimNoob01/ForgeMapToolkit-Assets/main/guides/assets/campaign/voice_overs/xact.png" alt="||50||right" style="max-width:100%"></p>
+<p class="gs-md-p">To add audio to your mission, the audio files first need to be prepared - supcom only accepts audio as <em class="gs-md-em">wavebank (.xwb)</em> and <em class="gs-md-em">soundbank (.xsb)</em> formats, both of which are needed to work.</p>
+<p class="gs-md-p">Some useful words you should know about:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li">A <strong class="gs-md-strong"><em class="gs-md-em">wave</em></strong> is the term used for .wav sound files in XACT.</li>
+<li class="gs-md-li">A <strong class="gs-md-strong"><em class="gs-md-em">wavebank</em></strong> is a file which contains the actual audio files needed for your project - it can contain many files at once, in any order.</li>
+<li class="gs-md-li">A <strong class="gs-md-strong"><em class="gs-md-em">soundbank</em></strong> file uses the files from the wavebank, and arranges them into sounds.</li>
+<li class="gs-md-li">A <strong class="gs-md-strong"><em class="gs-md-em">cue</em></strong> is inside the soundbank and is what the game uses to call the sounds from the soundbank. A cue can call multiple sounds in different orders in needed.</li>
+</ul>
+<p class="gs-md-p">Here is a list of tools you require to add sounds to your map (or mod):</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li">  Cross Platform Audio Creation Tool <strong class="gs-md-strong"><em class="gs-md-em">version 2.0</em></strong> (XACT) - this is available from microsoft as part of the DirectX SDK <a class="gs-md-link" href="https://www.microsoft.com/en-gb/download/confirmation.aspx?id=13287" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','https://www.microsoft.com/en-gb/download/confirmation.aspx?id=13287')}else{window.open('https://www.microsoft.com/en-gb/download/confirmation.aspx?id=13287','_blank')}">here</a></li>
+<li class="gs-md-li">The sound files you want to put in, formatted as .wav files</li>
+<li class="gs-md-li">(Optional) Some Sound editing software, just to make it easier if some of the sounds are not quite right.</li>
+</ul>
+<p class="gs-md-p">Everything else can be done from inside the tool. If you mess around with it, you should be able to work out how it works in 5 minutes, there is also a pretty good documentation of the tool <a class="gs-md-link" href="https://archive.org/details/dxsdk_aug2007" onclick="if(window.electronAPI){event.preventDefault();window.electronAPI.invoke('open-external','https://archive.org/details/dxsdk_aug2007')}else{window.open('https://archive.org/details/dxsdk_aug2007','_blank')}">here</a>. Once you have made your <em class="gs-md-em">wavebank (.xwb)</em> and <em class="gs-md-em">soundbank (.xsb)</em> files, you need to place them into:s</p>
+<p class="gs-md-p"><code class="gs-md-code-inline">Supreme Commander - Forged Alliance\sounds\Voice\us</code></p>
+<p class="gs-md-p">Note that the sounds will only work if you are running the <strong class="gs-md-strong">us</strong> localization of supcom. For the sounds to work with other languages, you need to put the files into their respective localization folders. </p>
+<h3 class="gs-md-h3">Adding Compression</h3>
+<p class="gs-md-p">You can add compression to your sounds, which makes them take up roughly 4 times less space.</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Right click on the compression presets and select <em class="gs-md-em">New Compression Preset</em>.</li>
+<li class="gs-md-li">There are presets for Windows and Xbox, leave Xbox as is, and select ADPCM for Windows.</li>
+</ul>
+<p class="gs-md-p">	- The default 128 samples per block works fine and results in a 27% compression ratio. 	- Other ratios are untested at time of writing but you can try them out.</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Then select your waves in the wavebank and in the bottom left choose your compression preset from the drop down list.</li>
+<li class="gs-md-li">The table should show the PC format as ADPCM and the PC Ratio as 27% or similar.</li>
+</ul>
+<h3 class="gs-md-h3">Setting the sound categories</h3>
+<p class="gs-md-p">Supcom uses various categories for each sound to work out how loud they should be, and set their volumes correctly in the options menu. So you need to set them in the XACT project beforehand. Known categories are:</p>
+<ul class="gs-md-ul">
+<li class="gs-md-li">Global</li>
+<li class="gs-md-li">World (sharing the SFX slider)</li>
+<li class="gs-md-li">Interface (sharing the SFX slider)</li>
+<li class="gs-md-li">VO</li>
+</ul>
+<p class="gs-md-p"><img class="gs-md-img" src="https://raw.githubusercontent.com/SeraphimNoob01/ForgeMapToolkit-Assets/main/guides/assets/campaign/voice_overs/xact_audio_creation.png" alt="" style="max-width:100%"></p>
+</body>
+</html>
