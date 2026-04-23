@@ -11,13 +11,15 @@ assignees: SeraphimNoob01
 - [ ] New skybox preset
 - [ ] Unit preview image (PNG thumbnail)
 - [ ] Prop preview image (PNG thumbnail)
+- [ ] Nomads unit blueprint
 
 ## Description
 
-<!-- What asset are you requesting? Be specific. -->
+<!-- What asset are you requesting? Be as specific as possible. -->
 
-**For skyboxes:** Describe the visual style, atmosphere, color palette, or reference images.  
-**For unit/prop previews:** Provide the exact unit ID or prop name (e.g. `XNA0001`, `Rock01_prop`).
+**For skyboxes:** Describe the visual style, atmosphere, color palette, or link reference images.  
+**For unit/prop previews:** Provide the exact unit ID or prop name (e.g. `XNA0001`, `Rock01_prop`).  
+**For Nomads blueprints:** Provide the unit ID and confirm it is missing from `nomads/`.
 
 ## Why Is This Needed?
 
@@ -25,4 +27,4 @@ assignees: SeraphimNoob01
 
 ## Additional Notes
 
-<!-- Any references, inspiration images, or other context. -->
+<!-- References, inspiration images, or any other context. -->

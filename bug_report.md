@@ -12,10 +12,8 @@ assignees: SeraphimNoob01
 
 ## Affected Asset
 
-<!-- Which file or folder is affected? e.g. skyboxes/Earth/Clear_Noon/Clear_Noon.scmskybox -->
-
-**Asset path:**
-**Asset type:** [ ] Skybox  [ ] Unit preview  [ ] Prop preview
+**Asset path:** <!-- e.g. skyboxes/Earth/Clear_Noon/Clear_Noon.scmskybox -->  
+**Asset type:** [ ] Skybox &nbsp; [ ] Unit preview &nbsp; [ ] Prop preview &nbsp; [ ] Nomads blueprint
 
 ## Expected Behavior
 
@@ -33,9 +31,11 @@ assignees: SeraphimNoob01
 
 ## Environment
 
-- ForgeMapToolkit version:
-- Operating system:
+- **ForgeMapToolkit version:**
+- **Operating system:**
 
 ## Additional Context
 
 <!-- Screenshots, logs, or anything else that helps. -->
+
+> Note: For bugs in the toolkit application itself (not this assets repo), please open an issue on [ForgeMapToolkit](https://github.com/SeraphimNoob01/ForgeMapToolkit) instead.
