@@ -1,36 +1,264 @@
 {
     "Data": {
-        "Position": { "x": 256.0, "y": -15.0, "z": 256.0 },
+        "_copyright": [
+            "============================================================",
+            " ForgeMapToolkit Assets — Skybox Preset",
+            " Copyright (c) 2026 Seraphim-Noob",
+            "============================================================",
+            "",
+            " LICENSE: Creative Commons Attribution-NonCommercial 4.0",
+            "          International (CC BY-NC 4.0)",
+            "",
+            " You are free to:",
+            "   - Share  — copy and redistribute this file in any medium",
+            "   - Adapt  — remix, transform, and build upon this material",
+            "",
+            " Under the following terms:",
+            "   - NonCommercial — You may not use this material for",
+            "                     commercial purposes.",
+            "   - No additional restrictions — You may not apply legal",
+            "                     terms or technological measures that",
+            "                     legally restrict others from doing",
+            "                     anything the license permits.",
+            "",
+            " This copyright block must remain intact in all copies",
+            " and derivative works.",
+            "",
+            " Full license: https://creativecommons.org/licenses/by-nc/4.0/",
+            " Repository:   https://github.com/SeraphimNoob01/ForgeMapToolkit-Assets",
+            "============================================================"
+        ],
+        "Position": {
+            "x": 256.0,
+            "y": -15.0,
+            "z": 256.0
+        },
         "Scale": 1100.0,
         "SubtractHeight": 1.4,
         "SubdivisionsAxis": 64,
         "SubdivisionsHeight": 64,
         "HorizonHeight": -58.0,
         "ZenithHeight": 260.0,
-        "HorizonColor": { "r": 0.95, "g": 0.6, "b": 0.12, "a": 1.0 },
-        "ZenithColor": { "r": 0.28, "g": 0.06, "b": 0.02, "a": 1.0 },
+        "HorizonColor": {
+            "r": 0.95,
+            "g": 0.6,
+            "b": 0.12,
+            "a": 1.0
+        },
+        "ZenithColor": {
+            "r": 0.28,
+            "g": 0.06,
+            "b": 0.02,
+            "a": 1.0
+        },
         "DecalGlowMultiplier": 1,
         "Albedo": "/textures/environment/Decal_test_Albedo003.dds",
         "Glow": "/textures/environment/Decal_test_Glow003.dds",
         "Planets": [
-            { "Position": { "x": -7400, "y": 1000, "z": 6200 }, "Rotation": 0.0, "Scale": { "x": 40, "y": 40 }, "Uv": { "x": 0.5, "y": 0.0, "z": 0.5, "w": 0.5 } },
-            { "Position": { "x": 9800, "y": 600, "z": -5400 }, "Rotation": 0.0, "Scale": { "x": 25, "y": 25 }, "Uv": { "x": 0.5, "y": 0.0, "z": 0.5, "w": 0.5 } },
-            { "Position": { "x": -3900, "y": 2400, "z": -9100 }, "Rotation": 0.0, "Scale": { "x": 20, "y": 20 }, "Uv": { "x": 0.5, "y": 0.0, "z": 0.5, "w": 0.5 } },
-            { "Position": { "x": 5200, "y": 800, "z": 10800 }, "Rotation": 0.0, "Scale": { "x": 55, "y": 55 }, "Uv": { "x": 0.5, "y": 0.0, "z": 0.5, "w": 0.5 } },
-            { "Position": { "x": -11600, "y": 1500, "z": -2800 }, "Rotation": 0.0, "Scale": { "x": 22, "y": 22 }, "Uv": { "x": 0.5, "y": 0.0, "z": 0.5, "w": 0.5 } },
-            { "Position": { "x": 8300, "y": 2900, "z": 7500 }, "Rotation": 0.0, "Scale": { "x": 30, "y": 30 }, "Uv": { "x": 0.5, "y": 0.0, "z": 0.5, "w": 0.5 } },
-            { "Position": { "x": -6100, "y": 400, "z": -5600 }, "Rotation": 0.0, "Scale": { "x": 20, "y": 20 }, "Uv": { "x": 0.5, "y": 0.0, "z": 0.5, "w": 0.5 } },
-            { "Position": { "x": 4600, "y": 1200, "z": -12400 }, "Rotation": 0.0, "Scale": { "x": 36, "y": 36 }, "Uv": { "x": 0.5, "y": 0.0, "z": 0.5, "w": 0.5 } }
+            {
+                "Position": {
+                    "x": -7400,
+                    "y": 1000,
+                    "z": 6200
+                },
+                "Rotation": 0.0,
+                "Scale": {
+                    "x": 40,
+                    "y": 40
+                },
+                "Uv": {
+                    "x": 0.5,
+                    "y": 0.0,
+                    "z": 0.5,
+                    "w": 0.5
+                }
+            },
+            {
+                "Position": {
+                    "x": 9800,
+                    "y": 600,
+                    "z": -5400
+                },
+                "Rotation": 0.0,
+                "Scale": {
+                    "x": 25,
+                    "y": 25
+                },
+                "Uv": {
+                    "x": 0.5,
+                    "y": 0.0,
+                    "z": 0.5,
+                    "w": 0.5
+                }
+            },
+            {
+                "Position": {
+                    "x": -3900,
+                    "y": 2400,
+                    "z": -9100
+                },
+                "Rotation": 0.0,
+                "Scale": {
+                    "x": 20,
+                    "y": 20
+                },
+                "Uv": {
+                    "x": 0.5,
+                    "y": 0.0,
+                    "z": 0.5,
+                    "w": 0.5
+                }
+            },
+            {
+                "Position": {
+                    "x": 5200,
+                    "y": 800,
+                    "z": 10800
+                },
+                "Rotation": 0.0,
+                "Scale": {
+                    "x": 55,
+                    "y": 55
+                },
+                "Uv": {
+                    "x": 0.5,
+                    "y": 0.0,
+                    "z": 0.5,
+                    "w": 0.5
+                }
+            },
+            {
+                "Position": {
+                    "x": -11600,
+                    "y": 1500,
+                    "z": -2800
+                },
+                "Rotation": 0.0,
+                "Scale": {
+                    "x": 22,
+                    "y": 22
+                },
+                "Uv": {
+                    "x": 0.5,
+                    "y": 0.0,
+                    "z": 0.5,
+                    "w": 0.5
+                }
+            },
+            {
+                "Position": {
+                    "x": 8300,
+                    "y": 2900,
+                    "z": 7500
+                },
+                "Rotation": 0.0,
+                "Scale": {
+                    "x": 30,
+                    "y": 30
+                },
+                "Uv": {
+                    "x": 0.5,
+                    "y": 0.0,
+                    "z": 0.5,
+                    "w": 0.5
+                }
+            },
+            {
+                "Position": {
+                    "x": -6100,
+                    "y": 400,
+                    "z": -5600
+                },
+                "Rotation": 0.0,
+                "Scale": {
+                    "x": 20,
+                    "y": 20
+                },
+                "Uv": {
+                    "x": 0.5,
+                    "y": 0.0,
+                    "z": 0.5,
+                    "w": 0.5
+                }
+            },
+            {
+                "Position": {
+                    "x": 4600,
+                    "y": 1200,
+                    "z": -12400
+                },
+                "Rotation": 0.0,
+                "Scale": {
+                    "x": 36,
+                    "y": 36
+                },
+                "Uv": {
+                    "x": 0.5,
+                    "y": 0.0,
+                    "z": 0.5,
+                    "w": 0.5
+                }
+            }
         ],
-        "MidRgbColor": { "r": 0.35, "g": 0.1, "b": 0.02, "a": 0 },
+        "MidRgbColor": {
+            "r": 0.35,
+            "g": 0.1,
+            "b": 0.02,
+            "a": 0
+        },
         "CirrusMultiplier": 7.0,
-        "CirrusColor": { "r": 0.9, "g": 0.4, "b": 0.05, "a": 1.0 },
+        "CirrusColor": {
+            "r": 0.9,
+            "g": 0.4,
+            "b": 0.05,
+            "a": 1.0
+        },
         "CirrusTexture": "/textures/environment/cirrus001_512.dds",
         "CirrusLayers": [
-            { "frequency": { "x": 0.00025, "y": 0.00025 }, "Speed": 0.13, "Direction": { "x": -0.5, "y": 0.866 } },
-            { "frequency": { "x": 0.00065, "y": 0.0013 }, "Speed": 0.42, "Direction": { "x": 0.707, "y": 0.707 } },
-            { "frequency": { "x": 0.0011, "y": 0.00055 }, "Speed": 0.25, "Direction": { "x": -0.866, "y": -0.5 } },
-            { "frequency": { "x": 0.0004, "y": 0.0009 }, "Speed": 0.6, "Direction": { "x": 0.5, "y": -0.866 } }
+            {
+                "frequency": {
+                    "x": 0.00025,
+                    "y": 0.00025
+                },
+                "Speed": 0.13,
+                "Direction": {
+                    "x": -0.5,
+                    "y": 0.866
+                }
+            },
+            {
+                "frequency": {
+                    "x": 0.00065,
+                    "y": 0.0013
+                },
+                "Speed": 0.42,
+                "Direction": {
+                    "x": 0.707,
+                    "y": 0.707
+                }
+            },
+            {
+                "frequency": {
+                    "x": 0.0011,
+                    "y": 0.00055
+                },
+                "Speed": 0.25,
+                "Direction": {
+                    "x": -0.866,
+                    "y": -0.5
+                }
+            },
+            {
+                "frequency": {
+                    "x": 0.0004,
+                    "y": 0.0009
+                },
+                "Speed": 0.6,
+                "Direction": {
+                    "x": 0.5,
+                    "y": -0.866
+                }
+            }
         ],
         "Clouds7": 0.0
     }
